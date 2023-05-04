@@ -61,7 +61,7 @@ export default Header
 const Wrapper = styled.div`
   display: flex;
   margin: 0;
-  min-height: 100vh;
+  max-height: 100vh;
 `;
 const Container = styled.div`
   display: flex;

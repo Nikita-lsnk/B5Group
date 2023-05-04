@@ -36,7 +36,7 @@ const Wrapper = styled.div`
 `;
 const Container = styled.div`
   display: flex;
-  align-items: center;
+  
   margin: 0 auto;
   width: calc( 100% - 180px);
 `;
