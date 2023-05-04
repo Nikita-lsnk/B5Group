@@ -2,10 +2,10 @@ import React from 'react'
 import './App.css'
 import styled from 'styled-components'
 import Header from './components/navbar/Header'
-import Product from './components/MainPage/Product'
+import Product from './pages/MainPage/Product'
 import { Routes, Route } from 'react-router-dom'
-import AboutCompany from './components/MainPage/AboutCompany'
-import Contacts from './components/MainPage/Contacts'
+import AboutCompany from './pages/MainPage/AboutCompany'
+import Contacts from './pages/MainPage/Contacts'
 
 
 const App = () => {
