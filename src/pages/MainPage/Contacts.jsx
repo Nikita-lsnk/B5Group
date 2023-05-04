@@ -46,7 +46,7 @@ const Contacts = () => {
           </Contact>
 
 
-          <MapPoint>
+          <MapPoint >
             sss
           </MapPoint>
         </FindCompany>
