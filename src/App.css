@@ -1,11 +1,14 @@
 @font-face {
   font-family: 'San Francisco Pro Display Regular';
-  src: 
-  url('Fonts/SFProDisplay-Regular.woff') format('woff'),
-  url('Fonts/SFProDisplay-Regular.woff2') format('woff');
+  src:
+    url('Fonts/SFProDisplay-Regular.woff') format('woff'),
+    url('Fonts/SFProDisplay-Regular.woff2') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: wrap;
+
+}
+
   }
   @font-face {
     font-family: 'San Francisco Pro Display Semibold';
@@ -17,8 +20,35 @@
     font-display: wrap;
     }
 
-  body {
-    font-family: 'San Francisco Pro Display Regular';
-    margin: 0;
-    
-  }
+
+body {
+  font-family: 'San Francisco Pro Display Regular';
+  margin: 0;
+
+}
+
+.mapPoint {
+  width: 100%;
+  height: 100%;
+}
+
+[class*="copyrights-pane"] {
+  display: none !important;
+}
+
+[class*="ground-pane"] {
+
+  filter: invert(100%);
+  -ms-filter: invert(90%);
+  -webkit-filter: invert(90%);
+  -moz-filter: invert(90%);
+  -o-filter: invert(90%);
+}
+
+.ymaps-2-1-79-map{
+  display: none;
+}
+
+.ymaps-2-1-79-inner-panes{
+  border-radius: 40px;
+}

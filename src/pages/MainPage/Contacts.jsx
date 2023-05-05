@@ -1,13 +1,15 @@
 import React from 'react'
 import styled from 'styled-components'
+import Container from '../../components/container/Container'
 import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
 import { Link } from 'react-router-dom'
+import { YMaps, Map, Placemark } from "react-yandex-maps";
 
 const Contacts = () => {
   return (
-    <Wrapper>
-      <Container>
+    <Container>
+      <ContactsInner>
         <Title>Контакты</Title>
         <FindCompany>
           <Contact>
@@ -19,7 +21,7 @@ const Contacts = () => {
                 +7 (495) 407-99-20
               </PhoneNumberCompany>
               <AddressCompany>
-                г. Москва,<br/>
+                г. Москва,<br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
@@ -31,7 +33,7 @@ const Contacts = () => {
                 +7 (495) 407-99-20
               </PhoneNumberCompany>
               <AddressCompany>
-                г. Москва, <br/>
+                г. Москва, <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
               <SocialMedia>
@@ -44,38 +46,36 @@ const Contacts = () => {
               </SocialMedia>
             </ContactCompany>
           </Contact>
-
-
-          <MapPoint>
-            sss
+          <MapPoint >
+            <YMaps>
+              <Map
+                className='mapPoint'
+                defaultState={{
+                  center: [55.807744, 37.508750],
+                  zoom: 18
+                }} >
+                <Placemark geometry={[55.807744, 37.508750]}
+                />
+              </Map>
+            </YMaps>
           </MapPoint>
         </FindCompany>
+      </ContactsInner >
+    </Container>
 
-      </Container>
-    </Wrapper>
   )
 }
 
 export default Contacts
 
-const Wrapper = styled.div`
-  display: flex;
-  width: 100%;
-  margin: 0;
-  min-height: 100vh;
-`;
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  color: #676767;
-  width: calc(100% - 60px);
-  margin: 0 auto;
-  margin-top: 40px;
-  gap:24px;
-`;
 
-const Title = styled.span`
+const ContactsInner = styled.div`
+  display: flex;
+  flex-direction:column;
+  gap: 24px;
+`;
+const Title = styled.div`
   font-family: 'San Francisco Pro Display Regular';
   font-style: normal;
   font-weight: 600;
@@ -90,9 +90,9 @@ const FindCompany = styled.div`
 `;
 
 const Contact = styled.div`
-display: flex;
-flex-direction:column;
-gap:48px;
+  display: flex;
+  flex-direction:column;
+  gap:48px;
 `;
 
 
@@ -106,23 +106,25 @@ const ContactCompany = styled.div`
   line-height: 25px;
   color: #676767;
   gap: 16px;
-
 `;
 
 const EmailCompany = styled.div`
-
 `;
+
 const PhoneNumberCompany = styled.div`
-
 `;
+
 const AddressCompany = styled.div`
 `;
+
 const OperatingMode = styled.div`
-
 `;
+
 const MapPoint = styled.div`
-
+  min-width:500px;
+  min-height:400px;
 `;
+
 const SocialMedia = styled.div`
   display: flex;
   gap:24px;
