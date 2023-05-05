@@ -8,6 +8,12 @@ import AboutCompany from './pages/MainPage/AboutCompany'
 import Contacts from './pages/MainPage/Contacts'
 import PrivacyPolicy from './pages/MainPage/PrivacyPolicy'
 import Requisites from './pages/MainPage/Requisites'
+import DataPage from './components/productItems/dataPage'
+import DigitalPage from './components/productItems/digitalPage'
+import AutomationPage from './components/servicesItems/automationPage'
+import ConsultationPage from './components/servicesItems/consultationPage'
+import CreateProductPage from './components/servicesItems/createProductPage'
+import SoftwarePage from './components/servicesItems/softwarePage'
 
 
 const App = () => {
@@ -21,6 +27,14 @@ const App = () => {
           <Route path='/contacts' element={<Contacts/>}/>
           <Route path='/privacyPolicy' element={<PrivacyPolicy/>}/>
           <Route path='/requisites' element={<Requisites/>}/>
+
+          <Route path='/dataPage' element={<DataPage/>}/>
+          <Route path='/digitalPage' element={<DigitalPage/>}/>
+
+          <Route path='/automationPage' element={<AutomationPage/>}/>
+          <Route path='/consultationPage' element={<ConsultationPage/>}/>
+          <Route path='/createProductPage' element={<CreateProductPage/>}/>
+          <Route path='/softwarePage' element={<SoftwarePage/>}/>
           
         </Routes>
         {/* <Product/> */}

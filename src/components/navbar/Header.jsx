@@ -81,7 +81,11 @@ const LogoLink = styled(Link)`
 `;
 
 const Img = styled.img`
-
+  transition: 0.2s;
+  :hover, :focus{
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 const NavLink = styled.div`
