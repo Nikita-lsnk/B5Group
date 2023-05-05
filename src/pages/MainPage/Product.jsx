@@ -69,10 +69,12 @@ const ServicesItems = styled.div`
   display: flex;
   gap:20px;
   flex-wrap:wrap;
+  justify-content: space-between;
 `;
 
 const ProductItems = styled.div`
   display: flex;
+  justify-content: space-between;
   gap:20px;
 `;
 
@@ -89,8 +91,9 @@ const Container = styled.div`
   color: #676767;
   width: calc(100% - 60px);
   margin: 0 auto;
-  margin-top: 40px;
+  margin: 32px;
   gap:24px;
+  max-width: 1000px;
 `;
 
 const Title = styled.div`
