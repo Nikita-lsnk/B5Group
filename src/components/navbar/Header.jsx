@@ -9,7 +9,6 @@ import styled from 'styled-components'
 
 const Header = () => {
   return (
-    
     <WrapperHeader>
       <MainContent>
         <LogoLink to="/">
@@ -55,6 +54,7 @@ const Header = () => {
 }
 
 export default Header
+
 
 const WrapperHeader = styled.div`
   margin: 0 auto;
@@ -151,7 +151,7 @@ const PolicyBlock = styled.div`
   gap: 8px;
 `;
 
-const CompanyLink = styled.a`
+const CompanyLink = styled(Link)`
   color: #676767;
   text-decoration: none;
   font-size: 16px;
