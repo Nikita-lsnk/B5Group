@@ -1,17 +1,106 @@
 import React from 'react'
 import Container from '../container/Container'
 import styled from 'styled-components'
+import dataLogo from '../../image/product/productPage/dataLogo.png'
+import checkMark from '../../image/product/productPage/checkMark.svg'
 
 const DataPage = () => {
   return (
     <Container>
-      <Title>Система преобразования и хранения данных</Title>
+      <MainContent>
+        <MainInfo>
+          <MainTitle>Система преобразования и хранения данных</MainTitle>
+        </MainInfo>
+        <MainImg>
+          <Img src={dataLogo} alt='logo' />
+        </MainImg>
+        <MainText>
+          <SubTitle>
+            В современном мире сбор, накопление, хранение, обработка и консолидация данных являются основополагающими кирпичиками в фундаменте успешного бизнеса. Массивы качественных разнородных данных помогают принимать стратегически верные решения и прогнозировать развитие предприятия как в краткосрочной, так и в долгосрочной перспективе.<br /><br />
+
+            Бесценным инструментом обработки данных являются ETL-системы (Extract Transform Load). Это системы корпоративного класса, которые, как следует из аббревиатуры, из любого количества разных корпоративных источников извлекают, трансформируют и загружают данные в хранилища (DWH – Data warehouse) и на витрины данных (Data marts). В дальнейшем консистентные данные в хранилищах и на витринах могут использоваться для разного рода аналитики и как источники качественных входных данных для всех корпоративных информационных систем.<br /><br />
+
+            ООО «Б5ГРУПП» предоставляет услуги по разработке и внедрению ETL-систем для вашего бизнеса.
+          </SubTitle>
+        </MainText>
+        <MainInfo>
+          <MainTitle>Преимущества</MainTitle>
+        </MainInfo>
+        <MainText>
+          <AdvantList>
+            <AdvImg src={checkMark} alt='mark' />
+            <SubTitle>
+              Подготовка требований для заказа ИТ-услуг. Проанализируем потребности, существующие "боли" бизнес-подразделений, поможем сформировать четкие требования для старта ИТ-проекта.
+            </SubTitle>
+          </AdvantList>
+          <AdvantList>
+            <AdvImg src={checkMark} alt='mark' />
+            <SubTitle>
+              Автоматизируем процессы. Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации.
+            </SubTitle>
+          </AdvantList>
+          <AdvantList>
+            <AdvImg src={checkMark} alt='mark' />
+            <SubTitle>
+              Выполним или сопроводим проект внедрения. Окажем поддержку в контроле хода работ по ИТ-проектам, совместно с Вашим ИТ-подразделением проведем приемку работ подрядчика, проверим соответствие результата изначально поставленной задаче.
+            </SubTitle>
+          </AdvantList>
+          <AdvantList>
+            <AdvImg src={checkMark} alt='mark' />
+            <SubTitle>
+              В нашей компании работают высококвалифицированные ИТ-эксперты, имеющие опыт в реализации как проектов федерального уровня по автоматизации госорганов, так и адаптации решений для малого и среднего бизнеса. Мы понимаем разницу в потребностях клиентов и готовы предложить свой опыт для получения максимального эффекта от каждого рубля произведенных инвестиций в ИТ.
+            </SubTitle>
+          </AdvantList>
+          <AdvantList>
+            <AdvImg src={checkMark} alt='mark' />
+            <SubTitle>
+              В нашем портфолио есть проекты для крупных промышленных предприятий и маленьких компаний. Мы одинаково ответственно относимся ко всем нашим клиентам, понимая их потребности.
+            </SubTitle>
+          </AdvantList>
+        </MainText>
+      </MainContent>
+
     </Container>
   )
 }
 
 export default DataPage
 
-const Title = styled.span`
+
+const MainContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+`;
+const MainInfo = styled.div`
+
+`;
+const MainTitle = styled.span`
+  font-family: 'San Francisco Pro Display Semibold';
+  font-size: 24px;
+  line-height: 31.2px; 
+`;
+const MainImg = styled.div`
+
+`;
+const Img = styled.img`
+  border-radius: 20px;
+`;
+const MainText = styled.div`
+  max-width: 980px;
+`;
+const SubTitle = styled.span`
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24.82px;
+  color: #000000;
+`;
+const AdvantList = styled.div`
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  
+`;
+const AdvImg = styled.img`
 
 `;
