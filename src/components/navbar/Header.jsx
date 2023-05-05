@@ -41,8 +41,8 @@ const Header = () => {
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
-            <CompanyLink href='#'>Политика конфиденциальности</CompanyLink>
-            <CompanyLink href='#'>Реквизиты</CompanyLink>
+            <CompanyLink to='/privacyPolicy'>Политика <br/>конфиденциальности</CompanyLink>
+            <CompanyLink to='requisites'>Реквизиты</CompanyLink>
           </PolicyBlock>
           <Signature>
             <Title>©️ 2023 OOO “Б5Г” </Title>
@@ -81,7 +81,11 @@ const LogoLink = styled(Link)`
 `;
 
 const Img = styled.img`
-
+  transition: 0.2s;
+  :hover, :focus{
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 const NavLink = styled.div`

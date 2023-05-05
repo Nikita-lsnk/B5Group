@@ -18,13 +18,13 @@ const Product = () => {
       <ServiceInner>
         <Title>Продукты</Title>
         <ProductItems>
-          <Link>
+          <Link to='/digitalPage'>
             <ProductItem
               productTitle={"Цифровой двойник"}
               productItemImg={backgroundProduct1}
             />
           </Link>
-          <Link>
+          <Link to='/dataPage'>
             <ProductItem
               productTitle={"Система преобразования и хранения данных"}
               productItemImg={backgroundProduct2}
@@ -33,25 +33,25 @@ const Product = () => {
         </ProductItems>
         <Title>Услуги</Title>
         <ServicesItems>
-          <Link>
+          <Link to='createProductPage'>
             <ServicesItem
               servicesTitle={"Управление циклом создания продукта"}
               servicesItemImg={backgroundService1}
             />
           </Link>
-          <Link>
+          <Link to='softwarePage'>
             <ServicesItem
               servicesTitle={"Разработка заказного ПО"}
               servicesItemImg={backgroundService2}
             />
           </Link>
-          <Link>
+          <Link to='consultationPage'>
             <ServicesItem
               servicesTitle={"Консультационные услуги в области IT"}
               servicesItemImg={backgroundService3}
             />
           </Link>
-          <Link>
+          <Link to='automationPage'>
             <ServicesItem
               servicesTitle={"Автоматизации бизнес-процессов"}
               servicesItemImg={backgroundService4}
@@ -86,7 +86,7 @@ const ProductItems = styled.div`
 `;
 
 const Title = styled.div`
-  font-family: 'San Francisco Pro Display Regular';
+  font-family: 'San Francisco Pro Display Semibold';
   font-style: normal;
   font-weight: 600;
   font-size: 24px;

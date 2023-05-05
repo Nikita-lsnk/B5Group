@@ -19,9 +19,8 @@ const ProductImg = styled.img`
 `;
 
 const ProductTitle = styled.div`
-  font-family: 'San Francisco Pro Display Regular';
+  font-family: 'San Francisco Pro Display Semibold';
   font-style: normal;
-  font-weight: 600;
   font-size: 24px;
   line-height: 130%;
   display: flex;
