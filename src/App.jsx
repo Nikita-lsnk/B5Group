@@ -6,6 +6,7 @@ import Product from './pages/MainPage/Product'
 import { Routes, Route } from 'react-router-dom'
 import AboutCompany from './pages/MainPage/AboutCompany'
 import Contacts from './pages/MainPage/Contacts'
+import PrivacyPolicy from './pages/MainPage/PrivacyPolicy'
 
 
 const App = () => {
@@ -15,9 +16,10 @@ const App = () => {
         <Header/>
         <Routes>
           <Route path='/' element={<Product/>}/>
-            <Route path='/aboutCompany' element={<AboutCompany/>}/>
-            <Route path='/contacts' element={<Contacts/>}>
-          </Route>
+          <Route path='/aboutCompany' element={<AboutCompany/>}/>
+          <Route path='/contacts' element={<Contacts/>}/>
+          <Route path='/privacyPolicy' element={<PrivacyPolicy/>}/>
+          
         </Routes>
         {/* <Product/> */}
       </Container>
@@ -36,7 +38,7 @@ const Wrapper = styled.div`
 `;
 const Container = styled.div`
   display: flex;
-  
+  /* align-items: center; */
   margin: 0 auto;
   width: calc( 100% - 180px);
 `;
