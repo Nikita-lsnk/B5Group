@@ -42,7 +42,7 @@ const Header = () => {
           </MainInfo>
           <InfoCompany>
             <PolicyBlock>
-              <CompanyLink href='#'>Политика конфиденциальности</CompanyLink>
+              <CompanyLink to="/privacyPolicy">Политика конфиденциальности</CompanyLink>
               <CompanyLink href='#'>Реквизиты</CompanyLink>
             </PolicyBlock>
             <Signature>
@@ -61,7 +61,7 @@ export default Header
 const Wrapper = styled.div`
   display: flex;
   margin: 0;
-  min-height: 100vh;
+  max-height: 100vh;
 `;
 const Container = styled.div`
   display: flex;
@@ -141,7 +141,7 @@ const PolicyBlock = styled.div`
   flex-direction: column;
   gap: 8px;
 `;
-const CompanyLink = styled.a`
+const CompanyLink = styled(Link)`
   color: #676767;
   text-decoration: none;
   font-size: 16px;
