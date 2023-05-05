@@ -62,7 +62,7 @@ const Container = styled.div`
   color: #676767;
   width: calc(100% - 60px);
   margin: 0 auto;
-  margin: 32px;
+  margin: 40px 32px;
   gap:24px;
   max-width: 1000px;
 `;

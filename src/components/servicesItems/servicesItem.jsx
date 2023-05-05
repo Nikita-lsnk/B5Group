@@ -18,7 +18,7 @@ const ServicesImg = styled.img`
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
 `;
 const ServicesTitle = styled.div`
-  font-family: 'San Francisco Pro Display Regular';
+  font-family: 'San Francisco Pro Display Semibold';
   font-style: normal;
   font-weight: 600;
   font-size: 24px;

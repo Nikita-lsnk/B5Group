@@ -11,10 +11,11 @@ import product_4 from '../../image/aboutCompany/product_4.png'
 import product_5 from '../../image/aboutCompany/product_5.png'
 import AdvantItem from '../CompanyBlock/AdvantItem'
 import WorkBlockItem from '../CompanyBlock/WorkBlockItem'
+import Container from '../../components/container/Container'
 
 const AboutCompany = () => {
   return (
-    <Wrapper>
+    
       <Container>
         <MainInfo>
           <MainTitle>
@@ -105,28 +106,12 @@ const AboutCompany = () => {
 
         
       </Container>
-    </Wrapper>
+    
   )
 }
 
 export default AboutCompany
 
-const Wrapper = styled.div`
-  display: flex;
-  width: 100%;
-  margin: 0;
-  min-height: 100vh;
-`;
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  color: #676767;
-  width: calc(100% - 60px);
-  margin: 0 auto;
-  margin-top: 40px;
-  margin-bottom: 40px;
-  gap: 32px;
-`;
 const MainInfo = styled.div`
   display: flex;
   flex-direction: column;
