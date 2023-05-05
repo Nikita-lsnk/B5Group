@@ -5,6 +5,12 @@ import mini_1 from '../../image/aboutCompany/mini_1.png'
 import mini_2 from '../../image/aboutCompany/mini_2.png'
 import mini_3 from '../../image/aboutCompany/mini_3.png'
 import product_1 from '../../image/aboutCompany/product_1.png'
+import product_2 from '../../image/aboutCompany/product_2.png'
+import product_3 from '../../image/aboutCompany/product_3.png'
+import product_4 from '../../image/aboutCompany/product_4.png'
+import product_5 from '../../image/aboutCompany/product_5.png'
+import AdvantItem from '../CompanyBlock/AdvantItem'
+import WorkBlockItem from '../CompanyBlock/WorkBlockItem'
 
 const AboutCompany = () => {
   return (
@@ -31,42 +37,24 @@ const AboutCompany = () => {
             <SubTitle>Чем мы можем быть вам полезны</SubTitle>
           </MainTitle>
           <MainAdvant>
-            <AdvantList>
-              <BlockLogo>
-                <Img src={mini_1} alt='logo'/>
-                <BlockText>Подготовка требований для заказа ИТ-услуг</BlockText>
-              </BlockLogo>
-              <AdvantInfo>
-                <BlockWhy>Почему мы?</BlockWhy>
-                <AdvantSubtitle>
-                  Проанализируем потребности, существующие "боли" бизнес-подразделений, поможем сформировать четкие требования для старта ИТ-проекта.
-                </AdvantSubtitle>
-              </AdvantInfo>
-            </AdvantList>
-            <AdvantList>
-              <BlockLogo>
-                <Img src={mini_2} alt='logo'/>
-                <BlockText>Автоматизируем процессы</BlockText>
-              </BlockLogo>
-              <AdvantInfo>
-                <BlockWhy>Почему мы?</BlockWhy>
-                <AdvantSubtitle>
-                  Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации.
-                </AdvantSubtitle>
-              </AdvantInfo>
-            </AdvantList>
-            <AdvantList>
-              <BlockLogo>
-                <Img src={mini_3} alt='logo'/>
-                <BlockText>Автоматизируем процессы</BlockText>
-              </BlockLogo>
-              <AdvantInfo>
-                <BlockWhy>Почему мы?</BlockWhy>
-                <AdvantSubtitle>
-                  Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации.
-                </AdvantSubtitle>
-              </AdvantInfo>
-            </AdvantList>
+            <AdvantItem
+              picture={mini_1}
+              title={"Подготовка требований для заказа ИТ-услуг"}
+              why={"Почему мы?"}
+              subtitle={'Проанализируем потребности, существующие "боли" бизнес-подразделений, поможем сформировать четкие требования для старта ИТ-проекта.'}
+            />
+            <AdvantItem
+              picture={mini_2}
+              title={"Автоматизируем процессы"}
+              why={"Почему мы?"}
+              subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
+            />
+            <AdvantItem
+              picture={mini_3}
+              title={"Автоматизируем процессы"}
+              why={"Почему мы?"}
+              subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
+            />
           </MainAdvant>
           <AdvantEnd>
             <AboutTitle>
@@ -82,18 +70,36 @@ const AboutCompany = () => {
             <SubTitle>Чем мы можем быть вам полезны</SubTitle>
           </MainTitle>
           <MainWork>
-            <WorkItem>
-              <BlockLogo>
-                <Img src={product_1} alt='logo'/>
-                <BlockTextMini>Управление циклом создания продукта</BlockTextMini>
-              </BlockLogo>
-              <WorkInfo>
-                <BlockWhy>Почему мы?</BlockWhy>
-                <AboutTitle>
-                  Реализована система контроля усталости водителя для МосгорТранс
-                </AboutTitle>
-              </WorkInfo>
-            </WorkItem>
+            <WorkBlockItem
+              picture={product_1}
+              textMini={"Управление циклом создания продукта"}
+              why={"Почему мы?"}
+              title={"Реализована система контроля усталости водителя для МосгорТранс"}
+            />
+            <WorkBlockItem
+              picture={product_2}
+              textMini={"Управление циклом создания продукта"}
+              why={"Почему мы?"}
+              title={"Сопровождение проекта федерального уровня для крупного ИТ-интегратора."}
+            />
+            <WorkBlockItem
+              picture={product_3}
+              textMini={"Управление циклом создания продукта"}
+              why={"Почему мы?"}
+              title={"Подготовка требований и пакета документации для размещения тендера на создание ИТ-системы."}
+            />
+            <WorkBlockItem
+              picture={product_4}
+              textMini={"Управление циклом создания продукта"}
+              why={"Почему мы?"}
+              title={"Пилотный проект для крупного агрохолдинга по управлению собственным и арендованным земельным фондом."}
+            />
+            <WorkBlockItem
+              picture={product_5}
+              textMini={"Управление циклом создания продукта"}
+              why={"Почему мы?"}
+              title={"И многие другие большие, малые - но все интересные проекты"}
+            />
           </MainWork>
         </WorkBlock>
 
@@ -118,6 +124,7 @@ const Container = styled.div`
   width: calc(100% - 60px);
   margin: 0 auto;
   margin-top: 40px;
+  margin-bottom: 40px;
   gap: 32px;
 `;
 const MainInfo = styled.div`
@@ -167,44 +174,6 @@ const MainAdvant = styled.div`
   flex-direction: column;
   gap: 24px;
 `;
-const AdvantList = styled.div`
-  display: flex;
-  gap: 16px;
-`;
-const BlockLogo = styled.div`
-  position: relative;
-`;
-const BlockText = styled.span`
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  font-family: 'San Francisco Pro Display Semibold';
-  font-size: 24px;
-  color: #FFFFFF;
-  line-height: 31.2px;
-  max-width: 350px;
-`;
-const BlockTextMini = styled(BlockText)`
-  max-width: 265px;
-`;
-const AdvantInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`;
-const BlockWhy = styled.span`
-  color: #C6D0EB;
-  font-family: 'San Francisco Pro Display Semibold';
-  font-size: 12px;
-  line-height: 14.32px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-`;
-const AdvantSubtitle = styled.span`
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 31.03px;
-`;
 const AdvantEnd = styled.div`
   display: flex;
   flex-direction: column;
@@ -218,16 +187,8 @@ const WorkBlock = styled.div`
   max-width: 980px;
 `;
 const MainWork = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+`;
 
-`;
-const WorkItem = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 300px;
-`;
-const WorkInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`;
