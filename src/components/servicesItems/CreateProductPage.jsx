@@ -3,6 +3,7 @@ import Container from '../container/Container'
 import styled from 'styled-components'
 import createLogo from '../../image/product/servicePage/createLogo.png'
 import checkMark from '../../image/product/servicePage/checkMark.svg'
+import AdvantListItem from '../productItems/AdvantListItem'
 
 const CreateProductPage = () => {
   return (
@@ -28,42 +29,31 @@ const CreateProductPage = () => {
           </SubTitle>
         </MainText>
         <MainText>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Сбор и анализ требований к программному продукту.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Разработка документации для всех требований к продукту.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Разработка дизайна продукта.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Разработка программного обеспечения.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Прохождение различных тестов.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Ввод в эксплуатацию и поддержка ПО.
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Сбор и анализ требований к программному продукту.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Разработка документации для всех требований к продукту.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Разработка дизайна продукта.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Разработка программного обеспечения.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Прохождение различных тестов.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Ввод в эксплуатацию и поддержка ПО.'}
+          />
+          
         </MainText>
         <MainText>
           <SubTitle>

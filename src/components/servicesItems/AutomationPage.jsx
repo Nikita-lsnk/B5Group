@@ -3,6 +3,7 @@ import Container from '../container/Container'
 import styled from 'styled-components'
 import automationLogo from '../../image/product/servicePage/automationLogo.png'
 import checkMark from '../../image/product/servicePage/checkMark.svg'
+import AdvantListItem from '../productItems/AdvantListItem'
 
 const AutomationPage = () => {
   return (
@@ -15,48 +16,34 @@ const AutomationPage = () => {
           <Img src={automationLogo} alt='logo' />
         </MainImg>
         <MainText>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Автоматизация бизнес-процессов любой сложности и направленности.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Увеличение эффективности работы и управляемости организации.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Оптимизация процессов производства, документооборота и продаж.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Повышение качества, достоверности и актуальность информации о работе компании.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Сокращение сроков доставки и обработки информации, принятия управленческих решений.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Программное обеспечение собственной уникальной разработки.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Интеграция под ключ и обучение персонала клиента.
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Автоматизация бизнес-процессов любой сложности и направленности.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Увеличение эффективности работы и управляемости организации.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Оптимизация процессов производства, документооборота и продаж.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Повышение качества, достоверности и актуальность информации о работе компании.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Сокращение сроков доставки и обработки информации, принятия управленческих решений.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Программное обеспечение собственной уникальной разработки.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Интеграция под ключ и обучение персонала клиента.'}
+          />
         </MainText>
       </MainContent>
     </Container>

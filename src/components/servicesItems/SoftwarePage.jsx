@@ -3,6 +3,7 @@ import Container from '../container/Container'
 import styled from 'styled-components'
 import softwareLogo from '../../image/product/servicePage/softwareLogo.png'
 import checkMark from '../../image/product/servicePage/checkMark.svg'
+import AdvantListItem from '../productItems/AdvantListItem'
 
 const SoftwarePage = () => {
   return (
@@ -18,36 +19,27 @@ const SoftwarePage = () => {
           <MainTitle>Фазы разработки программного обеспечения</MainTitle>
         </MainInfo>
         <MainText>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Постановка задачи (стадия «Техническое задание»)
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Анализ требований и разработка спецификаций (стадия «Эскизный проект»)
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Проектирование (стадия «Технический проект»)
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Реализация (стадия «Рабочий проект»)
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Внедрение и эксплуатация (стадия «Внедрение»)
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Постановка задачи (стадия «Техническое задание»)'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Анализ требований и разработка спецификаций (стадия «Эскизный проект»)'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Проектирование (стадия «Технический проект»)'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Реализация (стадия «Рабочий проект»)'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Внедрение и эксплуатация (стадия «Внедрение»)'}
+          />
+          
         </MainText>
       </MainContent>
     </Container>

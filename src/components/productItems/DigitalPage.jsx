@@ -6,6 +6,7 @@ import dtpMark from '../../image/product/productPage/dtpMark.svg'
 import dtiMark from '../../image/product/productPage/dtiMark.svg'
 import dtaMark from '../../image/product/productPage/dtaMark.svg'
 import checkMark from '../../image/product/productPage/checkMark.svg'
+import AdvantListItem from './AdvantListItem'
 
 const DigitalPage = () => {
   return (
@@ -24,24 +25,18 @@ const DigitalPage = () => {
           </SubTitle>
         </MainText>
         <MainText>
-          <AdvantList>
-            <AdvImg src={dtpMark} alt='mark' />
-            <SubTitle>
-              DTP – это прототип, который представляет из себя виртуальный аналог оригинального объекта, содержащий всю необходимую информацию.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={dtiMark} alt='mark' />
-            <SubTitle>
-              DTI – это экземпляр, который работает вместе с реальным объектом и содержит в себе информацию о каждой характеристике, а также об использовании физического объекта.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={dtaMark} alt='mark' />
-            <SubTitle>
-              DTA – это агрегированный двойник, который является некой системой из цифровых двойников и оригиналов. Управление сведениями и обмен ими внутри происходит из единого центра..
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={dtpMark}
+            subtitle={'DTP – это прототип, который представляет из себя виртуальный аналог оригинального объекта, содержащий всю необходимую информацию.'}
+          />
+          <AdvantListItem
+            picture={dtiMark}
+            subtitle={'DTI – это экземпляр, который работает вместе с реальным объектом и содержит в себе информацию о каждой характеристике, а также об использовании физического объекта.'}
+          />
+          <AdvantListItem
+            picture={dtaMark}
+            subtitle={'DTA – это агрегированный двойник, который является некой системой из цифровых двойников и оригиналов. Управление сведениями и обмен ими внутри происходит из единого центра.'}
+          />
         </MainText>
         <MainText>
           <SubTitle>
@@ -49,48 +44,35 @@ const DigitalPage = () => {
           </SubTitle>
         </MainText>
         <MainText>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              быстрое проведение тестового запуска процедуры или же конкретной производственной цепочки
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              обнаружение различных уязвимостей и неисправностей до момента запуска производства или поступления объекта в использование
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              увеличение показателей эффективности систем или же процессов, а также отслеживание всех сбоев до запуска
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              уменьшение финансовых рисков
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              увеличение доходности и конкурентоспособности бизнеса
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              построение длительных прогнозов и планирование развития организации или же продукта на несколько лет вперед
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              увеличение лояльности покупателей при помощи четких прогнозов спроса, а также потребительских характеристик продукта
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'быстрое проведение тестового запуска процедуры или же конкретной производственной цепочки'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'обнаружение различных уязвимостей и неисправностей до момента запуска производства или поступления объекта в использование'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'увеличение показателей эффективности систем или же процессов, а также отслеживание всех сбоев до запуска'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'уменьшение финансовых рисков'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'увеличение доходности и конкурентоспособности бизнеса'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'построение длительных прогнозов и планирование развития организации или же продукта на несколько лет вперед'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'увеличение лояльности покупателей при помощи четких прогнозов спроса, а также потребительских характеристик продукта'}
+          />
+          
         </MainText>
         <MainText>
           <SubTitle>
@@ -132,12 +114,4 @@ const SubTitle = styled.span`
   line-height: 24.82px;
   color: #000000;
 `;
-const AdvantList = styled.div`
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  
-`;
-const AdvImg = styled.img`
 
-`;

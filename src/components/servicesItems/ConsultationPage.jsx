@@ -3,6 +3,7 @@ import Container from '../container/Container'
 import styled from 'styled-components'
 import consulLogo from '../../image/product/servicePage/consulLogo.png'
 import checkMark from '../../image/product/servicePage/checkMark.svg'
+import AdvantListItem from '../productItems/AdvantListItem'
 
 const ConsultationPage = () => {
   return (
@@ -27,42 +28,31 @@ const ConsultationPage = () => {
           </SubTitle>
         </MainText>
         <MainText>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Оценка эффективности расходуемого на ИТ-задачи бюджета (включает в себя анализ затрат на зарплаты специалистов, капитальных затрат (CAPEX) на оборудование (в год), переменных затрат (OPEX) на лицензии, подписки в сервисах, хостинги, сервера итд.)
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Оценка эффективности работы ИТ-отдела, а также общего уровеня подготовки кадров.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Определение места в инфраструктуре и бизнес-процессах, где ИТ-системы используются недостаточно эффективно, выработка рекомендаций по повышению эффективности, перераспределению нагрузки.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Оценка работы систем и процессов, которые обеспечивают безопасность данных компании.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Оценка рисков для информационных активов компании, определение методов минимизации этих рисков.
-            </SubTitle>
-          </AdvantList>
-          <AdvantList>
-            <AdvImg src={checkMark} alt='mark' />
-            <SubTitle>
-              Разработка дорожных карт устранения проблем.
-            </SubTitle>
-          </AdvantList>
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Оценка эффективности расходуемого на ИТ-задачи бюджета (включает в себя анализ затрат на зарплаты специалистов, капитальных затрат (CAPEX) на оборудование (в год), переменных затрат (OPEX) на лицензии, подписки в сервисах, хостинги, сервера итд.)'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Оценка эффективности работы ИТ-отдела, а также общего уровеня подготовки кадров.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Определение места в инфраструктуре и бизнес-процессах, где ИТ-системы используются недостаточно эффективно, выработка рекомендаций по повышению эффективности, перераспределению нагрузки.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Оценка работы систем и процессов, которые обеспечивают безопасность данных компании.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Оценка рисков для информационных активов компании, определение методов минимизации этих рисков.'}
+          />
+          <AdvantListItem
+            picture={checkMark}
+            subtitle={'Разработка дорожных карт устранения проблем.'}
+          />
+          
         </MainText>
       </MainContent>
     </Container>
