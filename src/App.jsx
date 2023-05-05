@@ -31,7 +31,7 @@ export default App
 
 const Wrapper = styled.div`
   display: flex;
-  align-items: center;
+  
   width: 100%;
   margin: 0;
   

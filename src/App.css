@@ -7,6 +7,15 @@
   font-style: normal;
   font-display: wrap;
   }
+  @font-face {
+    font-family: 'San Francisco Pro Display Semibold';
+    src: 
+    url('Fonts/SFProDisplay-Semibold.woff') format('woff'),
+    url('Fonts/SFProDisplay-Semibold.woff2') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: wrap;
+    }
 
   body {
     font-family: 'San Francisco Pro Display Regular';
