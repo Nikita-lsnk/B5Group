@@ -7,6 +7,7 @@ import { Routes, Route } from 'react-router-dom'
 import AboutCompany from './pages/MainPage/AboutCompany'
 import Contacts from './pages/MainPage/Contacts'
 import PrivacyPolicy from './pages/MainPage/PrivacyPolicy'
+import Requisites from './pages/MainPage/Requisites'
 
 
 const App = () => {
@@ -19,6 +20,7 @@ const App = () => {
           <Route path='/aboutCompany' element={<AboutCompany/>}/>
           <Route path='/contacts' element={<Contacts/>}/>
           <Route path='/privacyPolicy' element={<PrivacyPolicy/>}/>
+          <Route path='/requisites' element={<Requisites/>}/>
           
         </Routes>
         {/* <Product/> */}
