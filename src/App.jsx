@@ -29,14 +29,13 @@ export default App
 
 const Wrapper = styled.div`
   display: flex;
-  align-items: center;
   width: 100%;
   margin: 0;
   
 `;
 const Container = styled.div`
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   margin: 0 auto;
-  width: calc( 100% - 180px);
+  /* width: calc( 100% - 32px); */
 `;

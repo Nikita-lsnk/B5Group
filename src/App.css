@@ -31,3 +31,11 @@ body {
   -moz-filter: invert(90%);
   -o-filter: invert(90%);
 }
+
+.ymaps-2-1-79-map{
+  display: none;
+}
+
+.ymaps-2-1-79-inner-panes{
+  border-radius: 40px;
+}

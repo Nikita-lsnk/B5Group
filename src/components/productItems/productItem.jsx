@@ -37,4 +37,5 @@ const ProductItemsBlock = styled.div`
   display: flex;
   gap:20px;
   flex-wrap: wrap;
+  position:relative;
 `;
