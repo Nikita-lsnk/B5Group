@@ -3,6 +3,7 @@ import styled from 'styled-components'
 import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
 import { Link } from 'react-router-dom'
+import { YMaps, Map, Placemark } from "react-yandex-maps";
 
 const Contacts = () => {
   return (
@@ -19,7 +20,7 @@ const Contacts = () => {
                 +7 (495) 407-99-20
               </PhoneNumberCompany>
               <AddressCompany>
-                г. Москва,<br/>
+                г. Москва,<br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
@@ -31,7 +32,7 @@ const Contacts = () => {
                 +7 (495) 407-99-20
               </PhoneNumberCompany>
               <AddressCompany>
-                г. Москва, <br/>
+                г. Москва, <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
               <SocialMedia>
@@ -47,8 +48,20 @@ const Contacts = () => {
 
 
           <MapPoint >
-            sss
+            <YMaps>
+              <Map
+                className='mapPoint'
+                defaultState={{
+                  center: [55.807744, 37.508750],
+                  zoom: 18
+                }} >
+                <Placemark geometry={[55.807744, 37.508750]}
+                
+                />
+              </Map>
+            </YMaps>
           </MapPoint>
+
         </FindCompany>
 
       </Container>
@@ -121,7 +134,8 @@ const OperatingMode = styled.div`
 
 `;
 const MapPoint = styled.div`
-
+  min-width:700px;
+  min-height:400px;
 `;
 const SocialMedia = styled.div`
   display: flex;
