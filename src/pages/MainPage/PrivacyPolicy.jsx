@@ -1,9 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
+import Container from '../../components/container/Container';
 
 const Product = () => {
   return (
-    <Wrapper>
+
       <Container>
         <Title>Политика конфиденциальности</Title>
         <PrivacyPolicyText>
@@ -31,14 +32,11 @@ const Product = () => {
           Настоящее согласие действует в течение всего периода хранения персональных данных, если иное не предусмотрено законодательством Российской Федерации.
         </PrivacyPolicyText>
       </Container>
-    </Wrapper>
+
   )
 }
 
 export default Product
-
-
-
 
 const PrivacyPolicyText = styled.div`
   font-family: 'San Francisco Pro Display Regular';
@@ -47,25 +45,20 @@ const PrivacyPolicyText = styled.div`
   font-size: 16px;
   line-height: 25px;
   color: #676767;
+  text-align: justify;
 `;
 
-const Wrapper = styled.div`
-  display: flex;
-  width: 100%;
-  margin: 0;
-  min-height: 100vh;
-`;
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  color: #676767;
-  width: calc(100% - 60px);
-  margin: 0 auto;
-  margin: 40px 32px;
-  gap:24px;
-  max-width: 1000px;
-`;
+// const Container = styled.div`
+//   display: flex;
+//   flex-direction: column;
+//   color: #676767;
+//   width: calc(100% - 60px);
+//   margin: 0 auto;
+//   margin: 40px 32px;
+//   gap:24px;
+//   max-width: 1000px;
+// `;
 
 const Title = styled.div`
   font-family: 'San Francisco Pro Display Regular';

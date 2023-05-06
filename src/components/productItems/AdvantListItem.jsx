@@ -24,6 +24,7 @@ const AdvantList = styled.div`
   display: flex;
   gap: 16px;
   align-items: center;
+  text-align: justify;
   
 `;
 const AdvImg = styled.img`

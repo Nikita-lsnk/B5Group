@@ -108,10 +108,11 @@ const Img = styled.img`
 const MainText = styled.div`
   max-width: 980px;
 `;
-const SubTitle = styled.span`
+const SubTitle = styled.div`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
   color: #000000;
+  text-align: justify;
 `;
 

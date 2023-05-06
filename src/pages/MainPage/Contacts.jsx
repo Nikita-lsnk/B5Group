@@ -129,14 +129,21 @@ const SocialMedia = styled.div`
   display: flex;
   gap:24px;
   margin-top:10px;
+
 `;
 
 const TgLogo = styled.img`
-  cursor: pointer;
+  :hover {
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 const WhatsAppLogo = styled.img`
-  cursor: pointer;
+  :hover {
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 

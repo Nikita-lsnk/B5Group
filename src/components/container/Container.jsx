@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 const Container = styled.div`
+  gap:24px;
   display: flex;
   flex-direction: column;
   color: #676767;
