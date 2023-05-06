@@ -68,7 +68,7 @@ const AboutCompany = () => {
       </AdvantBlock>
       <WorkBlock>
         <MainTitle>
-          <SubTitle>Чем мы можем быть вам полезны</SubTitle>
+          <SubTitle>Что уже сделано</SubTitle>
         </MainTitle>
         <MainWork>
           <WorkBlockItem
@@ -124,6 +124,7 @@ const Title = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color:var(--gray_color);
   
 `;
 const MainImg = styled.div`
@@ -155,6 +156,7 @@ const SubTitle = styled.span`
   font-size: 18px;
   line-height: 28px;
   letter-spacing: 0.1em;
+  color:var(--gray_color);
 `;
 const MainAdvant = styled.div`
   display: flex;

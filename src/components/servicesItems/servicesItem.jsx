@@ -25,7 +25,7 @@ const ServicesTitle = styled.div`
   line-height: 130%;
   display: flex;
   align-items: flex-end;
-  color: #FFFFFF;
+  color: var(--white_color);
   text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
   padding:16px;
   position:absolute;

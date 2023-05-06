@@ -63,14 +63,17 @@ const RowGray = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 16px;
-  background: #EAEAEA;
+  background:var(--gray_background);
+  color:var(--gray_color);
 `;
 const RowWhite = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 16px;
+  color:var(--gray_color);
 `;
 const RowInfo = styled.span`
   display: flex;
   width: 50%;
+  
 `;

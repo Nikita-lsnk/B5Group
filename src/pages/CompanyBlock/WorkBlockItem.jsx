@@ -43,9 +43,11 @@ const BlockText = styled.span`
 `;
 const BlockTextMini = styled(BlockText)`
   max-width: 265px;
+  color: var(--white_color);
+  
 `;
 const BlockWhy = styled.span`
-  color: #C6D0EB;
+  color:var(--purple_color) ;
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 12px;
   line-height: 14.32px;
@@ -56,6 +58,7 @@ const AboutTitle = styled.span`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
+  color:var(--gray_color);
 `;
 const WorkInfo = styled.div`
   display: flex;

@@ -65,7 +65,7 @@ const WrapperHeader = styled.div`
   flex-direction: column;
   justify-content: space-between;
   min-width: 270px;
-  color: #676767;
+  color: var(--gray_color);
   border-right: 1px solid #D9D9D9;
   height: 100vh;
   width:calc(100%-32px);
@@ -84,7 +84,7 @@ const LogoLink = styled(Link)`
 `;
 
 const Img = styled.img`
-
+  
   transition: 0.2s;
   :hover, :focus{
     opacity: 0.5;
@@ -100,7 +100,7 @@ const NavLink = styled.div`
 
 const StyledLink = styled(Link)`
   text-decoration: none;
-  color: #676767;
+  color: var(--gray_color);
   
   font-size: 20px;
   font-weight: 400;
@@ -163,7 +163,7 @@ const PolicyBlock = styled.div`
 `;
 
 const CompanyLink = styled(Link)`
-  color: #676767;
+  color: var(--gray_color);
   text-decoration: none;
   font-size: 16px;
   font-weight: 400;

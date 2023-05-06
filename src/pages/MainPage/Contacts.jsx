@@ -82,6 +82,7 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: #676767;
+  color:var(--gray_color)
 `;
 
 const FindCompany = styled.div`
@@ -104,11 +105,12 @@ const ContactCompany = styled.div`
   font-weight: 400;
   font-size: 16px;
   line-height: 25px;
-  color: #676767;
+  color:var(--gray_color);
   gap: 16px;
 `;
 
 const EmailCompany = styled.div`
+
 `;
 
 const PhoneNumberCompany = styled.div`
