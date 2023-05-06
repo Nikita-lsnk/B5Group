@@ -73,6 +73,7 @@ const MainTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color: var(--gray_color);
 `;
 const MainImg = styled.div`
 
@@ -87,7 +88,7 @@ const SubTitle = styled.div`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
-  color: #000000;
+  color: var(--gray_color);
   text-align: justify;
 `;
 const AdvantList = styled.div`

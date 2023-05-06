@@ -60,6 +60,7 @@ const MainTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color: var(--gray_color);
 `;
 const MainImg = styled.div`
 

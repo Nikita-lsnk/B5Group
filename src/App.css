@@ -5,6 +5,7 @@
   --gray_background: #ECF1F4;
   --white_color: #fff;
   --purple_color: #C6D0EB;
+  --black_color-white: #000;
 }
 
 [data-theme="dark"] {
@@ -14,6 +15,7 @@
   --gray_background: #676767;
   --white_color:#ECF1F4;
   --purple_color:#B0B0B0;
+  --black_color-white: #ECF1F4;
 }
 
 @font-face {

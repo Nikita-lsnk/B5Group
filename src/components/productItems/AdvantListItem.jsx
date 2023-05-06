@@ -18,7 +18,7 @@ const SubTitle = styled.span`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
-  color: #000000;
+  color: var(--black_color-white);
 
 `;
 const AdvantList = styled.div`
