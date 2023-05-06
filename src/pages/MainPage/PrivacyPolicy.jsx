@@ -46,6 +46,7 @@ const PrivacyPolicyText = styled.div`
   line-height: 25px;
   color: #676767;
   text-align: justify;
+  color: var(--gray_color);
 `;
 
 
@@ -67,4 +68,5 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: #676767;
+  color: var(--gray_color);
 `;

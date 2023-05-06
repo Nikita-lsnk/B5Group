@@ -92,5 +92,5 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  color: #676767;
+  color: var(--gray_color)
 `;

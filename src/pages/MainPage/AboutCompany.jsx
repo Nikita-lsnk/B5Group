@@ -139,6 +139,7 @@ const MainText = styled.div`
   max-width: 980px;
 `;
 const AboutTitle = styled.div`
+  color: var(--gray_color);
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;

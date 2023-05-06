@@ -1,3 +1,15 @@
+:root {
+  --body_background: white;
+  --gray_color: #676767;
+  --black_color: black;
+}
+
+[data-theme="dark"] {
+  --body_background: #22272B;
+  --gray_color: #ECF1F4;
+  --black_color: #676767;
+}
+
 @font-face {
   font-family: 'San Francisco Pro Display Regular';
   src:
@@ -24,7 +36,8 @@
 body {
   font-family: 'San Francisco Pro Display Regular';
   margin: 0;
-
+  background: var(--body_background);
+  color: var(--body_color);
 }
 
 .mapPoint {
@@ -52,3 +65,4 @@ body {
 .ymaps-2-1-79-inner-panes{
   border-radius: 40px;
 }
+

@@ -4,7 +4,7 @@ import logoTelegram from '../../image/header/logoTelegram.png'
 import logoWhatsApp from '../../image/header/logoWhatsApp.png'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
-
+import DarkMode from '../darkTheme/DarkTheme'
 
 
 const Header = () => {
@@ -35,9 +35,10 @@ const Header = () => {
               <Img src={logoWhatsApp} alt="Лого" />
             </LogoBlock>
           </SocialBlock>
-          <DarkMode>
+          <DarkModeS>
             <Title>Тёмный режим</Title>
-          </DarkMode>
+            <DarkMode />
+          </DarkModeS>
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
@@ -54,6 +55,8 @@ const Header = () => {
 }
 
 export default Header
+
+
 
 
 const WrapperHeader = styled.div`
@@ -81,6 +84,7 @@ const LogoLink = styled(Link)`
 `;
 
 const Img = styled.img`
+
   transition: 0.2s;
   :hover, :focus{
     opacity: 0.5;
@@ -97,6 +101,7 @@ const NavLink = styled.div`
 const StyledLink = styled(Link)`
   text-decoration: none;
   color: #676767;
+  
   font-size: 20px;
   font-weight: 400;
   line-height: 20px;
@@ -140,7 +145,9 @@ const LogoBlock = styled.div`
 
 `;
 
-const DarkMode = styled.div`
+const DarkModeS = styled.div`
+display: flex;
+flex-direction:column;
 
 `;
 const InfoCompany = styled.div`

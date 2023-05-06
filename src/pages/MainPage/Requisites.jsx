@@ -27,18 +27,21 @@ export default Requisites
 
 
 const MainTitle = styled.div`
+
 `;
 
 const Title = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color: var(--gray_color);
 `;
 const MainInfo = styled.div`
   
 `;
 
 const SubTitle = styled.span`
+  color: var(--gray_color);
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;

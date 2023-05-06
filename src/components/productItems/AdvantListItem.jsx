@@ -19,6 +19,7 @@ const SubTitle = styled.span`
   font-weight: 400;
   line-height: 24.82px;
   color: #000000;
+
 `;
 const AdvantList = styled.div`
   display: flex;
