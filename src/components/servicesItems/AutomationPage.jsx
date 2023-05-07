@@ -74,6 +74,9 @@ const Img = styled.img`
 `;
 const MainText = styled.div`
   max-width: 980px;
+  display: flex;
+  flex-direction:column;
+  gap: 16px;
 `;
 const SubTitle = styled.span`
   font-size: 16px;
