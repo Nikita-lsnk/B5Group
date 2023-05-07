@@ -19,10 +19,15 @@ const DarkMode = () => {
   setDarkMode();
   return (
     <DarkThemeToggleInner>
-      <DarkThemeToggle
-        type='checkbox'
-        onChange={ToggleTheme}
-      />
+      <div className="checkbox-apple">
+        <input
+         className="yep"
+          id="check-apple"
+          type="checkbox"
+          onChange={ToggleTheme}
+        />
+        <label htmlFor="check-apple"></label>
+      </div>
 
     </DarkThemeToggleInner>
   )
@@ -32,8 +37,6 @@ export default DarkMode
 
 
 
-const DarkThemeToggle = styled.input`
-`;
 const DarkThemeToggleInner = styled.div`
 
 `;

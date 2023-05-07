@@ -35,14 +35,14 @@ const Header = () => {
               <Img src={logoWhatsApp} alt="Лого" />
             </LogoBlock>
           </SocialBlock>
-          <DarkModeS>
-            <Title>Тёмный режим</Title>
+          <DarkModeBlock>
             <DarkMode />
-          </DarkModeS>
+            <DarkModeTitle>Тёмный режим</DarkModeTitle>
+          </DarkModeBlock>
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
-            <CompanyLink to='/privacyPolicy'>Политика <br/>конфиденциальности</CompanyLink>
+            <CompanyLink to='/privacyPolicy'>Политика <br />конфиденциальности</CompanyLink>
             <CompanyLink to='requisites'>Реквизиты</CompanyLink>
           </PolicyBlock>
           <Signature>
@@ -145,11 +145,15 @@ const LogoBlock = styled.div`
 
 `;
 
-const DarkModeS = styled.div`
+const DarkModeBlock = styled.div`
 display: flex;
-flex-direction:column;
-
+align-items:center;
+gap:20px;
 `;
+
+const DarkModeTitle = styled.div`
+`;
+
 const InfoCompany = styled.div`
   display: flex;
   flex-direction: column;
