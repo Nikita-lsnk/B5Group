@@ -1,7 +1,7 @@
 import React from 'react'
-import mainLogo from '../../image/header/mainLogo.png'
-import logoTelegram from '../../image/header/logoTelegram.png'
-import logoWhatsApp from '../../image/header/logoWhatsApp.png'
+import mainLogo from '../../image/header/mainLogo.svg'
+import logoTelegram from '../../image/header/logoTelegram.svg'
+import logoWhatsApp from '../../image/header/logoWhatsApp.svg'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import DarkMode from '../darkTheme/DarkTheme'
@@ -12,7 +12,7 @@ const Header = () => {
     <WrapperHeader>
       <MainContent>
         <LogoLink to="/">
-          <Img src={mainLogo} alt="Лого" />
+          <MainLogoImg src={mainLogo} alt="Лого" />
         </LogoLink>
         <NavLink>
           <StyledLink to="/">Услуги</StyledLink>
@@ -79,6 +79,9 @@ const MainContent = styled.div`
   margin-top: 20px;
 `;
 
+const MainLogoImg = styled.img`
+  fill:red;
+`;
 const LogoLink = styled(Link)`
 
 `;
