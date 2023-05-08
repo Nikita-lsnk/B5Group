@@ -16,7 +16,6 @@ const DarkMode = () => {
     else setLightMode();
   }
 
-  setDarkMode();
   return (
     <DarkThemeToggleInner>
       <div className="checkbox">

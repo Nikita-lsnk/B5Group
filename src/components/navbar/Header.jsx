@@ -69,7 +69,7 @@ const WrapperHeader = styled.div`
   border-right: 1px solid #D9D9D9;
   height: 100vh;
   width:calc(100%-32px);
-  /* position:fixed; */
+  position:fixed;
 `;
 
 const MainContent = styled.div`

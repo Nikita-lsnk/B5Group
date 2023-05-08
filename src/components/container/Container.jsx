@@ -8,6 +8,7 @@ const Container = styled.div`
   padding:40px 30px;
   width:1000px;
   min-width:1000px;
+  padding-left:305px;
 `;
 
 export default Container
