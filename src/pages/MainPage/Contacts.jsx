@@ -4,7 +4,7 @@ import Container from '../../components/container/Container'
 import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
 import { Link } from 'react-router-dom'
-import { YMaps, Map, Placemark } from "react-yandex-maps";
+// import { YMaps, Map, Placemark } from "react-yandex-maps";
 import { useContext } from 'react'
 import { DarkModeContext } from '../../App'
 
@@ -50,17 +50,9 @@ const Contacts = () => {
             </ContactCompany>
           </Contact>
           <MapPoint >
-            <YMaps>
-                <Map
-                  className='mapPoint'
-                  defaultState={{
-                    center: [55.807744, 37.508750],
-                    zoom: 18
-                  }} >
-                <Placemark geometry={[55.807744, 37.508750]}
-                />
-              </Map>  
-            </YMaps>
+            <Map
+              src="https://yandex.ru/map-widget/v1/?um=constructor%3A684dd4dfb6b5c957c08cea0331dffcffbd2efb41919ccc07c7687a353e92603d&amp;source=constructor"
+            ></Map>
           </MapPoint>
         </FindCompany>
       </ContactsInner >
@@ -71,7 +63,12 @@ const Contacts = () => {
 
 export default Contacts
 
-
+const Map = styled.iframe`
+  width:500px;
+  height:400px;
+  frameborder:0;
+  border-radius:40px;
+`;
 
 const ContactsInner = styled.div`
   display: flex;
