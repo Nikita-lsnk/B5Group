@@ -2,21 +2,23 @@ import React from 'react'
 import styled from 'styled-components'
 import ReqTable from '../../components/requisites/ReqTable'
 import Container from '../../components/container/Container'
-
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const Requisites = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
-      <Container>
-        <MainTitle>
-          <Title>Реквизиты</Title>
-        </MainTitle>
-        <MainInfo>
-          <SubTitle>
-            Ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов: свидетельства о государственной регистрации, идентификационного номера налогоплательщика вы можете обратиться в бухгалтерию предприятия.
-          </SubTitle>
-        </MainInfo>
-        <ReqTable />
-      </Container>
+    <Container>
+      <MainTitle>
+        <Title $isDarkTheme={isDarkTheme}>Реквизиты</Title>
+      </MainTitle>
+      <MainInfo>
+        <SubTitle $isDarkTheme={isDarkTheme}>
+          Ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов: свидетельства о государственной регистрации, идентификационного номера налогоплательщика вы можете обратиться в бухгалтерию предприятия.
+        </SubTitle>
+      </MainInfo>
+      <ReqTable />
+    </Container>
 
 
 
@@ -34,14 +36,14 @@ const Title = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
+
 const MainInfo = styled.div`
-  
 `;
 
 const SubTitle = styled.span`
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;

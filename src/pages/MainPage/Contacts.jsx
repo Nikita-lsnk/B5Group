@@ -5,15 +5,18 @@ import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
 import { Link } from 'react-router-dom'
 import { YMaps, Map, Placemark } from "react-yandex-maps";
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const Contacts = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ContactsInner>
-        <Title>Контакты</Title>
+        <Title $isDarkTheme={isDarkTheme}>Контакты</Title>
         <FindCompany>
           <Contact>
-            <ContactCompany>
+            <ContactCompany $isDarkTheme={isDarkTheme}>
               <EmailCompany>
                 info@b5g.ru
               </EmailCompany>
@@ -25,7 +28,7 @@ const Contacts = () => {
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
-            <ContactCompany>
+            <ContactCompany $isDarkTheme={isDarkTheme}>
               <OperatingMode>
                 Режим работы
               </OperatingMode>
@@ -48,15 +51,15 @@ const Contacts = () => {
           </Contact>
           <MapPoint >
             <YMaps>
-              <Map
-                className='mapPoint'
-                defaultState={{
-                  center: [55.807744, 37.508750],
-                  zoom: 18
-                }} >
+                <Map
+                  className='mapPoint'
+                  defaultState={{
+                    center: [55.807744, 37.508750],
+                    zoom: 18
+                  }} >
                 <Placemark geometry={[55.807744, 37.508750]}
                 />
-              </Map>
+              </Map>  
             </YMaps>
           </MapPoint>
         </FindCompany>
@@ -81,8 +84,7 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  color: #676767;
-  color:var(--gray_color)
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 
 const FindCompany = styled.div`
@@ -105,7 +107,7 @@ const ContactCompany = styled.div`
   font-weight: 400;
   font-size: 16px;
   line-height: 25px;
-  color:var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   gap: 16px;
 `;
 

@@ -1,23 +1,26 @@
 import React from 'react'
-import mainLogo from '../../image/header/mainLogo.svg'
+import mainLogoGray from '../../image/header/mainLogoGray.svg'
+import mainLogoWhite from '../../image/header/mainLogoWhite.svg'
 import logoTelegram from '../../image/header/logoTelegram.svg'
 import logoWhatsApp from '../../image/header/logoWhatsApp.svg'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
-import DarkMode from '../darkTheme/DarkTheme'
-
+import DarkMode from '../darkTheme/DarkMode'
+import { DarkModeContext } from '../../App'
+import { useContext } from 'react'
 
 const Header = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
-    <WrapperHeader>
+    <WrapperHeader $isDarkTheme={isDarkTheme}>
       <MainContent>
         <LogoLink to="/">
-          <MainLogoImg src={mainLogo} alt="Лого" />
+          <MainLogoImg src={isDarkTheme ? mainLogoWhite : mainLogoGray} alt="Лого" />
         </LogoLink>
-        <NavLink>
-          <StyledLink to="/">Услуги</StyledLink>
-          <StyledLink to="/aboutCompany">О компании</StyledLink>
-          <StyledLink to="/contacts">Контакты</StyledLink>
+        <NavLink >
+          <StyledLink $isDarkTheme={isDarkTheme} to="/">Услуги</StyledLink>
+          <StyledLink $isDarkTheme={isDarkTheme} to="/aboutCompany">О компании</StyledLink>
+          <StyledLink $isDarkTheme={isDarkTheme} to="/contacts">Контакты</StyledLink>
         </NavLink>
       </MainContent>
       <DownContent>
@@ -42,8 +45,8 @@ const Header = () => {
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
-            <CompanyLink to='/privacyPolicy'>Политика <br />конфиденциальности</CompanyLink>
-            <CompanyLink to='requisites'>Реквизиты</CompanyLink>
+            <CompanyLink $isDarkTheme={isDarkTheme} to='/privacyPolicy'>Политика <br />конфиденциальности</CompanyLink>
+            <CompanyLink $isDarkTheme={isDarkTheme} to='requisites'>Реквизиты</CompanyLink>
           </PolicyBlock>
           <Signature>
             <Title>©️ 2023 OOO “Б5Г” </Title>
@@ -56,16 +59,13 @@ const Header = () => {
 
 export default Header
 
-
-
-
 const WrapperHeader = styled.div`
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 270px;
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   border-right: 1px solid #D9D9D9;
   height: 100vh;
   width:calc(100%-32px);
@@ -80,8 +80,8 @@ const MainContent = styled.div`
 `;
 
 const MainLogoImg = styled.img`
-  fill:red;
 `;
+
 const LogoLink = styled(Link)`
 
 `;
@@ -103,8 +103,7 @@ const NavLink = styled.div`
 
 const StyledLink = styled(Link)`
   text-decoration: none;
-  color: var(--gray_color);
-  
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   font-size: 20px;
   font-weight: 400;
   line-height: 20px;
@@ -170,7 +169,7 @@ const PolicyBlock = styled.div`
 `;
 
 const CompanyLink = styled(Link)`
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   text-decoration: none;
   font-size: 16px;
   font-weight: 400;

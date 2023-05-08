@@ -2,10 +2,14 @@ import React from 'react'
 import Container from '../container/Container'
 import styled from 'styled-components'
 import automationLogo from '../../image/product/servicePage/automationLogo.png'
-import checkMark from '../../image/product/servicePage/checkMark.svg'
+import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
+import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const AutomationPage = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
@@ -17,31 +21,31 @@ const AutomationPage = () => {
         </MainImg>
         <MainText>
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Автоматизация бизнес-процессов любой сложности и направленности.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Увеличение эффективности работы и управляемости организации.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Оптимизация процессов производства, документооборота и продаж.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Повышение качества, достоверности и актуальность информации о работе компании.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Сокращение сроков доставки и обработки информации, принятия управленческих решений.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Программное обеспечение собственной уникальной разработки.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Интеграция под ключ и обучение персонала клиента.'}
           />
         </MainText>
@@ -77,19 +81,4 @@ const MainText = styled.div`
   display: flex;
   flex-direction:column;
   gap: 16px;
-`;
-const SubTitle = styled.span`
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24.82px;
-  color: #000000;
-`;
-const AdvantList = styled.div`
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  
-`;
-const AdvImg = styled.img`
-
 `;

@@ -12,30 +12,32 @@ import product_5 from '../../image/aboutCompany/product_5.png'
 import AdvantItem from '../CompanyBlock/AdvantItem'
 import WorkBlockItem from '../CompanyBlock/WorkBlockItem'
 import Container from '../../components/container/Container'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const AboutCompany = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
-
     <Container>
       <MainInfo>
         <MainTitle>
-          <Title>О компании</Title>
+          <Title $isDarkTheme={isDarkTheme}>О компании</Title>
         </MainTitle>
         <MainImg>
           <Img src={mainPicture} alt='logo' />
         </MainImg>
         <MainText>
-          <AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
             ООО "Б5Групп" — компания, созданная друзьями-программистами в конце 2015 года. Изначально, как все подобные начинания, это была компания 1 проекта, который был успешно реализован и компания просто была "до лучших времен". В реестре аккредитованных ИТ-компаний ООО "Б5Групп" числится с 2016 года, внесена в реестр МСП.
           </AboutTitle>
-          <AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
             Весной 2022 года компания провела аудит своего состояния, провела найм персонала и вышла на рынок ИТ-услуг.
           </AboutTitle>
         </MainText>
       </MainInfo>
       <AdvantBlock>
         <MainTitle>
-          <SubTitle>Чем мы можем быть вам полезны</SubTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>Чем мы можем быть вам полезны</SubTitle>
         </MainTitle>
         <MainAdvant>
           <AdvantItem
@@ -58,17 +60,17 @@ const AboutCompany = () => {
           />
         </MainAdvant>
         <AdvantEnd>
-          <AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
             В нашей компании работают высоко квалифицированные ИТ-эксперты, имеющие опыт в реализации как проектов федерального уровня по автоматизации госорганов, так и адаптации решений для малого и среднего бизнеса. Мы понимаем разницу в потребностях клиентов и готовы предложить свой опыт для получения максимального эффекта от каждого рубля произведенных инвестиций в ИТ.
           </AboutTitle>
-          <AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
             В нашем портфолио есть проекты для крупных промышленных предприятий и маленьких компаний. Мы одинаково ответственно относимся ко всем нашим клиентам, понимая их потребности.
           </AboutTitle>
         </AdvantEnd>
       </AdvantBlock>
       <WorkBlock>
         <MainTitle>
-          <SubTitle>Что уже сделано</SubTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>Что уже сделано</SubTitle>
         </MainTitle>
         <MainWork>
           <WorkBlockItem
@@ -117,14 +119,16 @@ const MainInfo = styled.div`
   flex-direction: column;
   gap: 24px;
 `;
+
 const MainTitle = styled.div`
 
 `;
+
 const Title = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
-  color:var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   
 `;
 const MainImg = styled.div`
@@ -140,7 +144,7 @@ const MainText = styled.div`
   max-width: 980px;
 `;
 const AboutTitle = styled.div`
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
@@ -156,7 +160,7 @@ const SubTitle = styled.span`
   font-size: 18px;
   line-height: 28px;
   letter-spacing: 0.1em;
-  color:var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const MainAdvant = styled.div`
   display: flex;

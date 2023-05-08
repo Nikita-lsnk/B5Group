@@ -2,41 +2,45 @@ import React from 'react'
 import Container from '../container/Container'
 import styled from 'styled-components'
 import softwareLogo from '../../image/product/servicePage/softwareLogo.png'
-import checkMark from '../../image/product/servicePage/checkMark.svg'
+import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
+import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const SoftwarePage = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle>Разработка заказного ПО</MainTitle>
+          <MainTitle $isDarkTheme={isDarkTheme}>Разработка заказного ПО</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={softwareLogo} alt='logo' />
         </MainImg>
         <MainInfo>
-          <MainTitle>Фазы разработки программного обеспечения</MainTitle>
+          <MainTitle $isDarkTheme={isDarkTheme}>Фазы разработки программного обеспечения</MainTitle>
         </MainInfo>
         <MainText>
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Постановка задачи (стадия «Техническое задание»)'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Анализ требований и разработка спецификаций (стадия «Эскизный проект»)'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Проектирование (стадия «Технический проект»)'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Реализация (стадия «Рабочий проект»)'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Внедрение и эксплуатация (стадия «Внедрение»)'}
           />
 
@@ -60,7 +64,7 @@ const MainTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const MainImg = styled.div`
 
@@ -73,19 +77,4 @@ const MainText = styled.div`
   display: flex;
   flex-direction:column;
   gap: 16px;
-`;
-const SubTitle = styled.span`
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24.82px;
-  color: #000000;
-`;
-const AdvantList = styled.div`
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  
-`;
-const AdvImg = styled.img`
-
 `;

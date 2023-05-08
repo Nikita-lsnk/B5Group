@@ -1,11 +1,14 @@
 import React from 'react'
 import styled from 'styled-components'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const ProductItem = ({ productTitle, productItemImg }) => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ProductItemsBlock>
       <ProductImg src={productItemImg} />
-      <ProductTitle>{productTitle} </ProductTitle>
+      <ProductTitle $isDarkTheme={isDarkTheme}>{productTitle} </ProductTitle>
     </ProductItemsBlock>
   )
 }
@@ -25,7 +28,7 @@ const ProductTitle = styled.div`
   line-height: 130%;
   display: flex;
   align-items: flex-end;
-  color: var(--white_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
   text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
   padding:16px;
   position:absolute;
