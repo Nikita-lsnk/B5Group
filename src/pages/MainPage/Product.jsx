@@ -3,20 +3,22 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import Container from '../../components/container/Container';
 import ProductItem from '../../components/productItems/productItem';
-import ServicesItem from '../../components/servicesItems/servicesItem';
+import ServicesItem from '../../components/servicesItems/ServicesItem';
 import backgroundProduct1 from '../../image/product/backgroundProduct1.jpg';
 import backgroundProduct2 from '../../image/product/backgroundProduct2.jpg';
 import backgroundService1 from '../../image/product/backgroundServices1.jpg';
 import backgroundService2 from '../../image/product/backgroundServices2.jpg';
 import backgroundService3 from '../../image/product/backgroundServices3.jpg';
 import backgroundService4 from '../../image/product/backgroundServices4.jpg';
-
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const Product = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ServiceInner>
-        <Title>Продукты</Title>
+        <Title $isDarkTheme={isDarkTheme}>Продукты</Title>
         <ProductItems>
           <Link to='/digitalPage'>
             <ProductItem
@@ -31,7 +33,7 @@ const Product = () => {
             />
           </Link>
         </ProductItems>
-        <Title>Услуги</Title>
+        <Title $isDarkTheme={isDarkTheme}>Услуги</Title>
         <ServicesItems>
           <Link to='createProductPage'>
             <ServicesItem
@@ -83,6 +85,7 @@ const ProductItems = styled.div`
   display: flex;
   justify-content: space-between;
   gap:20px;
+  margin-bottom: 68px;
 `;
 
 const Title = styled.div`
@@ -91,5 +94,5 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;

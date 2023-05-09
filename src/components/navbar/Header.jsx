@@ -1,23 +1,26 @@
 import React from 'react'
-import mainLogo from '../../image/header/mainLogo.png'
-import logoTelegram from '../../image/header/logoTelegram.png'
-import logoWhatsApp from '../../image/header/logoWhatsApp.png'
+import mainLogoGray from '../../image/header/mainLogoGray.svg'
+import mainLogoWhite from '../../image/header/mainLogoWhite.svg'
+import logoTelegram from '../../image/header/logoTelegram.svg'
+import logoWhatsApp from '../../image/header/logoWhatsApp.svg'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
-
-
+import DarkMode from '../darkTheme/DarkMode'
+import { DarkModeContext } from '../../App'
+import { useContext } from 'react'
 
 const Header = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
-    <WrapperHeader>
+    <WrapperHeader $isDarkTheme={isDarkTheme}>
       <MainContent>
         <LogoLink to="/">
-          <Img src={mainLogo} alt="Лого" />
+          <MainLogoImg src={isDarkTheme ? mainLogoWhite : mainLogoGray} alt="Лого" />
         </LogoLink>
-        <NavLink>
-          <StyledLink to="/">Услуги</StyledLink>
-          <StyledLink to="/aboutCompany">О компании</StyledLink>
-          <StyledLink to="/contacts">Контакты</StyledLink>
+        <NavLink >
+          <StyledLink $isDarkTheme={isDarkTheme} to="/">Услуги</StyledLink>
+          <StyledLink $isDarkTheme={isDarkTheme} to="/aboutCompany">О компании</StyledLink>
+          <StyledLink $isDarkTheme={isDarkTheme} to="/contacts">Контакты</StyledLink>
         </NavLink>
       </MainContent>
       <DownContent>
@@ -35,14 +38,15 @@ const Header = () => {
               <Img src={logoWhatsApp} alt="Лого" />
             </LogoBlock>
           </SocialBlock>
-          <DarkMode>
-            <Title>Тёмный режим</Title>
-          </DarkMode>
+          <DarkModeBlock>
+            <DarkMode />
+            <DarkModeTitle>Тёмный режим</DarkModeTitle>
+          </DarkModeBlock>
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
-            <CompanyLink to='/privacyPolicy'>Политика <br/>конфиденциальности</CompanyLink>
-            <CompanyLink to='requisites'>Реквизиты</CompanyLink>
+            <CompanyLink $isDarkTheme={isDarkTheme} to='/privacyPolicy'>Политика <br />конфиденциальности</CompanyLink>
+            <CompanyLink $isDarkTheme={isDarkTheme} to='requisites'>Реквизиты</CompanyLink>
           </PolicyBlock>
           <Signature>
             <Title>©️ 2023 OOO “Б5Г” </Title>
@@ -55,18 +59,17 @@ const Header = () => {
 
 export default Header
 
-
 const WrapperHeader = styled.div`
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 270px;
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   border-right: 1px solid #D9D9D9;
   height: 100vh;
   width:calc(100%-32px);
-  /* position:fixed; */
+  position:fixed;
 `;
 
 const MainContent = styled.div`
@@ -76,11 +79,15 @@ const MainContent = styled.div`
   margin-top: 20px;
 `;
 
+const MainLogoImg = styled.img`
+`;
+
 const LogoLink = styled(Link)`
 
 `;
 
 const Img = styled.img`
+  
   transition: 0.2s;
   :hover, :focus{
     opacity: 0.5;
@@ -96,7 +103,7 @@ const NavLink = styled.div`
 
 const StyledLink = styled(Link)`
   text-decoration: none;
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   font-size: 20px;
   font-weight: 400;
   line-height: 20px;
@@ -140,9 +147,15 @@ const LogoBlock = styled.div`
 
 `;
 
-const DarkMode = styled.div`
-
+const DarkModeBlock = styled.div`
+display: flex;
+align-items:center;
+gap:20px;
 `;
+
+const DarkModeTitle = styled.div`
+`;
+
 const InfoCompany = styled.div`
   display: flex;
   flex-direction: column;
@@ -156,7 +169,7 @@ const PolicyBlock = styled.div`
 `;
 
 const CompanyLink = styled(Link)`
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   text-decoration: none;
   font-size: 16px;
   font-weight: 400;

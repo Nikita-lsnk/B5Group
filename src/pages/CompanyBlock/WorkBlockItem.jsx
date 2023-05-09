@@ -1,16 +1,19 @@
 import React from 'react'
 import styled from 'styled-components'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const WorkBlockItem = ({picture, textMini, why, title}) => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <WorkItem>
       <BlockLogo>
         <Img src={picture} alt='logo' />
-        <BlockTextMini>{textMini}</BlockTextMini>
+        <BlockTextMini $isDarkTheme={isDarkTheme}>{textMini}</BlockTextMini>
       </BlockLogo>
       <WorkInfo>
-        <BlockWhy>{why}</BlockWhy>
-        <AboutTitle>
+        <BlockWhy $isDarkTheme={isDarkTheme}>{why}</BlockWhy>
+        <AboutTitle $isDarkTheme={isDarkTheme}>
           {title}
         </AboutTitle>
       </WorkInfo>
@@ -28,8 +31,6 @@ const WorkItem = styled.div`
 `;
 const BlockLogo = styled.div`
   position: relative;
-  
-  
 `;
 const BlockText = styled.span`
   position: absolute;
@@ -37,15 +38,16 @@ const BlockText = styled.span`
   bottom: 20px;
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
-  color: #FFFFFF;
   line-height: 31.2px;
   max-width: 350px;
 `;
 const BlockTextMini = styled(BlockText)`
   max-width: 265px;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
+  
 `;
 const BlockWhy = styled.span`
-  color: #C6D0EB;
+  color: ${props => props.$isDarkTheme ? "#B0B0B0" : "#C6D0EB"};
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 12px;
   line-height: 14.32px;
@@ -56,6 +58,7 @@ const AboutTitle = styled.span`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const WorkInfo = styled.div`
   display: flex;

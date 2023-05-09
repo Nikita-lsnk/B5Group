@@ -5,15 +5,18 @@ import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
 import { Link } from 'react-router-dom'
 import { YMaps, Map, Placemark } from "react-yandex-maps";
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const Contacts = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ContactsInner>
-        <Title>Контакты</Title>
+        <Title $isDarkTheme={isDarkTheme}>Контакты</Title>
         <FindCompany>
           <Contact>
-            <ContactCompany>
+            <ContactCompany $isDarkTheme={isDarkTheme}>
               <EmailCompany>
                 info@b5g.ru
               </EmailCompany>
@@ -25,7 +28,7 @@ const Contacts = () => {
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
-            <ContactCompany>
+            <ContactCompany $isDarkTheme={isDarkTheme}>
               <OperatingMode>
                 Режим работы
               </OperatingMode>
@@ -48,13 +51,18 @@ const Contacts = () => {
           </Contact>
           <MapPoint >
             <YMaps>
-              <Map
-                className='mapPoint'
-                defaultState={{
+              <Map defaultState={
+                {
                   center: [55.807744, 37.508750],
-                  zoom: 18
-                }} >
-                <Placemark geometry={[55.807744, 37.508750]}
+                  zoom: 13
+                }}
+              >
+                <Placemark geometry={[55.807744, 37.508750]} options={{
+                  iconLayout: 'default#image',
+                  iconImageHref: 'https://cdn-icons-png.flaticon.com/512/1397/1397898.png',
+                  iconImageSize: [60, 60],
+                  iconImageOffset: [-40, -90]
+                }}
                 />
               </Map>
             </YMaps>
@@ -69,7 +77,6 @@ const Contacts = () => {
 export default Contacts
 
 
-
 const ContactsInner = styled.div`
   display: flex;
   flex-direction:column;
@@ -81,7 +88,7 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 
 const FindCompany = styled.div`
@@ -104,11 +111,12 @@ const ContactCompany = styled.div`
   font-weight: 400;
   font-size: 16px;
   line-height: 25px;
-  color: #676767;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   gap: 16px;
 `;
 
 const EmailCompany = styled.div`
+
 `;
 
 const PhoneNumberCompany = styled.div`
@@ -129,14 +137,21 @@ const SocialMedia = styled.div`
   display: flex;
   gap:24px;
   margin-top:10px;
+
 `;
 
 const TgLogo = styled.img`
-  cursor: pointer;
+  :hover {
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 const WhatsAppLogo = styled.img`
-  cursor: pointer;
+  :hover {
+    opacity: 0.5;
+    cursor: pointer;
+  }
 `;
 
 

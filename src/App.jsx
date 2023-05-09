@@ -14,46 +14,52 @@ import AutomationPage from './components/servicesItems/automationPage'
 import ConsultationPage from './components/servicesItems/consultationPage'
 import CreateProductPage from './components/servicesItems/createProductPage'
 import SoftwarePage from './components/servicesItems/softwarePage'
+import { useState, createContext } from 'react'
 
+
+
+
+export const DarkModeContext = createContext();
 
 const App = () => {
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+
+
   return (
-    <Wrapper>
-      <Container>
-        <Header/>
-        <Routes>
-          <Route path='/' element={<Product/>}/>
-          <Route path='/aboutCompany' element={<AboutCompany/>}/>
-          <Route path='/contacts' element={<Contacts/>}/>
-          <Route path='/privacyPolicy' element={<PrivacyPolicy/>}/>
-          <Route path='/requisites' element={<Requisites/>}/>
-
-          <Route path='/dataPage' element={<DataPage/>}/>
-          <Route path='/digitalPage' element={<DigitalPage/>}/>
-
-          <Route path='/automationPage' element={<AutomationPage/>}/>
-          <Route path='/consultationPage' element={<ConsultationPage/>}/>
-          <Route path='/createProductPage' element={<CreateProductPage/>}/>
-          <Route path='/softwarePage' element={<SoftwarePage/>}/>
-          
-        </Routes>
-        {/* <Product/> */}
-      </Container>
-    </Wrapper>
+    <DarkModeContext.Provider value={{ isDarkTheme, setIsDarkTheme }}>
+      <Wrapper $isDarkTheme={isDarkTheme}>
+        <Container >
+          <Header/>
+          <Routes>
+            <Route path='/' element={<Product />} />
+            <Route path='/aboutCompany' element={<AboutCompany />} />
+            <Route path='/contacts' element={<Contacts />} />
+            <Route path='/privacyPolicy' element={<PrivacyPolicy />} />
+            <Route path='/requisites' element={<Requisites />} />
+            <Route path='/dataPage' element={<DataPage />} />
+            <Route path='/digitalPage' element={<DigitalPage />} />
+            <Route path='/automationPage' element={<AutomationPage />} />
+            <Route path='/consultationPage' element={<ConsultationPage />} />
+            <Route path='/createProductPage' element={<CreateProductPage />} />
+            <Route path='/softwarePage' element={<SoftwarePage />} />
+          </Routes>
+        </Container>
+      </Wrapper>
+    </DarkModeContext.Provider>
   )
 }
 
 export default App
 
 const Wrapper = styled.div`
+  min-height:100vh;
   display: flex;
   width: 100%;
   margin: 0;
-  
+  background-color: ${props => props.$isDarkTheme ? "#22272B" : "white"};
 `;
+
 const Container = styled.div`
   display: flex;
-  /* align-items: center; */
   margin: 0 auto;
-  /* width: calc( 100% - 32px); */
 `;

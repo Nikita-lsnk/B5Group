@@ -2,64 +2,68 @@ import React from 'react'
 import Container from '../container/Container'
 import styled from 'styled-components'
 import createLogo from '../../image/product/servicePage/createLogo.png'
-import checkMark from '../../image/product/servicePage/checkMark.svg'
+import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
+import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const CreateProductPage = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle>Управление циклом создания продукта</MainTitle>
+          <MainTitle $isDarkTheme={isDarkTheme}>Управление циклом создания продукта</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={createLogo} alt='logo' />
         </MainImg>
         <MainText>
-          <SubTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>
             Разработка и развитие какого-либо продукта осуществляется последовательно, проходя через несколько этапов, некоторые из которых идут параллельно.
           </SubTitle>
         </MainText>
         <MainInfo>
-          <MainTitle>Что входит в жизненный цикл</MainTitle>
+          <MainTitle $isDarkTheme={isDarkTheme}>Что входит в жизненный цикл</MainTitle>
         </MainInfo>
         <MainText>
-          <SubTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>
             Под жизненным циклом понимается условная схема, в которую входят этапы создания ПО:
           </SubTitle>
         </MainText>
         <MainText>
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Сбор и анализ требований к программному продукту.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка документации для всех требований к продукту.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка дизайна продукта.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка программного обеспечения.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
             subtitle={'Прохождение различных тестов.'}
           />
           <AdvantListItem
-            picture={checkMark}
+            picture={isDarkTheme ? checkMarkGray : checkMarkWhite }
             subtitle={'Ввод в эксплуатацию и поддержка ПО.'}
           />
-          
+
         </MainText>
         <MainText>
-          <SubTitle>
-            ООО «Б5ГРУПП» осуществляет проекты по созданию и развитию оригинального ПО различного класса, которое позволяет полностью или же частично автоматизировать процессы бизнеса организации любого масштаба.<br/><br/>
+          <SubTitle $isDarkTheme={isDarkTheme}>
+            ООО «Б5ГРУПП» осуществляет проекты по созданию и развитию оригинального ПО различного класса, которое позволяет полностью или же частично автоматизировать процессы бизнеса организации любого масштаба.<br /><br />
 
-            Охват всего жизненного цикла разработки сложных IT-решений с большим количеством функциональных возможностей происходит в короткие сроки благодаря технологической базе компании и высочайшей квалификации работников, имеющих богатый опыт в разработке программного обеспечения.<br/><br/>
+            Охват всего жизненного цикла разработки сложных IT-решений с большим количеством функциональных возможностей происходит в короткие сроки благодаря технологической базе компании и высочайшей квалификации работников, имеющих богатый опыт в разработке программного обеспечения.<br /><br />
 
             Все проекты направлены на улучшение производительности, снижение издержек и получение возможностей увеличения доходности бизнеса наших заказчиков.
           </SubTitle>
@@ -83,6 +87,8 @@ const MainTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  
 `;
 const MainImg = styled.div`
 
@@ -92,19 +98,14 @@ const Img = styled.img`
 `;
 const MainText = styled.div`
   max-width: 980px;
+  display: flex;
+  flex-direction:column;
+  gap: 16px;
 `;
-const SubTitle = styled.span`
+const SubTitle = styled.div`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
-  color: #000000;
-`;
-const AdvantList = styled.div`
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  
-`;
-const AdvImg = styled.img`
-
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#000"};
+  text-align: justify;
 `;

@@ -12,101 +12,103 @@ import product_5 from '../../image/aboutCompany/product_5.png'
 import AdvantItem from '../CompanyBlock/AdvantItem'
 import WorkBlockItem from '../CompanyBlock/WorkBlockItem'
 import Container from '../../components/container/Container'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const AboutCompany = () => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
-    
-      <Container>
-        <MainInfo>
-          <MainTitle>
-            <Title>О компании</Title>
-          </MainTitle>
-          <MainImg>
-            <Img src={mainPicture} alt='logo'/>
-          </MainImg>
-          <MainText>
-            <AboutTitle>
-              ООО "Б5Групп" — компания, созданная друзьями-программистами в конце 2015 года. Изначально, как все подобные начинания, это была компания 1 проекта, который был успешно реализован и компания просто была "до лучших времен". В реестре аккредитованных ИТ-компаний ООО "Б5Групп" числится с 2016 года, внесена в реестр МСП.
-            </AboutTitle>
-            <AboutTitle>
-              Весной 2022 года компания провела аудит своего состояния, провела найм персонала и вышла на рынок ИТ-услуг.
-            </AboutTitle>
-          </MainText>
-        </MainInfo>
-        <AdvantBlock>
-          <MainTitle>
-            <SubTitle>Чем мы можем быть вам полезны</SubTitle>
-          </MainTitle>
-          <MainAdvant>
-            <AdvantItem
-              picture={mini_1}
-              title={"Подготовка требований для заказа ИТ-услуг"}
-              why={"Почему мы?"}
-              subtitle={'Проанализируем потребности, существующие "боли" бизнес-подразделений, поможем сформировать четкие требования для старта ИТ-проекта.'}
-            />
-            <AdvantItem
-              picture={mini_2}
-              title={"Автоматизируем процессы"}
-              why={"Почему мы?"}
-              subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
-            />
-            <AdvantItem
-              picture={mini_3}
-              title={"Автоматизируем процессы"}
-              why={"Почему мы?"}
-              subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
-            />
-          </MainAdvant>
-          <AdvantEnd>
-            <AboutTitle>
-              В нашей компании работают высоко квалифицированные ИТ-эксперты, имеющие опыт в реализации как проектов федерального уровня по автоматизации госорганов, так и адаптации решений для малого и среднего бизнеса. Мы понимаем разницу в потребностях клиентов и готовы предложить свой опыт для получения максимального эффекта от каждого рубля произведенных инвестиций в ИТ.
-            </AboutTitle>
-            <AboutTitle>
-              В нашем портфолио есть проекты для крупных промышленных предприятий и маленьких компаний. Мы одинаково ответственно относимся ко всем нашим клиентам, понимая их потребности.
-            </AboutTitle>
-          </AdvantEnd>
-        </AdvantBlock>
-        <WorkBlock>
-          <MainTitle>
-            <SubTitle>Чем мы можем быть вам полезны</SubTitle>
-          </MainTitle>
-          <MainWork>
-            <WorkBlockItem
-              picture={product_1}
-              textMini={"Управление циклом создания продукта"}
-              why={"Почему мы?"}
-              title={"Реализована система контроля усталости водителя для МосгорТранс"}
-            />
-            <WorkBlockItem
-              picture={product_2}
-              textMini={"Управление циклом создания продукта"}
-              why={"Почему мы?"}
-              title={"Сопровождение проекта федерального уровня для крупного ИТ-интегратора."}
-            />
-            <WorkBlockItem
-              picture={product_3}
-              textMini={"Управление циклом создания продукта"}
-              why={"Почему мы?"}
-              title={"Подготовка требований и пакета документации для размещения тендера на создание ИТ-системы."}
-            />
-            <WorkBlockItem
-              picture={product_4}
-              textMini={"Управление циклом создания продукта"}
-              why={"Почему мы?"}
-              title={"Пилотный проект для крупного агрохолдинга по управлению собственным и арендованным земельным фондом."}
-            />
-            <WorkBlockItem
-              picture={product_5}
-              textMini={"Управление циклом создания продукта"}
-              why={"Почему мы?"}
-              title={"И многие другие большие, малые - но все интересные проекты"}
-            />
-          </MainWork>
-        </WorkBlock>
+    <Container>
+      <MainInfo>
+        <MainTitle>
+          <Title $isDarkTheme={isDarkTheme}>О компании</Title>
+        </MainTitle>
+        <MainImg>
+          <Img src={mainPicture} alt='logo' />
+        </MainImg>
+        <MainText>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
+            ООО "Б5Групп" — компания, созданная друзьями-программистами в конце 2015 года. Изначально, как все подобные начинания, это была компания 1 проекта, который был успешно реализован и компания просто была "до лучших времен". В реестре аккредитованных ИТ-компаний ООО "Б5Групп" числится с 2016 года, внесена в реестр МСП.
+          </AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
+            Весной 2022 года компания провела аудит своего состояния, провела найм персонала и вышла на рынок ИТ-услуг.
+          </AboutTitle>
+        </MainText>
+      </MainInfo>
+      <AdvantBlock>
+        <MainTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>Чем мы можем быть вам полезны</SubTitle>
+        </MainTitle>
+        <MainAdvant>
+          <AdvantItem
+            picture={mini_1}
+            title={"Подготовка требований для заказа ИТ-услуг"}
+            why={"Почему мы?"}
+            subtitle={'Проанализируем потребности, существующие "боли" бизнес-подразделений, поможем сформировать четкие требования для старта ИТ-проекта.'}
+          />
+          <AdvantItem
+            picture={mini_2}
+            title={"Автоматизируем процессы"}
+            why={"Почему мы?"}
+            subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
+          />
+          <AdvantItem
+            picture={mini_3}
+            title={"Автоматизируем процессы"}
+            why={"Почему мы?"}
+            subtitle={"Усовершенствуем ваши бизнес-процессы, порекомендуем оптимальные инструменты их автоматизации."}
+          />
+        </MainAdvant>
+        <AdvantEnd>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
+            В нашей компании работают высоко квалифицированные ИТ-эксперты, имеющие опыт в реализации как проектов федерального уровня по автоматизации госорганов, так и адаптации решений для малого и среднего бизнеса. Мы понимаем разницу в потребностях клиентов и готовы предложить свой опыт для получения максимального эффекта от каждого рубля произведенных инвестиций в ИТ.
+          </AboutTitle>
+          <AboutTitle $isDarkTheme={isDarkTheme}>
+            В нашем портфолио есть проекты для крупных промышленных предприятий и маленьких компаний. Мы одинаково ответственно относимся ко всем нашим клиентам, понимая их потребности.
+          </AboutTitle>
+        </AdvantEnd>
+      </AdvantBlock>
+      <WorkBlock>
+        <MainTitle>
+          <SubTitle $isDarkTheme={isDarkTheme}>Что уже сделано</SubTitle>
+        </MainTitle>
+        <MainWork>
+          <WorkBlockItem
+            picture={product_1}
+            textMini={"Управление циклом создания продукта"}
+            why={"Почему мы?"}
+            title={"Реализована система контроля усталости водителя для МосгорТранс"}
+          />
+          <WorkBlockItem
+            picture={product_2}
+            textMini={"Управление циклом создания продукта"}
+            why={"Почему мы?"}
+            title={"Сопровождение проекта федерального уровня для крупного ИТ-интегратора."}
+          />
+          <WorkBlockItem
+            picture={product_3}
+            textMini={"Управление циклом создания продукта"}
+            why={"Почему мы?"}
+            title={"Подготовка требований и пакета документации для размещения тендера на создание ИТ-системы."}
+          />
+          <WorkBlockItem
+            picture={product_4}
+            textMini={"Управление циклом создания продукта"}
+            why={"Почему мы?"}
+            title={"Пилотный проект для крупного агрохолдинга по управлению собственным и арендованным земельным фондом."}
+          />
+          <WorkBlockItem
+            picture={product_5}
+            textMini={"Управление циклом создания продукта"}
+            why={"Почему мы?"}
+            title={"И многие другие большие, малые - но все интересные проекты"}
+          />
+        </MainWork>
+      </WorkBlock>
 
-        
-      </Container>
-    
+
+    </Container>
+
   )
 }
 
@@ -117,13 +119,16 @@ const MainInfo = styled.div`
   flex-direction: column;
   gap: 24px;
 `;
+
 const MainTitle = styled.div`
 
 `;
+
 const Title = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   
 `;
 const MainImg = styled.div`
@@ -138,10 +143,12 @@ const MainText = styled.div`
   gap: 16px;
   max-width: 980px;
 `;
-const AboutTitle = styled.span`
+const AboutTitle = styled.div`
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
+  text-align: justify;
 `;
 const AdvantBlock = styled.div`
   display: flex;
@@ -153,6 +160,7 @@ const SubTitle = styled.span`
   font-size: 18px;
   line-height: 28px;
   letter-spacing: 0.1em;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const MainAdvant = styled.div`
   display: flex;
