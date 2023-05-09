@@ -1,11 +1,14 @@
 import React from 'react'
 import styled from 'styled-components'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const ServicesItem = ({ servicesTitle, servicesItemImg }) => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ServicesItemsBlock>
       <ServicesImg src={servicesItemImg} />
-      <ServicesTitle>{servicesTitle} </ServicesTitle>
+      <ServicesTitle $isDarkTheme={isDarkTheme}>{servicesTitle} </ServicesTitle>
     </ServicesItemsBlock>
   )
 }
@@ -25,12 +28,11 @@ const ServicesTitle = styled.div`
   line-height: 130%;
   display: flex;
   align-items: flex-end;
-  color: #FFFFFF;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
   text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
   padding:16px;
   position:absolute;
   bottom:0;
-
   max-width:250px;
 
 `;

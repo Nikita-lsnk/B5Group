@@ -1,16 +1,19 @@
 import React from 'react'
 import styled from 'styled-components'
+import { useContext } from 'react'
+import { DarkModeContext } from '../../App'
 
 const AdvantItem = ({picture, title, why, subtitle}) => {
+  const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <AdvantList>
       <BlockLogo>
         <Img src={picture} alt='logo' />
-        <BlockText>{title}</BlockText>
+        <BlockText $isDarkTheme={isDarkTheme}>{title}</BlockText>
       </BlockLogo>
       <AdvantInfo>
         <BlockWhy>{why}</BlockWhy>
-        <AdvantSubtitle>
+        <AdvantSubtitle $isDarkTheme={isDarkTheme}>
           {subtitle}
         </AdvantSubtitle>
       </AdvantInfo>
@@ -33,7 +36,8 @@ const BlockText = styled.span`
   bottom: 20px;
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
-  color: #FFFFFF;
+  color: var(--white_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
   line-height: 31.2px;
   max-width: 350px;
 `;
@@ -54,6 +58,7 @@ const AdvantSubtitle = styled.span`
   font-size: 20px;
   font-weight: 400;
   line-height: 31.03px;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const Img = styled.img`
   border-radius: 20px;
