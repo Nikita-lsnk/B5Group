@@ -3,7 +3,6 @@ import styled from 'styled-components'
 import Container from '../../components/container/Container'
 import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
-import markerMapImg from '../../image/markerMap/pointMap.svg'
 import { Link } from 'react-router-dom'
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useContext } from 'react'
@@ -40,29 +39,21 @@ const Contacts = () => {
                 г. Москва, <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
-              <SocialMedia>
-                <Link to='#'>
-                  <TgLogo src={logoTgImg} />
-                </Link>
-                <Link to='#'>
-                  <WhatsAppLogo src={logoWhatsAppImg} />
-                </Link>
-              </SocialMedia>
             </ContactCompany>
           </Contact>
           <MapPoint >
             <YMaps>
               <Map defaultState={
                 {
-                  center: [55.809499, 37.500244],
+                  center: [55.807744, 37.508750],
                   zoom: 14.5
                 }}
               >
                 <Placemark geometry={[55.807744, 37.508750]} options={{
                   iconLayout: 'default#image',
-                  iconImageHref: 'https://cdn-icons-png.flaticon.com/512/10238/10238812.png',
-                  iconImageSize: [60, 60],
-                  iconImageOffset: [-40, -90]
+                  iconImageHref: 'src/image/markerMap/pointMap.svg',
+                  iconImageSize: [110, 110],
+                  iconImageOffset: [-80, -120]
                 }}
                 />
               </Map>
@@ -90,11 +81,19 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+    @media (max-width: 415px) { 
+      font-size:20px;
+    }
+
 `;
 
 const FindCompany = styled.div`
   display: flex;
   justify-content: space-between;
+    @media (max-width: 415px) { 
+      flex-direction:column;
+      gap:26px;
+    }
 `;
 
 const Contact = styled.div`
@@ -114,6 +113,12 @@ const ContactCompany = styled.div`
   line-height: 25px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   gap: 16px;
+      @media (max-width: 415px) { 
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 155.14%;
+    }
 `;
 
 const EmailCompany = styled.div`
@@ -131,29 +136,15 @@ const OperatingMode = styled.div`
 
 const MapPoint = styled.div`
   min-width:600px;
-  min-height:400px;
+  min-height:fit-content;
+    @media (max-width: 415px) { 
+        min-width:fit-content;
+        min-height:fit-content;
+    }
 `;
 
-const SocialMedia = styled.div`
-  display: flex;
-  gap:24px;
-  margin-top:10px;
 
-`;
 
-const TgLogo = styled.img`
-  :hover {
-    opacity: 0.5;
-    cursor: pointer;
-  }
-`;
-
-const WhatsAppLogo = styled.img`
-  :hover {
-    opacity: 0.5;
-    cursor: pointer;
-  }
-`;
 
 
 

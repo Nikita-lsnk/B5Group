@@ -72,6 +72,9 @@ const ServiceInner = styled.div`
   display: flex;
   flex-direction:column;
   gap:24px;
+    @media (max-width: 415px) { 
+    } 
+
 `;
 
 const ServicesItems = styled.div`
@@ -79,13 +82,42 @@ const ServicesItems = styled.div`
   gap:20px;
   flex-wrap:wrap;
   justify-content: space-between;
+    @media (max-width: 415px) { 
+      max-width:415px;
+      flex-direction:column;
+      flex-wrap:wrap;
+      justify-content:start;
+      gap:20px;
+    } 
+
+/*     @media (max-width: 1400px) { 
+      justify-content:start;
+    } 
+    @media (max-width: 1079px) { 
+      flex-wrap:wrap;
+      justify-content:start;
+      gap:40px;
+    }  */
 `;
 
 const ProductItems = styled.div`
   display: flex;
   justify-content: space-between;
   gap:20px;
-  margin-bottom: 68px;
+  
+    @media (max-width: 415px) { 
+      flex-direction:column;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-bottom: 8px;
+    } 
+
+/*     @media (max-width: 1400px) { 
+    justify-content: space-evenly;
+    } 
+    @media (max-width: 1079px) { 
+      flex-wrap:wrap;
+    } */ 
 `;
 
 const Title = styled.div`
@@ -95,4 +127,7 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+      @media (max-width: 415px) { 
+      font-size: 20px;
+    } 
 `;

@@ -30,14 +30,6 @@ const Header = () => {
             <Title>Пн - Пт: 9.00 - 18.00</Title>
             <Title>Сб - Вс: Выходные</Title>
           </WorkMode>
-          <SocialBlock>
-            <LogoBlock>
-              <Img src={logoTelegram} alt="Лого" />
-            </LogoBlock>
-            <LogoBlock>
-              <Img src={logoWhatsApp} alt="Лого" />
-            </LogoBlock>
-          </SocialBlock>
           <DarkModeBlock>
             <DarkMode />
             <DarkModeTitle>Тёмный режим</DarkModeTitle>
@@ -70,6 +62,9 @@ const WrapperHeader = styled.div`
   height: 100vh;
   width:calc(100%-32px);
   position:fixed;
+  @media (max-width: 415px) { 
+    display: none;
+  } 
 `;
 
 const MainContent = styled.div`
