@@ -28,9 +28,15 @@ const WorkItem = styled.div`
   flex-direction: column;
   gap: 16px;
   max-width: 300px;
+  @media (max-width: 415px) {
+    max-width: unset;
+  }
 `;
 const BlockLogo = styled.div`
   position: relative;
+  @media (max-width: 415px) {
+    width: calc(100% - 0px);
+  }
 `;
 const BlockText = styled.span`
   position: absolute;
@@ -44,6 +50,10 @@ const BlockText = styled.span`
 const BlockTextMini = styled(BlockText)`
   max-width: 265px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
+  @media (max-width: 415px) {
+    font-size: 16px;
+    line-height: 20.8px;
+  }
   
 `;
 const BlockWhy = styled.span`
@@ -59,13 +69,22 @@ const AboutTitle = styled.span`
   font-weight: 400;
   line-height: 24.82px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  @media (max-width: 415px) {
+    font-size: 14px;
+    line-height: 21.72px;
+  }
 `;
 const WorkInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  
 `;
 const Img = styled.img`
   border-radius: 20px;
   box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.25);
+  @media (max-width: 415px) {
+    width: 100%;
+    height:200px;
+  }
 `;

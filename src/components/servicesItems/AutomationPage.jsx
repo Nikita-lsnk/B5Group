@@ -69,12 +69,24 @@ const MainTitle = styled.span`
   font-size: 24px;
   line-height: 31.2px; 
   color: var(--gray_color);
+  @media (max-width: 415px) {
+    font-size: 20px;
+    line-height: 31.03px;
+  }
 `;
 const MainImg = styled.div`
-
+  @media (max-width: 415px) {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 0px);
+  }
 `;
 const Img = styled.img`
   border-radius: 20px;
+  @media (max-width: 415px) {
+    width: 100%;
+    height: 200px;
+  }
 `;
 const MainText = styled.div`
   max-width: 980px;
