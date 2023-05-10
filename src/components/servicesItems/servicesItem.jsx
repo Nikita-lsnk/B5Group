@@ -19,6 +19,10 @@ export default ServicesItem
 const ServicesImg = styled.img`
   border-radius:20px;
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
+    @media (max-width: 415px) { 
+      width:100%;
+      height:200px;
+    } 
 `;
 const ServicesTitle = styled.div`
   font-family: 'San Francisco Pro Display Semibold';
@@ -34,6 +38,10 @@ const ServicesTitle = styled.div`
   position:absolute;
   bottom:0;
   max-width:250px;
+    @media (max-width: 415px) { 
+      bottom:0;
+      font-size: 16px;
+    } 
 
 `;
 const ServicesItemsBlock = styled.div`

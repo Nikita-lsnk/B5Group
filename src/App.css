@@ -123,8 +123,19 @@ body {
 .ymaps-2-1-79-map-bg,
 .ymaps-2-1-79-islets_map-lang-ru {
   min-width: 600px !important;
-  min-height: 400px !important;
-  background: none !important;
+  min-height: 310px !important;
+  background: none !important; 
 }
 
-
+@media (max-width:415px) {
+  .ymaps-2-1-79-map,
+  .ymaps-2-1-79-i-ua_js_yes,
+  .ymaps-2-1-79-map-bg,
+  .ymaps-2-1-79-islets_map-lang-ru {
+      min-width: 100% !important;
+      min-height: 310px !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      object-fit: cover !important;
+  }
+}
