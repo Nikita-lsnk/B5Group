@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import Container from '../../components/container/Container';
-import ProductItem from '../../components/productItems/productItem';
+import ProductItem from '../../components/productItems/ProductItem';
 import ServicesItem from '../../components/servicesItems/ServicesItem';
 import backgroundProduct1 from '../../image/product/backgroundProduct1.jpg';
 import backgroundProduct2 from '../../image/product/backgroundProduct2.jpg';
