@@ -10,47 +10,47 @@ const ReqTable = () => {
     <MainTable>
       <RowGray $isDarkTheme={isDarkTheme}>
         <RowInfo>Полное наименование:</RowInfo>
-        <RowInfo>Общество с ограниченной ответственностью «Б5ГРУПП»</RowInfo>
+        <RowInfoText>Общество с ограниченной ответственностью «Б5ГРУПП»</RowInfoText>
       </RowGray>
       <RowWhite $isDarkTheme={isDarkTheme}>
         <RowInfo>Сокращенное наименование:</RowInfo>
-        <RowInfo>ООО «Б5ГРУПП»</RowInfo>
+        <RowInfoText>ООО «Б5ГРУПП»</RowInfoText>
       </RowWhite >
       <RowGray $isDarkTheme={isDarkTheme}>
         <RowInfo>ИНН/КПП:</RowInfo>
-        <RowInfo>7718286905/771801001</RowInfo>
+        <RowInfoText>7718286905/771801001</RowInfoText>
       </RowGray>
       <RowWhite $isDarkTheme={isDarkTheme}>
         <RowInfo>ОГРН:</RowInfo>
-        <RowInfo>5157746108383</RowInfo>
+        <RowInfoText>5157746108383</RowInfoText>
       </RowWhite>
       <RowGray $isDarkTheme={isDarkTheme}>
         <RowInfo>Юридический адрес:</RowInfo>
-        <RowInfo>107076, город Москва, Колодезный пер., д. 14, эт 6 пом XIII ком 41 рм8</RowInfo>
+        <RowInfoText>107076, город Москва, Колодезный пер., д. 14, эт 6 пом XIII ком 41 рм8</RowInfoText>
       </RowGray>
       <RowWhite $isDarkTheme={isDarkTheme}>
         <RowInfo>Фактический адрес:</RowInfo>
-        <RowInfo>г. Тамбов, ул. Сергеева-Ценского, д. 36/49, пом. 2, офис 5</RowInfo>
+        <RowInfoText>г. Тамбов, ул. Сергеева-Ценского, д. 36/49, пом. 2, офис 5</RowInfoText>
       </RowWhite >
       <RowGray $isDarkTheme={isDarkTheme}>
         <RowInfo>Телефон, факс:</RowInfo>
-        <RowInfo>+7 (495) 407-99-20</RowInfo>
+        <RowInfoText>+7 (495) 407-99-20</RowInfoText>
       </RowGray>
       <RowWhite $isDarkTheme={isDarkTheme}>
         <RowInfo>Электронная почта:</RowInfo>
-        <RowInfo>info@b5g.ru</RowInfo>
+        <RowInfoText>info@b5g.ru</RowInfoText>
       </RowWhite>
       <RowGray $isDarkTheme={isDarkTheme}>
         <RowInfo>Сайт:</RowInfo>
-        <RowInfo>http://b5g.ru</RowInfo>
+        <RowInfoText>http://b5g.ru</RowInfoText>
       </RowGray>
       <RowWhite $isDarkTheme={isDarkTheme}>
         <RowInfo $isDarkTheme={isDarkTheme}>Банковские реквизиты:</RowInfo>
-        <RowInfo $isDarkTheme={isDarkTheme}>
+        <RowInfoText $isDarkTheme={isDarkTheme}>
           БИК 044525225<br />
           Р/С 40702810138000308147,<br />
           К/С 30101810400000000225
-        </RowInfo>
+        </RowInfoText>
       </RowWhite>
     </MainTable>
   )
@@ -67,17 +67,32 @@ const RowGray = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 16px;
-  background-color: ${props => props.$isDarkTheme ? "#676767" : "#ECF1F4"};
+  background-color: ${props => props.$isDarkTheme ? "#323940" : "#ECF1F4"};
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  @media (max-width: 415px) {
+    flex-direction: column;
+    gap: 8px;
+  }
 `;
 const RowWhite = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 16px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  @media (max-width: 415px) {
+    flex-direction: column;
+    gap: 8px;
+  }
 `;
 const RowInfo = styled.span`
   display: flex;
   width: 50%;
+  @media (max-width: 415px) {
+    width: fit-content;
+    
+  }
   
+`;
+const RowInfoText = styled(RowInfo)`
+  font-family: 'San Francisco Pro Display Semibold';
 `;
