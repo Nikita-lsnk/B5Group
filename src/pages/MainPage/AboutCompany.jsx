@@ -118,6 +118,8 @@ const MainInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  
+  
 `;
 
 const MainTitle = styled.div`
@@ -129,19 +131,32 @@ const Title = styled.span`
   font-size: 24px;
   line-height: 31.2px; 
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  @media (max-width: 415px) {
+    font-size: 20px;
+    line-height: 31.03px;
+  }
   
 `;
 const MainImg = styled.div`
-
+  @media (max-width: 415px) {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 0px);
+  }
 `;
 const Img = styled.img`
   border-radius: 20px;
+  @media (max-width: 415px) {
+    width: 100%;
+    height: 200px;
+  }
 `;
 const MainText = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
   max-width: 980px;
+  
 `;
 const AboutTitle = styled.div`
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
@@ -149,29 +164,34 @@ const AboutTitle = styled.div`
   font-weight: 400;
   line-height: 24.82px;
   text-align: justify;
+  @media (max-width: 415px) {
+    font-size: 14px;
+  }
 `;
 const AdvantBlock = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  
 `;
 const SubTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 18px;
   line-height: 28px;
-  letter-spacing: 0.1em;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
 `;
 const MainAdvant = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  
 `;
 const AdvantEnd = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
   max-width: 980px;
+  
 `;
 const WorkBlock = styled.div`
   display: flex;

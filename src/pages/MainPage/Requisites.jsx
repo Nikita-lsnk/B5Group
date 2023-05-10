@@ -37,9 +37,14 @@ const Title = styled.span`
   font-size: 24px;
   line-height: 31.2px; 
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  @media (max-width: 415px) {
+    font-size: 20px;
+    line-height: 21.72px;
+  }
 `;
 
 const MainInfo = styled.div`
+  
 `;
 
 const SubTitle = styled.span`
@@ -47,4 +52,5 @@ const SubTitle = styled.span`
   font-size: 16px;
   font-weight: 400;
   line-height: 24.82px;
+  
 `;
