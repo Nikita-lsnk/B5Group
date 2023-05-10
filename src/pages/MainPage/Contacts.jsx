@@ -3,8 +3,9 @@ import styled from 'styled-components'
 import Container from '../../components/container/Container'
 import logoTgImg from '../../image/contact/tgLarge.svg'
 import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
+import markerMapImg from '../../image/markerMap/pointMap.svg'
 import { Link } from 'react-router-dom'
-import { YMaps, Map, Placemark } from "react-yandex-maps";
+import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useContext } from 'react'
 import { DarkModeContext } from '../../App'
 
@@ -53,13 +54,13 @@ const Contacts = () => {
             <YMaps>
               <Map defaultState={
                 {
-                  center: [55.807744, 37.508750],
-                  zoom: 13
+                  center: [55.809499, 37.500244],
+                  zoom: 14.5
                 }}
               >
                 <Placemark geometry={[55.807744, 37.508750]} options={{
                   iconLayout: 'default#image',
-                  iconImageHref: 'https://cdn-icons-png.flaticon.com/512/1397/1397898.png',
+                  iconImageHref: 'https://cdn-icons-png.flaticon.com/512/10238/10238812.png',
                   iconImageSize: [60, 60],
                   iconImageOffset: [-40, -90]
                 }}
@@ -129,7 +130,7 @@ const OperatingMode = styled.div`
 `;
 
 const MapPoint = styled.div`
-  min-width:500px;
+  min-width:600px;
   min-height:400px;
 `;
 
