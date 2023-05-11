@@ -34,7 +34,8 @@ const AdvantList = styled.div`
   align-items: center;
   text-align: justify;
   @media screen and (max-width: 415px) {
-    align-items: start;
+    align-items: flex-start;
+    text-align: left;
   }
 `;
 

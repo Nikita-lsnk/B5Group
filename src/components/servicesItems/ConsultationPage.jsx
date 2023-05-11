@@ -110,5 +110,6 @@ const SubTitle = styled.div`
   @media screen and (max-width: 415px) {
     font-size: 14px;
     line-height: 21.72px;
+    text-align: left;
   }
 `;

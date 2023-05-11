@@ -55,7 +55,7 @@ const PrivacyPolicyText = styled.div`
       font-weight: 400;
       font-size: 14px;
       line-height: 155.14%;
-      text-align: start;
+      text-align: left;
     }
 
 `;

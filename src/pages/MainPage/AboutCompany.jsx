@@ -166,6 +166,7 @@ const AboutTitle = styled.div`
   text-align: justify;
   @media screen and (max-width: 415px) {
     font-size: 14px;
+    text-align: left;
   }
 `;
 const AdvantBlock = styled.div`
