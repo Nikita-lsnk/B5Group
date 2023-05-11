@@ -38,7 +38,7 @@ const ServicesTitle = styled.div`
   position:absolute;
   bottom:0;
   max-width:250px;
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       bottom:0;
       font-size: 16px;
     } 

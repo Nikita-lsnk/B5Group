@@ -65,13 +65,13 @@ const MainTitle = styled.span`
   font-size: 24px;
   line-height: 31.2px; 
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     font-size: 20px;
     line-height: 31.03px;
   }
 `;
 const MainImg = styled.div`
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     display: flex;
     align-items: center;
     width: calc(100% - 0px);
@@ -79,7 +79,7 @@ const MainImg = styled.div`
 `;
 const Img = styled.img`
   border-radius: 20px;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
   }

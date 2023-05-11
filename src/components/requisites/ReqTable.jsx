@@ -69,7 +69,7 @@ const RowGray = styled.div`
   padding: 16px;
   background-color: ${props => props.$isDarkTheme ? "#323940" : "#ECF1F4"};
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     flex-direction: column;
     gap: 8px;
   }
@@ -79,7 +79,7 @@ const RowWhite = styled.div`
   justify-content: space-between;
   padding: 16px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     flex-direction: column;
     gap: 8px;
   }
@@ -87,7 +87,7 @@ const RowWhite = styled.div`
 const RowInfo = styled.span`
   display: flex;
   width: 50%;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     width: fit-content;
     
   }

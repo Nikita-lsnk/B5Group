@@ -67,7 +67,7 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       font-style: normal;
       font-weight: 600;
       font-size: 20px;

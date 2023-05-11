@@ -127,7 +127,7 @@ body {
   background: none !important; 
 }
 
-@media (max-width:415px) {
+@media screen and (max-width:415px) {
   .ymaps-2-1-79-map,
   .ymaps-2-1-79-i-ua_js_yes,
   .ymaps-2-1-79-map-bg,

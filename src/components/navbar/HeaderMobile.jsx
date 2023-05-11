@@ -105,7 +105,7 @@ const WrapperHeaderMobile = styled.div`
   padding-bottom:24px;
   padding-left:16px;
   display:none; 
-     @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       display:flex;
       
     }

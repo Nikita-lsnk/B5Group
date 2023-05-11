@@ -22,7 +22,7 @@ const SubTitle = styled.span`
   font-weight: 400;
   line-height: 24.82px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#000"};
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     font-size: 14px;
     font-weight: 21.72px;
   }
@@ -33,7 +33,7 @@ const AdvantList = styled.div`
   gap: 16px;
   align-items: center;
   text-align: justify;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     align-items: start;
   }
 `;

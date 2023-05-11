@@ -58,7 +58,7 @@ const Wrapper = styled.div`
   width: 100%;
   margin: 0;
   background-color: ${props => props.$isDarkTheme ? "#22272B" : "white"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       flex-direction:column;
   }
 `;
@@ -66,7 +66,7 @@ const Wrapper = styled.div`
 const Container = styled.div`
   display: flex;
   margin: 0 auto;
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       margin-top:50px;
     }
 `;

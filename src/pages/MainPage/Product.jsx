@@ -72,9 +72,6 @@ const ServiceInner = styled.div`
   display: flex;
   flex-direction:column;
   gap:24px;
-    @media (max-width: 415px) { 
-    } 
-
 `;
 
 const ServicesItems = styled.div`
