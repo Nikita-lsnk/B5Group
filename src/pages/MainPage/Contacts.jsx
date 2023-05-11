@@ -81,7 +81,7 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       font-size:20px;
     }
 
@@ -90,7 +90,7 @@ const Title = styled.div`
 const FindCompany = styled.div`
   display: flex;
   justify-content: space-between;
-    @media (max-width: 415px) { 
+    @media screen and(max-width: 415px) { 
       flex-direction:column;
       gap:26px;
     }
@@ -113,7 +113,7 @@ const ContactCompany = styled.div`
   line-height: 25px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   gap: 16px;
-      @media (max-width: 415px) { 
+     @media screen and (max-width: 415px) { 
       font-style: normal;
       font-weight: 400;
       font-size: 14px;

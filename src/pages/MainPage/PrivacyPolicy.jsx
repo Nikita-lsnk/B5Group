@@ -50,7 +50,7 @@ const PrivacyPolicyText = styled.div`
   color: #676767;
   text-align: justify;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       font-style: normal;
       font-weight: 400;
       font-size: 14px;
