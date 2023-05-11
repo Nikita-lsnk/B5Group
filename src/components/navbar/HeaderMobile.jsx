@@ -16,8 +16,8 @@ const HeaderMobile = () => {
 
   return (
 
-    <ContainerHeaderMobile>
-      <WrapperHeaderMobile $isDarkTheme={isDarkTheme}>
+    <WrapperHeaderMobile $isDarkTheme={isDarkTheme}>
+      <ContainerHeaderMobile >
         <NavContent>
           <MainLogoMobileLink to="/">
             <MainLogoMobile
@@ -26,7 +26,7 @@ const HeaderMobile = () => {
               onClick={() => setNav(false)} />
           </MainLogoMobileLink>
           <BurgerBtn onClick={() => setNav(!nav)}>
-            {nav ? <AiOutlineClose size={25} color={isDarkTheme ? 'white' : 'black'} /> : <AiOutlineMenu color={isDarkTheme ? 'white' : 'black'} size={25} />}
+            {nav ? <AiOutlineClose size={25} color={isDarkTheme ? 'white' : '#676767'} /> : <AiOutlineMenu color={isDarkTheme ? 'white' : '#676767'} size={25} />}
           </BurgerBtn>
         </NavContent>
         <MenuContent onClick={() => setNav(false)} className={nav ? "active" : ""} $isDarkTheme={isDarkTheme}>
@@ -75,8 +75,8 @@ const HeaderMobile = () => {
             </InfoCompany>
           </DownContent>
         </MenuContent>
-      </WrapperHeaderMobile>
-    </ContainerHeaderMobile>
+      </ContainerHeaderMobile>
+    </WrapperHeaderMobile>
 
   )
 }
@@ -90,19 +90,23 @@ const MainLogoMobileLink = styled(Link)`
 `;
 const MainLogoMobile = styled.img` 
 `;
-const WrapperHeaderMobile = styled.div`
+const ContainerHeaderMobile = styled.div`
   display: flex;
   width: 100%;
   flex-direction: column;
   
 `;
-const ContainerHeaderMobile = styled.div`
+const WrapperHeaderMobile = styled.div`
+  z-index:12;
+  background: ${props => props.$isDarkTheme ? "#22272B" : "white"};
+  position:fixed;
   width:100%;
-  padding-top:24px ;
-  padding-left:16px ;
-  display:none;
-      @media (max-width: 415px) { 
-        display:flex;
+  padding-top:24px;
+  padding-bottom:24px;
+  padding-left:16px;
+  display:none; 
+     @media (max-width: 415px) { 
+      display:flex;
     }
 `;
 const NavContent = styled.div`

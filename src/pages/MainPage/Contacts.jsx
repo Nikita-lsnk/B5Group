@@ -140,6 +140,7 @@ const MapPoint = styled.div`
     @media (max-width: 415px) { 
         min-width:fit-content;
         min-height:fit-content;
+        padding-bottom: 70px;
     }
 `;
 
