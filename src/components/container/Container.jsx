@@ -12,6 +12,7 @@ const Container = styled.div`
   min-width:1000px;
   padding-left:305px;
   @media (max-width: 415px) { 
+    margin-top:50px;
     padding:24px 16px; 
     min-width:fit-content;
     width:fit-content;

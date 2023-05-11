@@ -107,7 +107,7 @@ const WrapperHeaderMobile = styled.div`
   display:none; 
      @media (max-width: 415px) { 
       display:flex;
-      margin-top:50px;
+      
     }
 `;
 const NavContent = styled.div`
