@@ -46,7 +46,7 @@ const Contacts = () => {
                   geometry={[55.807744, 37.50875]}
                   options={{
                     iconLayout: "default#image",
-                    iconImageHref: "src/image/markerMap/pointMap.svg",
+                    iconImageHref: "/markerMap/pointMap.svg",
                     iconImageSize: [110, 110],
                     iconImageOffset: [-80, -120],
                   }}
