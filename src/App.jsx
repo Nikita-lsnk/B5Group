@@ -66,4 +66,7 @@ const Wrapper = styled.div`
 const Container = styled.div`
   display: flex;
   margin: 0 auto;
+    @media (max-width: 415px) { 
+      margin-top:50px;
+    }
 `;
