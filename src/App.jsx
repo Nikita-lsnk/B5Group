@@ -15,7 +15,7 @@ import ConsultationPage from './components/servicesItems/ConsultationPage'
 import CreateProductPage from './components/servicesItems/CreateProductPage'
 import SoftwarePage from './components/servicesItems/SoftwarePage'
 import { useState, createContext } from 'react'
-
+import HeaderMobile from './components/navbar/HeaderMobile'
 
 
 
@@ -28,6 +28,7 @@ const App = () => {
   return (
     <DarkModeContext.Provider value={{ isDarkTheme, setIsDarkTheme }}>
       <Wrapper $isDarkTheme={isDarkTheme}>
+        <HeaderMobile />
         <Container >
           <Header/>
           <Routes>
@@ -57,6 +58,9 @@ const Wrapper = styled.div`
   width: 100%;
   margin: 0;
   background-color: ${props => props.$isDarkTheme ? "#22272B" : "white"};
+    @media (max-width: 415px) { 
+      flex-direction:column;
+  }
 `;
 
 const Container = styled.div`
