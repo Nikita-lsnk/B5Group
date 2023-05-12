@@ -1,12 +1,12 @@
-import React from 'react'
-import styled from 'styled-components'
-import Container from '../../components/container/Container'
-import logoTgImg from '../../image/contact/tgLarge.svg'
-import logoWhatsAppImg from '../../image/contact/whatsAppLarge.svg'
-import { Link } from 'react-router-dom'
+import React from "react";
+import styled from "styled-components";
+import Container from "../../components/container/Container";
+import logoTgImg from "../../image/contact/tgLarge.svg";
+import logoWhatsAppImg from "../../image/contact/whatsAppLarge.svg";
+import { Link } from "react-router-dom";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
-import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { useContext } from "react";
+import { DarkModeContext } from "../../App";
 
 const Contacts = () => {
   const { isDarkTheme } = useContext(DarkModeContext);
@@ -17,134 +17,115 @@ const Contacts = () => {
         <FindCompany>
           <Contact>
             <ContactCompany $isDarkTheme={isDarkTheme}>
-              <EmailCompany>
-                info@b5g.ru
-              </EmailCompany>
-              <PhoneNumberCompany>
-                +7 (495) 407-99-20
-              </PhoneNumberCompany>
+              <EmailCompany>info@b5g.ru</EmailCompany>
+              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
               <AddressCompany>
-                г. Москва,<br />
+                г. Москва,
+                <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
             <ContactCompany $isDarkTheme={isDarkTheme}>
-              <OperatingMode>
-                Режим работы
-              </OperatingMode>
-              <PhoneNumberCompany>
-                +7 (495) 407-99-20
-              </PhoneNumberCompany>
+              <OperatingMode>Режим работы</OperatingMode>
+              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
               <AddressCompany>
                 г. Москва, <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
           </Contact>
-          <MapPoint >
+          <MapPoint>
             <YMaps>
-              <Map defaultState={
-                {
-                  center: [55.807744, 37.508750],
-                  zoom: 14.5
+              <Map
+                defaultState={{
+                  center: [55.807744, 37.50875],
+                  zoom: 14.5,
                 }}
               >
-                <Placemark geometry={[55.807744, 37.508750]} options={{
-                  iconLayout: 'default#image',
-                  iconImageHref: 'src/image/markerMap/pointMap.svg',
-                  iconImageSize: [110, 110],
-                  iconImageOffset: [-80, -120]
-                }}
+                <Placemark
+                  geometry={[55.807744, 37.50875]}
+                  options={{
+                    iconLayout: "default#image",
+                    iconImageHref: "/markerMap/pointMap.svg",
+                    iconImageSize: [110, 110],
+                    iconImageOffset: [-80, -120],
+                  }}
                 />
               </Map>
             </YMaps>
           </MapPoint>
         </FindCompany>
-      </ContactsInner >
+      </ContactsInner>
     </Container>
+  );
+};
 
-  )
-}
-
-export default Contacts
-
+export default Contacts;
 
 const ContactsInner = styled.div`
   display: flex;
-  flex-direction:column;
+  flex-direction: column;
   gap: 24px;
 `;
 const Title = styled.div`
-  font-family: 'San Francisco Pro Display Regular';
+  font-family: "San Francisco Pro Display Regular";
   font-style: normal;
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
-      font-size:20px;
-    }
-
+  color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
+  @media screen and (max-width: 415px) {
+    font-size: 20px;
+  }
 `;
 
 const FindCompany = styled.div`
   display: flex;
   justify-content: space-between;
-    @media (max-width: 415px) { 
-      flex-direction:column;
-      gap:26px;
-    }
+  @media screen and (max-width: 415px) {
+    flex-direction: column;
+    gap: 26px;
+  }
 `;
 
 const Contact = styled.div`
   display: flex;
-  flex-direction:column;
-  gap:48px;
+  flex-direction: column;
+  gap: 48px;
 `;
-
 
 const ContactCompany = styled.div`
   display: flex;
   flex-direction: column;
-  font-family: 'San Francisco Pro Display Regular';
+  font-family: "San Francisco Pro Display Regular";
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 25px;
-  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
+  color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
   gap: 16px;
-      @media (max-width: 415px) { 
-      font-style: normal;
-      font-weight: 400;
-      font-size: 14px;
-      line-height: 155.14%;
-    }
+  @media screen and (max-width: 415px) {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 155.14%;
+  }
 `;
 
-const EmailCompany = styled.div`
+const EmailCompany = styled.div``;
 
-`;
+const PhoneNumberCompany = styled.div``;
 
-const PhoneNumberCompany = styled.div`
-`;
+const AddressCompany = styled.div``;
 
-const AddressCompany = styled.div`
-`;
-
-const OperatingMode = styled.div`
-`;
+const OperatingMode = styled.div``;
 
 const MapPoint = styled.div`
-  min-width:600px;
-  min-height:fit-content;
-    @media (max-width: 415px) { 
-        min-width:fit-content;
-        min-height:fit-content;
-    }
+  min-width: 600px;
+  min-height: fit-content;
+  @media screen and (max-width: 415px) {
+    min-width: fit-content;
+    min-height: fit-content;
+    padding-bottom: 70px;
+  }
 `;
-
-
-
-
-
-

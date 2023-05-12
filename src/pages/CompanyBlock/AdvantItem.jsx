@@ -26,13 +26,13 @@ export default AdvantItem
 const AdvantList = styled.div`
   display: flex;
   gap: 16px;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     flex-direction: column;
   }
 `;
 const BlockLogo = styled.div`
   position: relative;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     width: calc(100% - 0px);
   }
 `;
@@ -46,7 +46,7 @@ const BlockText = styled.span`
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
   line-height: 31.2px;
   max-width: 350px;
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     font-size: 16px;
     line-height: 20.08px;
     max-width: 265px;
@@ -70,14 +70,14 @@ const AdvantSubtitle = styled.span`
   font-weight: 400;
   line-height: 31.03px;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     font-size: 14px;
   }
 `;
 const Img = styled.img`
   border-radius: 20px;
   box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.25);
-  @media (max-width: 415px) {
+  @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
   }

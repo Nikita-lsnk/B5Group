@@ -50,12 +50,12 @@ const PrivacyPolicyText = styled.div`
   color: #676767;
   text-align: justify;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       font-style: normal;
       font-weight: 400;
       font-size: 14px;
       line-height: 155.14%;
-      text-align: start;
+      text-align: left;
     }
 
 `;
@@ -67,12 +67,10 @@ const Title = styled.div`
   font-size: 24px;
   line-height: 130%;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
-    @media (max-width: 415px) { 
+    @media screen and (max-width: 415px) { 
       font-style: normal;
       font-weight: 600;
       font-size: 20px;
       line-height: 31px;
     }
-
-
 `;
