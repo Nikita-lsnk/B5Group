@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite';
 
 const AdvantItem = ({picture, title, why, subtitle}) => {
 
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <AdvantList>

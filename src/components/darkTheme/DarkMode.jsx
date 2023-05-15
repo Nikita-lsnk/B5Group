@@ -6,7 +6,7 @@ import { usePersistentStore } from "../../store/RootStore";
 import { observer } from "mobx-react-lite";
 
 const DarkMode = () => {
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme, setIsDarkTheme } = useContext(DarkModeContext);
   const ToggleTheme = () => {
     SiteStore.setDarkMode();

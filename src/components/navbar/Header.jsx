@@ -12,7 +12,7 @@ import { useContext } from "react";
 import { observer } from "mobx-react-lite";
 
 const Header = () => {
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <WrapperHeader $isDarkTheme={SiteStore.CheckDarkMode()}>

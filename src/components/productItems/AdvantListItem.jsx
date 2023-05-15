@@ -6,7 +6,7 @@ import { usePersistentStore } from "../../store/RootStore";
 // import { DarkModeContext } from '../../App'
 
 const AdvantListItem = ({ picture, subtitle }) => {
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <AdvantList>

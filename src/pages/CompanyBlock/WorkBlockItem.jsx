@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite';
 
 const WorkBlockItem = ({picture, textMini, why, title}) => {
 
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <WorkItem>

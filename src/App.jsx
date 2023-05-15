@@ -16,7 +16,7 @@ import CreateProductPage from './components/servicesItems/CreateProductPage'
 import SoftwarePage from './components/servicesItems/SoftwarePage'
 import { useState, createContext } from 'react'
 import HeaderMobile from './components/navbar/HeaderMobile'
-import { PersistentStoreProvider, usePersistentStore } from './store/RootStore'
+import { usePersistentStore } from './store/RootStore'
 import { observer } from 'mobx-react-lite'
 
 
@@ -26,10 +26,10 @@ import { observer } from 'mobx-react-lite'
 
 const App = () => {
   // const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
 
   return (
-    <PersistentStoreProvider>
+    
       <Wrapper $isDarkTheme={SiteStore.CheckDarkMode()}>
         <HeaderMobile />
         <Container >
@@ -49,7 +49,7 @@ const App = () => {
           </Routes>
         </Container>
       </Wrapper>
-    </PersistentStoreProvider>
+    
     
       
     

@@ -17,7 +17,7 @@ import { observer } from 'mobx-react-lite';
 
 const Product = () => {
 
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
