@@ -2,14 +2,14 @@ import { types } from "mobx-state-tree";
 
 export const SiteStore = types.model(
   {
-  is_dark_mode: false
-}
+    is_dark_mode: false
+  }
 ).actions((self) => ({
-  setrDarkMode(){
+  setDarkMode() {
     self.is_dark_mode = !self.is_dark_mode
   }
 })).views((self) => ({
-  CheckDarkMode(){
+  CheckDarkMode() {
     return self.is_dark_mode
   }
 }));
