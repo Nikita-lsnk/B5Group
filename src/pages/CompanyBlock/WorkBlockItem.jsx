@@ -1,19 +1,23 @@
 import React from 'react'
 import styled from 'styled-components'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const WorkBlockItem = ({picture, textMini, why, title}) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <WorkItem>
       <BlockLogo>
         <Img src={picture} alt='logo' />
-        <BlockTextMini $isDarkTheme={isDarkTheme}>{textMini}</BlockTextMini>
+        <BlockTextMini $isDarkTheme={SiteStore.CheckDarkMode()}>{textMini}</BlockTextMini>
       </BlockLogo>
       <WorkInfo>
-        <BlockWhy $isDarkTheme={isDarkTheme}>{why}</BlockWhy>
-        <AboutTitle $isDarkTheme={isDarkTheme}>
+        <BlockWhy $isDarkTheme={SiteStore.CheckDarkMode()}>{why}</BlockWhy>
+        <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
           {title}
         </AboutTitle>
       </WorkInfo>
@@ -21,7 +25,7 @@ const WorkBlockItem = ({picture, textMini, why, title}) => {
   )
 }
 
-export default WorkBlockItem
+export default observer(WorkBlockItem)
 
 const WorkItem = styled.div`
   display: flex;

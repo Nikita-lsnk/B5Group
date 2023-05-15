@@ -6,17 +6,21 @@ import logoWhatsAppImg from "../../image/contact/whatsAppLarge.svg";
 import { Link } from "react-router-dom";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useContext } from "react";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from "../../App";
 
 const Contacts = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ContactsInner>
-        <Title $isDarkTheme={isDarkTheme}>Контакты</Title>
+        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Контакты</Title>
         <FindCompany>
           <Contact>
-            <ContactCompany $isDarkTheme={isDarkTheme}>
+            <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
               <EmailCompany>info@b5g.ru</EmailCompany>
               <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
               <AddressCompany>
@@ -25,7 +29,7 @@ const Contacts = () => {
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
-            <ContactCompany $isDarkTheme={isDarkTheme}>
+            <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
               <OperatingMode>Режим работы</OperatingMode>
               <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
               <AddressCompany>
@@ -60,7 +64,7 @@ const Contacts = () => {
   );
 };
 
-export default Contacts;
+export default observer(Contacts);
 
 const ContactsInner = styled.div`
   display: flex;

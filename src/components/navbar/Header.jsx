@@ -6,28 +6,31 @@ import logoWhatsApp from "../../image/header/logoWhatsApp.svg";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import DarkMode from "../darkTheme/DarkMode";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+// import { DarkModeContext } from "../../App";
 import { useContext } from "react";
+import { observer } from "mobx-react-lite";
 
 const Header = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
-    <WrapperHeader $isDarkTheme={isDarkTheme}>
+    <WrapperHeader $isDarkTheme={SiteStore.CheckDarkMode()}>
       <MainContent>
         <LogoLink to="/">
           <MainLogoImg
-            src={isDarkTheme ? mainLogoWhite : mainLogoGray}
+            src={SiteStore.CheckDarkMode() ? mainLogoWhite : mainLogoGray}
             alt="Лого"
           />
         </LogoLink>
         <NavLink>
-          <StyledLink $isDarkTheme={isDarkTheme} to="/">
+          <StyledLink $isDarkTheme={SiteStore.CheckDarkMode()} to="/">
             Услуги
           </StyledLink>
-          <StyledLink $isDarkTheme={isDarkTheme} to="/aboutCompany">
+          <StyledLink $isDarkTheme={SiteStore.CheckDarkMode()} to="/aboutCompany">
             О компании
           </StyledLink>
-          <StyledLink $isDarkTheme={isDarkTheme} to="/contacts">
+          <StyledLink $isDarkTheme={SiteStore.CheckDarkMode()} to="/contacts">
             Контакты
           </StyledLink>
         </NavLink>
@@ -46,11 +49,11 @@ const Header = () => {
         </MainInfo>
         <InfoCompany>
           <PolicyBlock>
-            <CompanyLink $isDarkTheme={isDarkTheme} to="/privacyPolicy">
+            <CompanyLink $isDarkTheme={SiteStore.CheckDarkMode()} to="/privacyPolicy">
               Политика <br />
               конфиденциальности
             </CompanyLink>
-            <CompanyLink $isDarkTheme={isDarkTheme} to="requisites">
+            <CompanyLink $isDarkTheme={SiteStore.CheckDarkMode()} to="requisites">
               Реквизиты
             </CompanyLink>
           </PolicyBlock>
@@ -63,7 +66,8 @@ const Header = () => {
   );
 };
 
-export default Header;
+
+export default observer(Header);
 
 const WrapperHeader = styled.div`
   margin: 0 auto;

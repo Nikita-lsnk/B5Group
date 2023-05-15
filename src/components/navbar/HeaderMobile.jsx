@@ -4,22 +4,25 @@ import LogoMobileGrayImg from "../../image/header/MainLogoMobileGray.svg";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import DarkMode from "../darkTheme/DarkMode";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+// import { DarkModeContext } from "../../App";
 import { useContext } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import "./Mobile.css";
+import { observer } from "mobx-react-lite";
 
 const HeaderMobile = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   const [nav, setNav] = useState(false);
 
   return (
-    <WrapperHeaderMobile $isDarkTheme={isDarkTheme}>
+    <WrapperHeaderMobile $isDarkTheme={SiteStore.CheckDarkMode()}>
       <ContainerHeaderMobile>
         <NavContent>
           <MainLogoMobileLink to="/">
             <MainLogoMobile
-              src={isDarkTheme ? LogoMobileWhiteImg : LogoMobileGrayImg}
+              src={SiteStore.CheckDarkMode() ? LogoMobileWhiteImg : LogoMobileGrayImg}
               alt="Лого"
               onClick={() => setNav(false)}
             />
@@ -28,11 +31,11 @@ const HeaderMobile = () => {
             {nav ? (
               <AiOutlineClose
                 size={25}
-                color={isDarkTheme ? "white" : "#676767"}
+                color={SiteStore.CheckDarkMode() ? "white" : "#676767"}
               />
             ) : (
               <AiOutlineMenu
-                color={isDarkTheme ? "white" : "#676767"}
+                color={SiteStore.CheckDarkMode() ? "white" : "#676767"}
                 size={25}
               />
             )}
@@ -41,26 +44,26 @@ const HeaderMobile = () => {
         <MenuContent
           onClick={() => setNav(false)}
           className={nav ? "active" : ""}
-          $isDarkTheme={isDarkTheme}
+          $isDarkTheme={SiteStore.CheckDarkMode()}
         >
           <MainContent onClick={(e) => e.stopPropagation()}>
             <NavLink>
               <StyledLink
-                $isDarkTheme={isDarkTheme}
+                $isDarkTheme={SiteStore.CheckDarkMode()}
                 to="/"
                 onClick={() => setNav(false)}
               >
                 Услуги
               </StyledLink>
               <StyledLink
-                $isDarkTheme={isDarkTheme}
+                $isDarkTheme={SiteStore.CheckDarkMode()}
                 to="/aboutCompany"
                 onClick={() => setNav(false)}
               >
                 О компании
               </StyledLink>
               <StyledLink
-                $isDarkTheme={isDarkTheme}
+                $isDarkTheme={SiteStore.CheckDarkMode()}
                 to="/contacts"
                 onClick={() => setNav(false)}
               >
@@ -71,13 +74,13 @@ const HeaderMobile = () => {
           <DownContent onClick={(e) => e.stopPropagation()}>
             <MainInfo>
               <WorkMode>
-                <Title $isDarkTheme={isDarkTheme}>Режим работы</Title>
-                <Title $isDarkTheme={isDarkTheme}>Пн - Пт: 9.00 - 18.00</Title>
-                <Title $isDarkTheme={isDarkTheme}>Сб - Вс: Выходные</Title>
+                <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Режим работы</Title>
+                <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Пн - Пт: 9.00 - 18.00</Title>
+                <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Сб - Вс: Выходные</Title>
               </WorkMode>
               <DarkModeBlock>
                 <DarkMode />
-                <DarkModeTitle $isDarkTheme={isDarkTheme}>
+                <DarkModeTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
                   Тёмный режим
                 </DarkModeTitle>
               </DarkModeBlock>
@@ -85,7 +88,7 @@ const HeaderMobile = () => {
             <InfoCompany>
               <PolicyBlock>
                 <CompanyLink
-                  $isDarkTheme={isDarkTheme}
+                  $isDarkTheme={SiteStore.CheckDarkMode()}
                   to="/privacyPolicy"
                   onClick={() => setNav(false)}
                 >
@@ -93,7 +96,7 @@ const HeaderMobile = () => {
                   конфиденциальности
                 </CompanyLink>
                 <CompanyLink
-                  $isDarkTheme={isDarkTheme}
+                  $isDarkTheme={SiteStore.CheckDarkMode()}
                   to="requisites"
                   onClick={() => setNav(false)}
                 >
@@ -101,7 +104,7 @@ const HeaderMobile = () => {
                 </CompanyLink>
               </PolicyBlock>
               <Signature>
-                <Title $isDarkTheme={isDarkTheme}>
+                <Title $isDarkTheme={SiteStore.CheckDarkMode()}>
                   ©️ {new Date().getFullYear()} OOO “Б5Г”{" "}
                 </Title>
               </Signature>
@@ -113,7 +116,7 @@ const HeaderMobile = () => {
   );
 };
 
-export default HeaderMobile;
+export default observer(HeaderMobile);
 
 const BurgerBtn = styled.div`
   align-self: center;

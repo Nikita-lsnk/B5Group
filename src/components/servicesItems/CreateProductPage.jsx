@@ -6,61 +6,65 @@ import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
 import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const CreateProductPage = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Управление циклом создания продукта</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Управление циклом создания продукта</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={createLogo} alt='logo' />
         </MainImg>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Разработка и развитие какого-либо продукта осуществляется последовательно, проходя через несколько этапов, некоторые из которых идут параллельно.
           </SubTitle>
         </MainText>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Что входит в жизненный цикл</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Что входит в жизненный цикл</MainTitle>
         </MainInfo>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Под жизненным циклом понимается условная схема, в которую входят этапы создания ПО:
           </SubTitle>
         </MainText>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Сбор и анализ требований к программному продукту.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка документации для всех требований к продукту.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка дизайна продукта.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка программного обеспечения.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Прохождение различных тестов.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite }
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite }
             subtitle={'Ввод в эксплуатацию и поддержка ПО.'}
           />
 
         </MainText>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             ООО «Б5ГРУПП» осуществляет проекты по созданию и развитию оригинального ПО различного класса, которое позволяет полностью или же частично автоматизировать процессы бизнеса организации любого масштаба.<br /><br />
 
             Охват всего жизненного цикла разработки сложных IT-решений с большим количеством функциональных возможностей происходит в короткие сроки благодаря технологической базе компании и высочайшей квалификации работников, имеющих богатый опыт в разработке программного обеспечения.<br /><br />
@@ -73,7 +77,7 @@ const CreateProductPage = () => {
   )
 }
 
-export default CreateProductPage
+export default observer(CreateProductPage)
 
 const MainContent = styled.div`
   display: flex;

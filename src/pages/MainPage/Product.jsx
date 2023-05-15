@@ -11,14 +11,18 @@ import backgroundService2 from "../../image/product/backgroundServices2.jpg";
 import backgroundService3 from "../../image/product/backgroundServices3.jpg";
 import backgroundService4 from "../../image/product/backgroundServices4.jpg";
 import { useContext } from "react";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from "../../App";
 
 const Product = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ServiceInner>
-        <Title $isDarkTheme={isDarkTheme}>Продукты</Title>
+        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Продукты</Title>
         <ProductItems>
           <Link to="/digitalPage">
             <ProductItem
@@ -33,7 +37,7 @@ const Product = () => {
             />
           </Link>
         </ProductItems>
-        <Title $isDarkTheme={isDarkTheme}>Услуги</Title>
+        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Услуги</Title>
         <ServicesItems>
           <Link to="createProductPage">
             <ServicesItem
@@ -65,7 +69,7 @@ const Product = () => {
   );
 };
 
-export default Product;
+export default observer(Product);
 
 const ServiceInner = styled.div`
   display: flex;

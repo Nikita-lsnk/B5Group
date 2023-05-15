@@ -6,24 +6,28 @@ import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
 import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const ConsultationPage = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Консультационные услуги в сфере IT</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Консультационные услуги в сфере IT</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={consulLogo} alt='logo' />
         </MainImg>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Фазы разработки программного обеспечения</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Фазы разработки программного обеспечения</MainTitle>
         </MainInfo>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Ключевая цель IT-консалтинга состоит в оптимизации управления информационными ресурсами и процессами организациями.<br /><br />
 
             Эффективное и прозрачное управление процессами бизнеса не может происходить без детально настроенной и сконфигурированной IT-инфраструктуру. Налаживание информационной системы невозможно без качественного IT-консалтинга.<br /><br />
@@ -33,27 +37,27 @@ const ConsultationPage = () => {
         </MainText>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Оценка эффективности расходуемого на ИТ-задачи бюджета (включает в себя анализ затрат на зарплаты специалистов, капитальных затрат (CAPEX) на оборудование (в год), переменных затрат (OPEX) на лицензии, подписки в сервисах, хостинги, сервера итд.)'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Оценка эффективности работы ИТ-отдела, а также общего уровеня подготовки кадров.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Определение места в инфраструктуре и бизнес-процессах, где ИТ-системы используются недостаточно эффективно, выработка рекомендаций по повышению эффективности, перераспределению нагрузки.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Оценка работы систем и процессов, которые обеспечивают безопасность данных компании.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Оценка рисков для информационных активов компании, определение методов минимизации этих рисков.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Разработка дорожных карт устранения проблем.'}
           />
         </MainText>
@@ -62,7 +66,7 @@ const ConsultationPage = () => {
   )
 }
 
-export default ConsultationPage
+export default observer(ConsultationPage)
 
 const MainContent = styled.div`
   display: flex;

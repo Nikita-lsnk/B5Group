@@ -1,19 +1,23 @@
 import React from 'react'
 import styled from 'styled-components'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const AdvantItem = ({picture, title, why, subtitle}) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <AdvantList>
       <BlockLogo>
         <Img src={picture} alt='logo' />
-        <BlockText $isDarkTheme={isDarkTheme}>{title}</BlockText>
+        <BlockText $isDarkTheme={SiteStore.CheckDarkMode()}>{title}</BlockText>
       </BlockLogo>
       <AdvantInfo>
         <BlockWhy>{why}</BlockWhy>
-        <AdvantSubtitle $isDarkTheme={isDarkTheme}>
+        <AdvantSubtitle $isDarkTheme={SiteStore.CheckDarkMode()}>
           {subtitle}
         </AdvantSubtitle>
       </AdvantInfo>
@@ -21,7 +25,7 @@ const AdvantItem = ({picture, title, why, subtitle}) => {
   )
 }
 
-export default AdvantItem
+export default observer(AdvantItem)
 
 const AdvantList = styled.div`
   display: flex;
