@@ -12,7 +12,7 @@ import "./Mobile.css";
 import { observer } from "mobx-react-lite";
 
 const HeaderMobile = () => {
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   const [nav, setNav] = useState(false);
 

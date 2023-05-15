@@ -12,7 +12,7 @@ import { useContext } from 'react'
 
 const AutomationPage = () => {
 
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>

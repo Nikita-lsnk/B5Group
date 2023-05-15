@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite';
 // import { DarkModeContext } from '../../App'
 
 const ProductItem = ({ productTitle, productItemImg }) => {
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ProductItemsBlock>

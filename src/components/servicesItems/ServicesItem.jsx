@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite';
 
 const ServicesItem = ({ servicesTitle, servicesItemImg }) => {
 
-  const { SiteStore } = usePersistentStore;
+  const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ServicesItemsBlock>
