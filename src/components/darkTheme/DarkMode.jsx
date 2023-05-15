@@ -2,10 +2,14 @@ import styled from "styled-components";
 import "../../index.css";
 import { useState, useContext, useEffect } from "react";
 import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
 
 const DarkMode = () => {
+  const { SiteStore } = usePersistentStore;
+
   const { isDarkTheme, setIsDarkTheme } = useContext(DarkModeContext);
   const ToggleTheme = () => {
+    SiteStore?.CheckDarkMode();
     setIsDarkTheme(!isDarkTheme);
   };
 
