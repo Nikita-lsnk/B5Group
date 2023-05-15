@@ -1,19 +1,22 @@
 import React from 'react'
 import styled from 'styled-components'
+import { usePersistentStore } from "../../store/RootStore";
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const ProductItem = ({ productTitle, productItemImg }) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+  const { SiteStore } = usePersistentStore;
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ProductItemsBlock>
       <ProductImg src={productItemImg} />
-      <ProductTitle $isDarkTheme={isDarkTheme}>{productTitle} </ProductTitle>
+      <ProductTitle $isDarkTheme={SiteStore.CheckDarkMode()}>{productTitle} </ProductTitle>
     </ProductItemsBlock>
   )
 }
 
-export default ProductItem
+export default observer(ProductItem)
 
 
 const ProductImg = styled.img`

@@ -1,19 +1,23 @@
 import React from "react";
 import styled from "styled-components";
 import { useContext } from "react";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from "../../App";
 
 const ServicesItem = ({ servicesTitle, servicesItemImg }) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore;
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ServicesItemsBlock>
       <ServicesImg src={servicesItemImg} />
-      <ServicesTitle $isDarkTheme={isDarkTheme}>{servicesTitle} </ServicesTitle>
+      <ServicesTitle $isDarkTheme={SiteStore.CheckDarkMode()}>{servicesTitle} </ServicesTitle>
     </ServicesItemsBlock>
   );
 };
 
-export default ServicesItem;
+export default observer(ServicesItem);
 
 const ServicesImg = styled.img`
   border-radius: 20px;

@@ -11,78 +11,81 @@ import dtaMarkGray from '../../image/product/productPage/dtaMarkGray.svg'
 import checkMarkWhite from '../../image/product/productPage/checkMarkWhite.svg'
 import checkMarkGray from '../../image/product/productPage/checkMarkGray.svg'
 import AdvantListItem from './AdvantListItem'
+import { usePersistentStore } from "../../store/RootStore";
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { observer } from 'mobx-react-lite'
+// import { DarkModeContext } from '../../App'
 
 const DigitalPage = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+  const { SiteStore } = usePersistentStore;
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Цифровой двойник</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Цифровой двойник</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={digitalLogo} alt='logo' />
         </MainImg>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Под цифровым двойником понимается особая модель виртуального типа системы, пользователей или процессов. Такая модель в точности повторяет процессы оригинала, а также имеет синхронизацию.<br />
             Они подразделяются на следующие виды:
           </SubTitle>
         </MainText>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? dtpMarkGray : dtpMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? dtpMarkGray : dtpMarkWhite}
             subtitle={'DTP – это прототип, который представляет из себя виртуальный аналог оригинального объекта, содержащий всю необходимую информацию.'}
           />
           <AdvantListItem
-            picture={ isDarkTheme? dtiMarkGray: dtiMarkWhite }
+            picture={ SiteStore.CheckDarkMode()? dtiMarkGray: dtiMarkWhite }
             subtitle={'DTI – это экземпляр, который работает вместе с реальным объектом и содержит в себе информацию о каждой характеристике, а также об использовании физического объекта.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? dtaMarkGray : dtaMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? dtaMarkGray : dtaMarkWhite}
             subtitle={'DTA – это агрегированный двойник, который является некой системой из цифровых двойников и оригиналов. Управление сведениями и обмен ими внутри происходит из единого центра.'}
           />
         </MainText>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Пять процентов – это приемлемая погрешность между деятельностью оригинала и двойника. Цифровой двойник помогает решить следующие задачи:
           </SubTitle>
         </MainText>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'быстрое проведение тестового запуска процедуры или же конкретной производственной цепочки'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'обнаружение различных уязвимостей и неисправностей до момента запуска производства или поступления объекта в использование'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'увеличение показателей эффективности систем или же процессов, а также отслеживание всех сбоев до запуска'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'уменьшение финансовых рисков'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'увеличение доходности и конкурентоспособности бизнеса'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'построение длительных прогнозов и планирование развития организации или же продукта на несколько лет вперед'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'увеличение лояльности покупателей при помощи четких прогнозов спроса, а также потребительских характеристик продукта'}
           />
 
         </MainText>
         <MainText>
-          <SubTitle $isDarkTheme={isDarkTheme}>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             ООО «Б5ГРУПП» предоставляет услуги, связанные с цифровыми двойниками, для различных сфер бизнеса.
           </SubTitle>
         </MainText>
@@ -91,7 +94,7 @@ const DigitalPage = () => {
   )
 }
 
-export default DigitalPage
+export default observer(DigitalPage)
 
 const MainContent = styled.div`
   display: flex;

@@ -1,52 +1,56 @@
 import React from 'react'
 import styled from 'styled-components'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const ReqTable = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore;
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
 
     <MainTable>
-      <RowGray $isDarkTheme={isDarkTheme}>
+      <RowGray $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Полное наименование:</RowInfo>
         <RowInfoText>Общество с ограниченной ответственностью «Б5ГРУПП»</RowInfoText>
       </RowGray>
-      <RowWhite $isDarkTheme={isDarkTheme}>
+      <RowWhite $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Сокращенное наименование:</RowInfo>
         <RowInfoText>ООО «Б5ГРУПП»</RowInfoText>
       </RowWhite >
-      <RowGray $isDarkTheme={isDarkTheme}>
+      <RowGray $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>ИНН/КПП:</RowInfo>
         <RowInfoText>7718286905/771801001</RowInfoText>
       </RowGray>
-      <RowWhite $isDarkTheme={isDarkTheme}>
+      <RowWhite $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>ОГРН:</RowInfo>
         <RowInfoText>5157746108383</RowInfoText>
       </RowWhite>
-      <RowGray $isDarkTheme={isDarkTheme}>
+      <RowGray $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Юридический адрес:</RowInfo>
         <RowInfoText>107076, город Москва, Колодезный пер., д. 14, эт 6 пом XIII ком 41 рм8</RowInfoText>
       </RowGray>
-      <RowWhite $isDarkTheme={isDarkTheme}>
+      <RowWhite $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Фактический адрес:</RowInfo>
         <RowInfoText>г. Тамбов, ул. Сергеева-Ценского, д. 36/49, пом. 2, офис 5</RowInfoText>
       </RowWhite >
-      <RowGray $isDarkTheme={isDarkTheme}>
+      <RowGray $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Телефон, факс:</RowInfo>
         <RowInfoText>+7 (495) 407-99-20</RowInfoText>
       </RowGray>
-      <RowWhite $isDarkTheme={isDarkTheme}>
+      <RowWhite $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Электронная почта:</RowInfo>
         <RowInfoText>info@b5g.ru</RowInfoText>
       </RowWhite>
-      <RowGray $isDarkTheme={isDarkTheme}>
+      <RowGray $isDarkTheme={SiteStore.CheckDarkMode()}>
         <RowInfo>Сайт:</RowInfo>
         <RowInfoText>http://b5g.ru</RowInfoText>
       </RowGray>
-      <RowWhite $isDarkTheme={isDarkTheme}>
-        <RowInfo $isDarkTheme={isDarkTheme}>Банковские реквизиты:</RowInfo>
-        <RowInfoText $isDarkTheme={isDarkTheme}>
+      <RowWhite $isDarkTheme={SiteStore.CheckDarkMode()}>
+        <RowInfo $isDarkTheme={SiteStore.CheckDarkMode()}>Банковские реквизиты:</RowInfo>
+        <RowInfoText $isDarkTheme={SiteStore.CheckDarkMode()}>
           БИК 044525225<br />
           Р/С 40702810138000308147,<br />
           К/С 30101810400000000225
@@ -56,7 +60,7 @@ const ReqTable = () => {
   )
 }
 
-export default ReqTable
+export default observer(ReqTable)
 
 const MainTable = styled.div`
   display: flex;

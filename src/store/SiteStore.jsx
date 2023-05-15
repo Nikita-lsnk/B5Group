@@ -5,7 +5,7 @@ export const SiteStore = types.model(
     is_dark_mode: false
   }
 ).actions((self) => ({
-  setrDarkMode() {
+  setDarkMode() {
     self.is_dark_mode = !self.is_dark_mode
   }
 })).views((self) => ({
