@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import Container from "../../components/container/Container";
@@ -13,9 +13,32 @@ import backgroundService4 from "../../image/product/backgroundServices4.jpg";
 import { useContext } from "react";
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
+import axios from "axios";
+import { BaseURL } from "../../utils/BaseURL";
+import GetRouteURL from "../../utils/GetRouteURL";
 // import { DarkModeContext } from "../../App";
 
 const Product = () => {
+
+
+  const [prod, setProd] = useState([]);
+
+  useEffect(() => {
+    const getProduct = () => {
+      axios
+        .get(`${BaseURL}api/v1/get_content/`)
+        .then((res) => {
+
+          setProd(res.data[0].pages[0].child_page);
+          console.log(res.data[0].pages[0].child_page)
+        })
+        .catch((err) => {
+          console.log("🚀 ~ file: Store.jsx:28 ~ .then ~ err:", err);
+        });
+    };
+
+    getProduct();
+  }, []);
 
   const { SiteStore } = usePersistentStore();
   // const { isDarkTheme } = useContext(DarkModeContext);
@@ -24,7 +47,17 @@ const Product = () => {
       <ServiceInner>
         <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Продукты</Title>
         <ProductItems>
-          <Link to="/digitalPage">
+          {prod?.filter(el => el.sub_type === "Продукты").map((e, i) => (
+            <Link to={GetRouteURL(e.title)}>
+            {/* <Link to={`/${e.id}`}> */}
+              <ProductItem
+                key={i}
+                productTitle={e.title}
+                productItemImg={BaseURL + e.img_url}
+              />
+            </Link>
+          ))}
+          {/* <Link to="/digitalPage">
             <ProductItem
               productTitle={"Цифровой двойник"}
               productItemImg={backgroundProduct1}
@@ -35,11 +68,20 @@ const Product = () => {
               productTitle={"Система преобразования и хранения данных"}
               productItemImg={backgroundProduct2}
             />
-          </Link>
+          </Link> */}
         </ProductItems>
         <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Услуги</Title>
         <ServicesItems>
-          <Link to="createProductPage">
+          {prod?.filter(el => el.sub_type === "Услуги").map((e, i) => (
+            <Link to={GetRouteURL(e.title)}>
+              <ProductItem
+                key={i}
+                productTitle={e.title}
+                productItemImg={BaseURL + e.img_url}
+              />
+            </Link>
+          ))}
+          {/* <Link to="createProductPage">
             <ServicesItem
               servicesTitle={"Управление циклом создания продукта"}
               servicesItemImg={backgroundService1}
@@ -62,7 +104,7 @@ const Product = () => {
               servicesTitle={"Автоматизации бизнес-процессов"}
               servicesItemImg={backgroundService4}
             />
-          </Link>
+          </Link> */}
         </ServicesItems>
       </ServiceInner>
     </Container>
