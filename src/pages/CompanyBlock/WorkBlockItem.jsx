@@ -30,7 +30,7 @@ export default observer(WorkBlockItem)
 const WorkItem = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 5px;
   max-width: 300px;
   @media screen and (max-width: 415px) {
     max-width: unset;

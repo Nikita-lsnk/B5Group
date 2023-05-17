@@ -80,6 +80,9 @@ const WrapperHeader = styled.div`
   height: 100vh;
   width: calc(100%-32px);
   position: fixed;
+  @media screen and (max-width: 916px) {
+    display: none;
+  }
   @media screen and (max-width: 415px) {
     display: none;
   }

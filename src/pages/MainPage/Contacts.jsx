@@ -21,8 +21,12 @@ const Contacts = () => {
         <FindCompany>
           <Contact>
             <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
-              <EmailCompany>info@b5g.ru</EmailCompany>
-              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
+              <EmailCompany>
+                <ContactLink href="mailto:info@b5g.ru">info@b5g.ru</ContactLink>
+              </EmailCompany>
+              <PhoneNumberCompany>
+                <ContactLink href="tel:+74954079920">+7 (495) 407-99-20</ContactLink>
+              </PhoneNumberCompany>
               <AddressCompany>
                 г. Москва,
                 <br />
@@ -31,11 +35,11 @@ const Contacts = () => {
             </ContactCompany>
             <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
               <OperatingMode>Режим работы</OperatingMode>
-              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
-              <AddressCompany>
-                г. Москва, <br />
-                Ленинградский пр-т,д. 80 к.16, офис 601
-              </AddressCompany>
+              {/* <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany> */}
+              <WorkMode>
+                Пн - Пт: 9.00 - 18.00<br />
+                Сб - Вс: Выходные
+              </WorkMode>
             </ContactCompany>
           </Contact>
           <MapPoint>
@@ -116,11 +120,26 @@ const ContactCompany = styled.div`
   }
 `;
 
+const WorkMode = styled.div`
+  line-height: 24.82px;
+`;
+
 const EmailCompany = styled.div``;
 
 const PhoneNumberCompany = styled.div``;
 
 const AddressCompany = styled.div``;
+
+const ContactLink = styled.a`
+  color: #3672F8;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24.82px;
+  text-decoration: none;
+  :hover,:focus{
+    color: #88ACFF;
+  }
+`;
 
 const OperatingMode = styled.div``;
 
