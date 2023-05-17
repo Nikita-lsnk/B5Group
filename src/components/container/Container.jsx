@@ -10,7 +10,7 @@ const Container = styled.div`
   padding:40px 30px;
   width:1000px;
   min-width:1000px;
-  padding-left:305px;
+  padding-left:340px;
   @media screen and (max-width: 916px) { 
     padding:24px 16px; 
     min-width:fit-content;

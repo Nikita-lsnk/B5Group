@@ -75,11 +75,14 @@ const WrapperHeader = styled.div`
   flex-direction: column;
   justify-content: space-between;
   min-width: 270px;
+  max-width: 270px;
   color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
-  border-right: 1px solid #d9d9d9;
   height: 100vh;
-  width: calc(100%-32px);
+  width: calc(100% - 32px);
   position: fixed;
+  padding-left:16px;
+  border-right:1px solid #D9D9D9 ;
+
   @media screen and (max-width: 916px) {
     display: none;
   }
