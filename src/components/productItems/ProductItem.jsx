@@ -1,13 +1,10 @@
 import React from 'react'
 import styled from 'styled-components'
 import { usePersistentStore } from "../../store/RootStore";
-import { useContext } from 'react'
 import { observer } from 'mobx-react-lite';
-// import { DarkModeContext } from '../../App'
 
 const ProductItem = ({ productTitle, productItemImg }) => {
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ProductItemsBlock>
       <ProductImg src={productItemImg} />
@@ -18,16 +15,20 @@ const ProductItem = ({ productTitle, productItemImg }) => {
 
 export default observer(ProductItem)
 
-
 const ProductImg = styled.img`
   border-radius:20px;
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
-    @media screen and (max-width: 415px) { 
+
+  @media screen and (max-width: 1375px) {
+    min-width:0;
+    width:100%;
+  }
+    /* @media screen and (max-width: 415px) { 
       min-width: 0;
       max-width: 100%;
       object-fit: cover;
       min-height:200px;
-    } 
+    }  */
 `;
 
 const ProductTitle = styled.div`
@@ -42,6 +43,9 @@ const ProductTitle = styled.div`
   padding:16px;
   position:absolute;
   max-width:400px;
+      @media screen and (max-width: 550px) { 
+      font-size: 18px;
+    }
     @media screen and (max-width: 415px) { 
       bottom:0;
       font-size: 16px;

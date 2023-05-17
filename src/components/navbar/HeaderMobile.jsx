@@ -5,15 +5,12 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 import DarkMode from "../darkTheme/DarkMode";
 import { usePersistentStore } from "../../store/RootStore";
-// import { DarkModeContext } from "../../App";
-import { useContext } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import "./Mobile.css";
 import { observer } from "mobx-react-lite";
 
 const HeaderMobile = () => {
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   const [nav, setNav] = useState(false);
 
   return (
@@ -137,7 +134,7 @@ const WrapperHeaderMobile = styled.div`
   padding-bottom: 24px;
   padding-left: 16px;
   display: none;
-  @media screen and (max-width: 916px) {
+  @media screen and (max-width: 1375px) {
     display: flex;
   }
   @media screen and (max-width: 415px) {
@@ -150,6 +147,7 @@ const NavContent = styled.div`
   justify-content: space-between;
   z-index: 11;
   width: calc(100% - 32px);
+  
 `;
 const MenuContent = styled.div`
   position: fixed;
@@ -164,14 +162,11 @@ const MenuContent = styled.div`
   width: 100%;
   height: 100vh;
   z-index: 11;
-  @media screen and (max-width: 916px) {
-    
+  @media screen and (max-height: 415px) {
+    gap:10px;
   }
-  @media screen and (max-height: 515px) {
-    gap: 50px;
-    min-height: 600px;
-    /* justify-content: space-between; */
-    
+  @media screen and (max-width: 1375px) {
+    max-width: 1015px;
   }
 `;
 const MainContent = styled.div`
@@ -179,6 +174,9 @@ const MainContent = styled.div`
   flex-direction: column;
   gap: 32px;
   margin-top: 20px;
+    @media screen and (max-width: 1375px) {
+    margin-top: 1px;
+  }
   
 `;
 const NavLink = styled.div`
@@ -198,6 +196,9 @@ const StyledLink = styled(Link)`
   :focus {
     cursor: pointer;
     color: #b0b0b0;
+  }
+    @media screen and (max-height: 415px) {
+    font-size: 20px;
   }
 `;
 
@@ -237,6 +238,9 @@ const InfoCompany = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+    @media screen and (max-width: 1375px) { 
+     gap:2px;
+    }
 `;
 
 const PolicyBlock = styled.div`

@@ -13,12 +13,10 @@ import backgroundService4 from "../../image/product/backgroundServices4.jpg";
 import { useContext } from "react";
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
-// import { DarkModeContext } from "../../App";
 
 const Product = () => {
 
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ServiceInner>
@@ -82,6 +80,11 @@ const ServicesItems = styled.div`
   gap: 20px;
   flex-wrap: wrap;
   justify-content: space-between;
+  @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+  }
   @media screen and (max-width: 415px) {
     max-width: 415px;
     flex-direction: column;
@@ -90,20 +93,17 @@ const ServicesItems = styled.div`
     gap: 20px;
   }
 
-  /*     @media (max-width: 1400px) { 
-      justify-content:start;
-    } 
-    @media (max-width: 1079px) { 
-      flex-wrap:wrap;
-      justify-content:start;
-      gap:40px;
-    }  */
 `;
 
 const ProductItems = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 20px;
+    @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+  }
 
   @media screen and (max-width: 415px) {
     flex-direction: column;
@@ -111,13 +111,6 @@ const ProductItems = styled.div`
     justify-content: center;
     margin-bottom: 8px;
   }
-
-  /*     @media (max-width: 1400px) { 
-    justify-content: space-evenly;
-    } 
-    @media (max-width: 1079px) { 
-      flex-wrap:wrap;
-    } */
 `;
 
 const Title = styled.div`

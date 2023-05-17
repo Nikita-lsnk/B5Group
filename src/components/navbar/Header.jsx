@@ -7,13 +7,10 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 import DarkMode from "../darkTheme/DarkMode";
 import { usePersistentStore } from "../../store/RootStore";
-// import { DarkModeContext } from "../../App";
-import { useContext } from "react";
 import { observer } from "mobx-react-lite";
 
 const Header = () => {
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <WrapperHeader $isDarkTheme={SiteStore.CheckDarkMode()}>
       <MainContent>
@@ -83,12 +80,12 @@ const WrapperHeader = styled.div`
   padding-left:16px;
   border-right:1px solid #D9D9D9 ;
 
-  @media screen and (max-width: 916px) {
-    display: none;
-  }
-  @media screen and (max-width: 415px) {
-    display: none;
-  }
+    @media screen and (max-width: 1375px) {
+      display:none;
+    }
+    @media screen and (max-width: 415px) {
+      display: none;
+    }
 `;
 
 const MainContent = styled.div`
