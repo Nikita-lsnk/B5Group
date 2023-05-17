@@ -20,93 +20,76 @@ import GetRouteURL from "../../utils/GetRouteURL";
 
 const Product = () => {
 
-
+  const [isLoading, setIsLoading] = useState(true)
   const [prod, setProd] = useState([]);
+  const { SiteStore } = usePersistentStore();
+  
+  function SortCats(res){
+    let answer = [];
+    res.map((e)=> {
+      
+      if(!answer.find((el) => el.type == e.sub_type)){
+         answer.push({
+          type: e.sub_type,
+          data: [{
+            title: e.title,
+            img:BaseURL + e.img_url
+          }]
+         });
+      }else{
+        answer.find((el) => el.type == e.sub_type).data.push(
+          {
+            title: e.title,
+            img:BaseURL + e.img_url
+          }
+        );
+      }
+    })
+    return answer;
+  };
 
-  useEffect(() => {
-    const getProduct = () => {
+  const getProduct = () => {
       axios
         .get(`${BaseURL}api/v1/get_content/`)
         .then((res) => {
-
-          setProd(res.data[0].pages[0].child_page);
-          console.log(res.data[0].pages[0].child_page)
+          setProd(SortCats(res.data[0].pages[0].child_page));
+          setIsLoading(false)
         })
         .catch((err) => {
-          console.log("🚀 ~ file: Store.jsx:28 ~ .then ~ err:", err);
+          alert("🚀 ~ file: Store.jsx:28 ~ .then ~ err:", err)
         });
     };
 
+  useEffect(() => {
     getProduct();
   }, []);
 
-  const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
-      <ServiceInner>
-        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Продукты</Title>
-        <ProductItems>
-          {prod?.filter(el => el.sub_type === "Продукты").map((e, i) => (
-            <Link to={GetRouteURL(e.title)}>
-            {/* <Link to={`/${e.id}`}> */}
-              <ProductItem
-                key={i}
-                productTitle={e.title}
-                productItemImg={BaseURL + e.img_url}
-              />
-            </Link>
-          ))}
-          {/* <Link to="/digitalPage">
-            <ProductItem
-              productTitle={"Цифровой двойник"}
-              productItemImg={backgroundProduct1}
-            />
-          </Link>
-          <Link to="/dataPage">
-            <ProductItem
-              productTitle={"Система преобразования и хранения данных"}
-              productItemImg={backgroundProduct2}
-            />
-          </Link> */}
-        </ProductItems>
-        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Услуги</Title>
-        <ServicesItems>
-          {prod?.filter(el => el.sub_type === "Услуги").map((e, i) => (
-            <Link to={GetRouteURL(e.title)}>
-              <ProductItem
-                key={i}
-                productTitle={e.title}
-                productItemImg={BaseURL + e.img_url}
-              />
-            </Link>
-          ))}
-          {/* <Link to="createProductPage">
-            <ServicesItem
-              servicesTitle={"Управление циклом создания продукта"}
-              servicesItemImg={backgroundService1}
-            />
-          </Link>
-          <Link to="softwarePage">
-            <ServicesItem
-              servicesTitle={"Разработка заказного ПО"}
-              servicesItemImg={backgroundService2}
-            />
-          </Link>
-          <Link to="consultationPage">
-            <ServicesItem
-              servicesTitle={"Консультационные услуги в области IT"}
-              servicesItemImg={backgroundService3}
-            />
-          </Link>
-          <Link to="automationPage">
-            <ServicesItem
-              servicesTitle={"Автоматизации бизнес-процессов"}
-              servicesItemImg={backgroundService4}
-            />
-          </Link> */}
-        </ServicesItems>
+     {
+      !isLoading && (
+        <ServiceInner>
+        {
+          prod?.map((e) => (
+            <>
+            <Title $isDarkTheme={SiteStore.CheckDarkMode()}>{e.type}</Title>
+            <ServicesItems>
+              {e.data.map((el, i) => (
+                <Link to={GetRouteURL(el.title)}>
+                  <ProductItem
+                    key={i}
+                    productTitle={el.title}
+                    productItemImg={el.img}
+                  />
+                </Link>
+              ))}
+            </ServicesItems>
+            </>
+          ))
+        }
       </ServiceInner>
+      )
+     }
     </Container>
   );
 };
@@ -142,25 +125,6 @@ const ServicesItems = styled.div`
     }  */
 `;
 
-const ProductItems = styled.div`
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-
-  @media screen and (max-width: 415px) {
-    flex-direction: column;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-
-  /*     @media (max-width: 1400px) { 
-    justify-content: space-evenly;
-    } 
-    @media (max-width: 1079px) { 
-      flex-wrap:wrap;
-    } */
-`;
 
 const Title = styled.div`
   font-family: "San Francisco Pro Display Semibold";
