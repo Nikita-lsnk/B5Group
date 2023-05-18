@@ -22,13 +22,9 @@ const ProductImg = styled.img`
   @media screen and (max-width: 1375px) {
     min-width:0;
     width:100%;
+    max-height:100%;
   }
-    /* @media screen and (max-width: 415px) { 
-      min-width: 0;
-      max-width: 100%;
-      object-fit: cover;
-      min-height:200px;
-    }  */
+
 `;
 
 const ProductTitle = styled.div`
@@ -43,10 +39,11 @@ const ProductTitle = styled.div`
   padding:16px;
   position:absolute;
   max-width:400px;
-      @media screen and (max-width: 550px) { 
+    @media screen and (max-width: 550px) { 
       font-size: 18px;
     }
     @media screen and (max-width: 415px) { 
+      display: flex;
       bottom:0;
       font-size: 16px;
     } 

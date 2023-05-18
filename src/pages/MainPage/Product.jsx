@@ -86,11 +86,11 @@ const ServicesItems = styled.div`
     grid-gap:2em;
   }
   @media screen and (max-width: 415px) {
+    display: flex;
     max-width: 415px;
     flex-direction: column;
-    flex-wrap: wrap;
     justify-content: start;
-    gap: 20px;
+
   }
 
 `;
@@ -106,6 +106,7 @@ const ProductItems = styled.div`
   }
 
   @media screen and (max-width: 415px) {
+    display: flex;
     flex-direction: column;
     flex-wrap: wrap;
     justify-content: center;
