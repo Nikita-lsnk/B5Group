@@ -137,9 +137,13 @@ const WrapperHeaderMobile = styled.div`
   padding-bottom: 24px;
   padding-left: 16px;
   display: none;
+  @media screen and (max-width: 916px) {
+    display: flex;
+  }
   @media screen and (max-width: 415px) {
     display: flex;
   }
+  
 `;
 const NavContent = styled.div`
   display: flex;
@@ -160,12 +164,22 @@ const MenuContent = styled.div`
   width: 100%;
   height: 100vh;
   z-index: 11;
+  @media screen and (max-width: 916px) {
+    
+  }
+  @media screen and (max-height: 515px) {
+    gap: 50px;
+    min-height: 600px;
+    /* justify-content: space-between; */
+    
+  }
 `;
 const MainContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
   margin-top: 20px;
+  
 `;
 const NavLink = styled.div`
   display: flex;
