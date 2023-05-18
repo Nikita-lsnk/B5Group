@@ -84,6 +84,7 @@ const MainImg = styled.div`
 `;
 const Img = styled.img`
   border-radius: 20px;
+  
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;

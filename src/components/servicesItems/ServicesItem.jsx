@@ -1,14 +1,11 @@
 import React from "react";
 import styled from "styled-components";
-import { useContext } from "react";
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
-// import { DarkModeContext } from "../../App";
 
 const ServicesItem = ({ servicesTitle, servicesItemImg }) => {
 
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <ServicesItemsBlock>
       <ServicesImg src={servicesItemImg} />
@@ -27,10 +24,10 @@ const ServicesImg = styled.img`
     min-width:0;
     width:100%;
   }
-  /* @media screen and (max-width: 415px) {
-    width: 100%;
-    height: 200px;
-  } */
+  @media screen and (max-width: 415px) {
+     max-height:240px;
+  }
+
 `;
 const ServicesTitle = styled.div`
   font-family: "San Francisco Pro Display Semibold";
@@ -47,9 +44,9 @@ const ServicesTitle = styled.div`
   bottom: 0;
   max-width: 250px;
 
-    @media screen and (max-width: 550px) { 
-      font-size: 18px;
-    }
+  @media screen and (max-width: 550px) { 
+    font-size: 18px;
+  }
   @media screen and (max-width: 415px) {
     bottom: 0;
     font-size: 16px;

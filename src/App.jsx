@@ -55,6 +55,6 @@ const Container = styled.div`
   display: flex;
   margin: 0 auto;
     @media screen and (max-width: 415px) { 
-      /* margin-top:50px; */
+      margin: unset;
     }
 `;

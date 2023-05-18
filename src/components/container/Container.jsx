@@ -16,7 +16,6 @@ const Container = styled.div`
     min-width:fit-content;
     width:100%;
     gap: 16px;
-    /* margin:0 auto; */
   }
     @media screen and (max-width: 1375px) {
       padding:24px 16px; 
