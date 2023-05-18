@@ -8,7 +8,7 @@ const ProductItem = ({ productTitle, productItemImg, textPosition }) => {
   const [textPositions, setTextPosition] = useState();
   useEffect(() => {
     textPosition == "FLEX_END" ? setTextPosition("flex-end") : setTextPosition("flex-start")
-  },[]);
+  }, []);
 
   return (
     <>
@@ -37,8 +37,15 @@ const ProductImg = styled.img`
       min-width: 0;
       max-width: 100%;
       object-fit: cover;
-      min-height:200px;
+      min-height:280px;
     } 
+    @media screen and (max-height: 415px) {
+      min-width: 0;
+      max-width: 100%;
+      object-fit: cover;
+      min-height:380px;
+    
+  }
 `;
 
 const ProductTitle = styled.div`

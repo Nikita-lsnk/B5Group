@@ -110,15 +110,13 @@ const ServicesItems = styled.div`
     justify-content: start;
     gap: 20px;
   }
+  @media screen and (max-height: 415px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+    width: fit-content;
+  }
 
-  /*     @media (max-width: 1400px) { 
-      justify-content:start;
-    } 
-    @media (max-width: 1079px) { 
-      flex-wrap:wrap;
-      justify-content:start;
-      gap:40px;
-    }  */
 `;
 
 
@@ -128,8 +126,6 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  
- 
   color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
   @media screen and (max-width: 415px) {
     font-size: 20px;
