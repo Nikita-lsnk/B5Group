@@ -3,20 +3,10 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import Container from "../../components/container/Container";
 import ProductItem from "../../components/productItems/ProductItem";
-import ServicesItem from "../../components/servicesItems/ServicesItem";
-import backgroundProduct1 from "../../image/product/backgroundProduct1.jpg";
-import backgroundProduct2 from "../../image/product/backgroundProduct2.jpg";
-import backgroundService1 from "../../image/product/backgroundServices1.jpg";
-import backgroundService2 from "../../image/product/backgroundServices2.jpg";
-import backgroundService3 from "../../image/product/backgroundServices3.jpg";
-import backgroundService4 from "../../image/product/backgroundServices4.jpg";
-import { useContext } from "react";
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
 import axios from "axios";
 import { BaseURL } from "../../utils/BaseURL";
-import GetRouteURL from "../../utils/GetRouteURL";
-// import { DarkModeContext } from "../../App";
 
 const Product = () => {
 
@@ -32,21 +22,26 @@ const Product = () => {
          answer.push({
           type: e.sub_type,
           data: [{
+            id: e.id,
             title: e.title,
-            img:BaseURL + e.img_url
+            img:BaseURL + e.img_url,
+            testPosition: e.title_position_on_image
           }]
          });
       }else{
         answer.find((el) => el.type == e.sub_type).data.push(
           {
+            id: e.id,
             title: e.title,
-            img:BaseURL + e.img_url
+            img:BaseURL + e.img_url,
+            testPosition: e.title_position_on_image
           }
         );
       }
     })
     return answer;
   };
+  
 
   const getProduct = () => {
       axios
@@ -56,7 +51,7 @@ const Product = () => {
           setIsLoading(false)
         })
         .catch((err) => {
-          alert("🚀 ~ file: Store.jsx:28 ~ .then ~ err:", err)
+          alert("Ошибка загрузки данных")
         });
     };
 
@@ -75,9 +70,10 @@ const Product = () => {
             <Title $isDarkTheme={SiteStore.CheckDarkMode()}>{e.type}</Title>
             <ServicesItems>
               {e.data.map((el, i) => (
-                <Link to={GetRouteURL(el.title)}>
+                <Link to={`/page_tamplate?id=${el.id}`}>
                   <ProductItem
                     key={i}
+                    textPosition={el.testPosition}
                     productTitle={el.title}
                     productItemImg={el.img}
                   />
@@ -132,6 +128,8 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
+  
+ 
   color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
   @media screen and (max-width: 415px) {
     font-size: 20px;
