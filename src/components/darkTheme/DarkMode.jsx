@@ -1,12 +1,15 @@
 import styled from "styled-components";
 import "../../index.css";
 import { useState, useContext, useEffect } from "react";
-import { DarkModeContext } from "../../App";
+// import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from "mobx-react-lite";
 
 const DarkMode = () => {
-  const { isDarkTheme, setIsDarkTheme } = useContext(DarkModeContext);
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme, setIsDarkTheme } = useContext(DarkModeContext);
   const ToggleTheme = () => {
-    setIsDarkTheme(!isDarkTheme);
+    SiteStore.setDarkMode();
   };
 
   return (
@@ -16,18 +19,18 @@ const DarkMode = () => {
           id="check"
           type="checkbox"
           onChange={ToggleTheme}
-          value={isDarkTheme}
+          value={SiteStore.CheckDarkMode()}
         />
         <CheckBoxLabel
           htmlFor="check"
-          $isDarkTheme={isDarkTheme}
+          $isDarkTheme={SiteStore.CheckDarkMode()}
         ></CheckBoxLabel>
       </CheckBoxContainer>
     </DarkThemeToggleInner>
   );
 };
 
-export default DarkMode;
+export default observer(DarkMode);
 
 const DarkThemeToggleInner = styled.div``;
 

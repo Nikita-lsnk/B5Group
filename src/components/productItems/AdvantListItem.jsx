@@ -1,21 +1,28 @@
 import React from 'react'
 import styled from 'styled-components'
-import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { observer } from "mobx-react-lite";
+import { usePersistentStore } from "../../store/RootStore";
+import checkMarkWhite from '../../image/product/productPage/checkMarkWhite.svg'
+import checkMarkGray from '../../image/product/productPage/checkMarkGray.svg'
 
-const AdvantListItem = ({ picture, subtitle }) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+const AdvantListItem = ({ subtitle, bullet_type, bullet }) => {
+  const { SiteStore } = usePersistentStore();
   return (
     <AdvantList>
-      <AdvImg src={picture} alt='mark' />
-      <SubTitle $isDarkTheme={isDarkTheme}>
+      {
+        bullet_type == "TEXT" && (<AdvDiv $isDarkTheme={SiteStore.CheckDarkMode()} alt='mark' >{bullet}</AdvDiv>)
+      }
+      {
+        bullet_type == "IMG" && (<AdvImg src={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite} alt='mark' />)
+      }
+      <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
         {subtitle}
       </SubTitle>
     </AdvantList>
   )
 }
 
-export default AdvantListItem
+export default observer(AdvantListItem);
 
 const SubTitle = styled.span`
   font-size: 16px;
@@ -42,4 +49,19 @@ const AdvantList = styled.div`
 const AdvImg = styled.img`
   box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
   border-radius:8px;
+  
+`;
+
+const AdvDiv = styled.div`
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+  border-radius:8px;
+  font-weight: 600;
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767 "};
+  display: flex;
+  min-width: 48px;
+  min-height: 48px;
+  background: ${props => props.$isDarkTheme ? "#323940" : "#ECF1F4"};
+  align-content: center;
+  align-items: center;
+  justify-content: center;
 `;

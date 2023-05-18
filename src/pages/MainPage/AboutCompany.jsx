@@ -13,31 +13,35 @@ import AdvantItem from '../CompanyBlock/AdvantItem'
 import WorkBlockItem from '../CompanyBlock/WorkBlockItem'
 import Container from '../../components/container/Container'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const AboutCompany = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainInfo>
         <MainTitle>
-          <Title $isDarkTheme={isDarkTheme}>О компании</Title>
+          <Title $isDarkTheme={SiteStore.CheckDarkMode()}>О компании</Title>
         </MainTitle>
         <MainImg>
           <Img src={mainPicture} alt='logo' />
         </MainImg>
         <MainText>
-          <AboutTitle $isDarkTheme={isDarkTheme}>
+          <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             ООО "Б5Групп" — компания, созданная друзьями-программистами в конце 2015 года. Изначально, как все подобные начинания, это была компания 1 проекта, который был успешно реализован и компания просто была "до лучших времен". В реестре аккредитованных ИТ-компаний ООО "Б5Групп" числится с 2016 года, внесена в реестр МСП.
           </AboutTitle>
-          <AboutTitle $isDarkTheme={isDarkTheme}>
+          <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             Весной 2022 года компания провела аудит своего состояния, провела найм персонала и вышла на рынок ИТ-услуг.
           </AboutTitle>
         </MainText>
       </MainInfo>
       <AdvantBlock>
         <MainTitle>
-          <SubTitle $isDarkTheme={isDarkTheme}>Чем мы можем быть вам полезны</SubTitle>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Чем мы можем быть вам полезны</SubTitle>
         </MainTitle>
         <MainAdvant>
           <AdvantItem
@@ -60,47 +64,47 @@ const AboutCompany = () => {
           />
         </MainAdvant>
         <AdvantEnd>
-          <AboutTitle $isDarkTheme={isDarkTheme}>
+          <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             В нашей компании работают высоко квалифицированные ИТ-эксперты, имеющие опыт в реализации как проектов федерального уровня по автоматизации госорганов, так и адаптации решений для малого и среднего бизнеса. Мы понимаем разницу в потребностях клиентов и готовы предложить свой опыт для получения максимального эффекта от каждого рубля произведенных инвестиций в ИТ.
           </AboutTitle>
-          <AboutTitle $isDarkTheme={isDarkTheme}>
+          <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
             В нашем портфолио есть проекты для крупных промышленных предприятий и маленьких компаний. Мы одинаково ответственно относимся ко всем нашим клиентам, понимая их потребности.
           </AboutTitle>
         </AdvantEnd>
       </AdvantBlock>
       <WorkBlock>
         <MainTitle>
-          <SubTitle $isDarkTheme={isDarkTheme}>Что уже сделано</SubTitle>
+          <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Что уже сделано</SubTitle>
         </MainTitle>
         <MainWork>
           <WorkBlockItem
             picture={product_1}
-            textMini={"Управление циклом создания продукта"}
-            why={"Почему мы?"}
+            // textMini={"Управление циклом создания продукта"}
+            // why={"Почему мы?"}
             title={"Реализована система контроля усталости водителя для МосгорТранс"}
           />
           <WorkBlockItem
             picture={product_2}
-            textMini={"Управление циклом создания продукта"}
-            why={"Почему мы?"}
+            // textMini={"Управление циклом создания продукта"}
+            // why={"Почему мы?"}
             title={"Сопровождение проекта федерального уровня для крупного ИТ-интегратора."}
           />
           <WorkBlockItem
             picture={product_3}
-            textMini={"Управление циклом создания продукта"}
-            why={"Почему мы?"}
+            // textMini={"Управление циклом создания продукта"}
+            // why={"Почему мы?"}
             title={"Подготовка требований и пакета документации для размещения тендера на создание ИТ-системы."}
           />
           <WorkBlockItem
             picture={product_4}
-            textMini={"Управление циклом создания продукта"}
-            why={"Почему мы?"}
+            // textMini={"Управление циклом создания продукта"}
+            // why={"Почему мы?"}
             title={"Пилотный проект для крупного агрохолдинга по управлению собственным и арендованным земельным фондом."}
           />
           <WorkBlockItem
             picture={product_5}
-            textMini={"Управление циклом создания продукта"}
-            why={"Почему мы?"}
+            // textMini={"Управление циклом создания продукта"}
+            // why={"Почему мы?"}
             title={"И многие другие большие, малые - но все интересные проекты"}
           />
         </MainWork>
@@ -112,7 +116,7 @@ const AboutCompany = () => {
   )
 }
 
-export default AboutCompany
+export default observer(AboutCompany)
 
 const MainInfo = styled.div`
   display: flex;

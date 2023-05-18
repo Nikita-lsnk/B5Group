@@ -5,11 +5,15 @@ import automationLogo from '../../image/product/servicePage/automationLogo.png'
 import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
 import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+// import { DarkModeContext } from '../../App'
 
 const AutomationPage = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
@@ -21,31 +25,31 @@ const AutomationPage = () => {
         </MainImg>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Автоматизация бизнес-процессов любой сложности и направленности.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Увеличение эффективности работы и управляемости организации.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Оптимизация процессов производства, документооборота и продаж.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Повышение качества, достоверности и актуальность информации о работе компании.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Сокращение сроков доставки и обработки информации, принятия управленческих решений.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Программное обеспечение собственной уникальной разработки.'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Интеграция под ключ и обучение персонала клиента.'}
           />
         </MainText>
@@ -54,7 +58,7 @@ const AutomationPage = () => {
   )
 }
 
-export default AutomationPage
+export default observer(AutomationPage)
 
 const MainContent = styled.div`
   display: flex;

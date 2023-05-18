@@ -6,32 +6,40 @@ import logoWhatsAppImg from "../../image/contact/whatsAppLarge.svg";
 import { Link } from "react-router-dom";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useContext } from "react";
-import { DarkModeContext } from "../../App";
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from "../../App";
 
 const Contacts = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <ContactsInner>
-        <Title $isDarkTheme={isDarkTheme}>Контакты</Title>
+        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Контакты</Title>
         <FindCompany>
           <Contact>
-            <ContactCompany $isDarkTheme={isDarkTheme}>
-              <EmailCompany>info@b5g.ru</EmailCompany>
-              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
+            <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
+              <EmailCompany>
+                <ContactLink href="mailto:info@b5g.ru">info@b5g.ru</ContactLink>
+              </EmailCompany>
+              <PhoneNumberCompany>
+                <ContactLink href="tel:+74954079920">+7 (495) 407-99-20</ContactLink>
+              </PhoneNumberCompany>
               <AddressCompany>
                 г. Москва,
                 <br />
                 Ленинградский пр-т,д. 80 к.16, офис 601
               </AddressCompany>
             </ContactCompany>
-            <ContactCompany $isDarkTheme={isDarkTheme}>
+            <ContactCompany $isDarkTheme={SiteStore.CheckDarkMode()}>
               <OperatingMode>Режим работы</OperatingMode>
-              <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany>
-              <AddressCompany>
-                г. Москва, <br />
-                Ленинградский пр-т,д. 80 к.16, офис 601
-              </AddressCompany>
+              {/* <PhoneNumberCompany>+7 (495) 407-99-20</PhoneNumberCompany> */}
+              <WorkMode>
+                Пн - Пт: 9.00 - 18.00<br />
+                Сб - Вс: Выходные
+              </WorkMode>
             </ContactCompany>
           </Contact>
           <MapPoint>
@@ -60,7 +68,7 @@ const Contacts = () => {
   );
 };
 
-export default Contacts;
+export default observer(Contacts);
 
 const ContactsInner = styled.div`
   display: flex;
@@ -112,11 +120,26 @@ const ContactCompany = styled.div`
   }
 `;
 
+const WorkMode = styled.div`
+  line-height: 24.82px;
+`;
+
 const EmailCompany = styled.div``;
 
 const PhoneNumberCompany = styled.div``;
 
 const AddressCompany = styled.div``;
+
+const ContactLink = styled.a`
+  color: #3672F8;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24.82px;
+  text-decoration: none;
+  :hover,:focus{
+    color: #88ACFF;
+  }
+`;
 
 const OperatingMode = styled.div``;
 

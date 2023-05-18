@@ -3,17 +3,21 @@ import styled from 'styled-components'
 import ReqTable from '../../components/requisites/ReqTable'
 import Container from '../../components/container/Container'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const Requisites = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainTitle>
-        <Title $isDarkTheme={isDarkTheme}>Реквизиты</Title>
+        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Реквизиты</Title>
       </MainTitle>
       <MainInfo>
-        <SubTitle $isDarkTheme={isDarkTheme}>
+        <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
           Ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов: свидетельства о государственной регистрации, идентификационного номера налогоплательщика вы можете обратиться в бухгалтерию предприятия.
         </SubTitle>
       </MainInfo>
@@ -25,7 +29,7 @@ const Requisites = () => {
   )
 }
 
-export default Requisites
+export default observer(Requisites)
 
 
 const MainTitle = styled.div`

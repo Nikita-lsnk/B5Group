@@ -6,41 +6,45 @@ import checkMarkWhite from '../../image/product/servicePage/checkMarkWhite.svg'
 import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
 import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
+// import { DarkModeContext } from '../../App'
 
 const SoftwarePage = () => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+
+  const { SiteStore } = usePersistentStore();
+  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Разработка заказного ПО</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Разработка заказного ПО</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={softwareLogo} alt='logo' />
         </MainImg>
         <MainInfo>
-          <MainTitle $isDarkTheme={isDarkTheme}>Фазы разработки программного обеспечения</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Фазы разработки программного обеспечения</MainTitle>
         </MainInfo>
         <MainText>
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Постановка задачи (стадия «Техническое задание»)'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Анализ требований и разработка спецификаций (стадия «Эскизный проект»)'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Проектирование (стадия «Технический проект»)'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Реализация (стадия «Рабочий проект»)'}
           />
           <AdvantListItem
-            picture={isDarkTheme ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Внедрение и эксплуатация (стадия «Внедрение»)'}
           />
 
@@ -50,7 +54,7 @@ const SoftwarePage = () => {
   )
 }
 
-export default SoftwarePage
+export default observer(SoftwarePage)
 
 const MainContent = styled.div`
   display: flex;

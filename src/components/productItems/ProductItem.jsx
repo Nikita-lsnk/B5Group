@@ -1,23 +1,37 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { useContext } from 'react'
-import { DarkModeContext } from '../../App'
+import { usePersistentStore } from "../../store/RootStore";
+import { observer } from 'mobx-react-lite';
 
-const ProductItem = ({ productTitle, productItemImg }) => {
-  const { isDarkTheme } = useContext(DarkModeContext);
+const ProductItem = ({ productTitle, productItemImg, textPosition }) => {
+  const { SiteStore } = usePersistentStore();
+  const [textPositions, setTextPosition] = useState();
+  useEffect(() => {
+    textPosition == "FLEX_END" ? setTextPosition("flex-end") : setTextPosition("flex-start")
+  },[]);
+
   return (
-    <ProductItemsBlock>
-      <ProductImg src={productItemImg} />
-      <ProductTitle $isDarkTheme={isDarkTheme}>{productTitle} </ProductTitle>
-    </ProductItemsBlock>
+    <>
+      {
+        textPositions && (
+          <ProductItemsBlock
+            $textPositions={textPositions}
+          >
+            <ProductImg src={productItemImg} />
+            <ProductTitle $isDarkTheme={SiteStore.CheckDarkMode()}>{productTitle} </ProductTitle>
+          </ProductItemsBlock>
+        )
+      }
+    </>
   )
 }
 
-export default ProductItem
+export default observer(ProductItem)
 
 
 const ProductImg = styled.img`
   border-radius:20px;
+  filter: brightness(90%);
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
     @media screen and (max-width: 415px) { 
       min-width: 0;
@@ -35,7 +49,7 @@ const ProductTitle = styled.div`
   display: flex;
   align-items: flex-end;
   color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#fff"};
-  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  text-shadow: 0px 0px 10px #000000;
   padding:16px;
   position:absolute;
   max-width:400px;
@@ -51,4 +65,5 @@ const ProductItemsBlock = styled.div`
   gap:20px;
   flex-wrap: wrap;
   position:relative;
+  align-items: ${props => props.$textPositions};
 `;

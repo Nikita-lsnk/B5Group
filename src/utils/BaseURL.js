@@ -1,0 +1,1 @@
+export const BaseURL = "https://b5g.ru/"
