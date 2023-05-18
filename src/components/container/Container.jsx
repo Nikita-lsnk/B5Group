@@ -8,15 +8,20 @@ const Container = styled.div`
   flex-direction: column;
   color: #676767;
   padding:40px 30px;
-  width:1000px;
+  max-width:1000px;
   min-width:1000px;
-  padding-left:305px;
-  @media screen and (max-width: 916px) { 
-    padding:24px 16px; 
+  padding-left:340px;
+  @media screen and (max-width: 1032px) { 
+    padding:24px 350px; 
     min-width:fit-content;
-    width:fit-content;
+    width:100%;
     gap: 16px;
+    /* margin:0 auto; */
   }
+    @media screen and (max-width: 1375px) {
+      padding:24px 16px; 
+      margin-top: 50px;
+    }
   @media screen and (max-width: 415px) { 
     padding:24px 16px; 
     min-width:fit-content;

@@ -22,10 +22,15 @@ export default observer(ServicesItem);
 const ServicesImg = styled.img`
   border-radius: 20px;
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
-  @media screen and (max-width: 415px) {
+
+  @media screen and (max-width: 1375px) {
+    min-width:0;
+    width:100%;
+  }
+  /* @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
-  }
+  } */
 `;
 const ServicesTitle = styled.div`
   font-family: "San Francisco Pro Display Semibold";
@@ -41,6 +46,10 @@ const ServicesTitle = styled.div`
   position: absolute;
   bottom: 0;
   max-width: 250px;
+
+    @media screen and (max-width: 550px) { 
+      font-size: 18px;
+    }
   @media screen and (max-width: 415px) {
     bottom: 0;
     font-size: 16px;

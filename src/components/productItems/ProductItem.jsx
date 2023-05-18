@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 
 const ProductItem = ({ productTitle, productItemImg, textPosition }) => {
   const { SiteStore } = usePersistentStore();
+
   const [textPositions, setTextPosition] = useState();
   useEffect(() => {
     textPosition == "FLEX_END" ? setTextPosition("flex-end") : setTextPosition("flex-start")
@@ -28,15 +29,20 @@ const ProductItem = ({ productTitle, productItemImg, textPosition }) => {
 
 export default observer(ProductItem)
 
-
 const ProductImg = styled.img`
   border-radius:20px;
   filter: brightness(90%);
   box-shadow: 4px 11px 27px 15px rgba(34, 60, 80, 0.2);
-    @media screen and (max-width: 415px) { 
+
+  @media screen and (max-width: 1375px) {
+    min-width:0;
+    width:100%;
+  }
+    /* @media screen and (max-width: 415px) { 
       min-width: 0;
       max-width: 100%;
       object-fit: cover;
+
       min-height:280px;
     } 
     @media screen and (max-height: 415px) {
@@ -46,6 +52,8 @@ const ProductImg = styled.img`
       min-height:380px;
     
   }
+      min-height:200px;
+    }  */
 `;
 
 const ProductTitle = styled.div`
@@ -60,6 +68,9 @@ const ProductTitle = styled.div`
   padding:16px;
   position:absolute;
   max-width:400px;
+      @media screen and (max-width: 550px) { 
+      font-size: 18px;
+    }
     @media screen and (max-width: 415px) { 
       bottom:0;
       font-size: 16px;

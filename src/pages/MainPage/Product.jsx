@@ -8,11 +8,14 @@ import { observer } from 'mobx-react-lite';
 import axios from "axios";
 import { BaseURL } from "../../utils/BaseURL";
 
+
+
 const Product = () => {
 
   const [isLoading, setIsLoading] = useState(true)
   const [prod, setProd] = useState([]);
   const { SiteStore } = usePersistentStore();
+
   
   function SortCats(res){
     let answer = [];
@@ -103,6 +106,11 @@ const ServicesItems = styled.div`
   gap: 20px;
   flex-wrap: wrap;
   justify-content: space-between;
+  @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+  }
   @media screen and (max-width: 415px) {
     max-width: 415px;
     flex-direction: column;
@@ -117,6 +125,24 @@ const ServicesItems = styled.div`
     width: fit-content;
   }
 
+`;
+
+const ProductItems = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+    @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+  }
+
+  @media screen and (max-width: 415px) {
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
 `;
 
 

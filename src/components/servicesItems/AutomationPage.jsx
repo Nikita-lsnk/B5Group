@@ -7,18 +7,15 @@ import checkMarkGray from '../../image/product/servicePage/checkMarkGray.svg'
 import AdvantListItem from '../productItems/AdvantListItem'
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
-import { useContext } from 'react'
-// import { DarkModeContext } from '../../App'
 
 const AutomationPage = () => {
 
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
         <MainInfo>
-          <MainTitle>Автоматизации бизнес процессов</MainTitle>
+          <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Автоматизации бизнес процессов</MainTitle>
         </MainInfo>
         <MainImg>
           <Img src={automationLogo} alt='logo' />
@@ -72,7 +69,7 @@ const MainTitle = styled.span`
   font-family: 'San Francisco Pro Display Semibold';
   font-size: 24px;
   line-height: 31.2px; 
-  color: var(--gray_color);
+  color: ${props => props.$isDarkTheme ? "#ECF1F4" : "#676767"};
   @media screen and (max-width: 415px) {
     font-size: 20px;
     line-height: 31.03px;
