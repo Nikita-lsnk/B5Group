@@ -177,7 +177,7 @@ const MenuContent = styled.div`
     gap: 10px;
     min-height: 600px;
     /* justify-content: space-between; */
-
+  }
   @media screen and (max-width: 1375px) {
     max-width: 1015px;
   }
