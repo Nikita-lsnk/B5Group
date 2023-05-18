@@ -35,6 +35,11 @@ const WorkItem = styled.div`
   @media screen and (max-width: 415px) {
     max-width: unset;
   }
+  @media screen and (max-height: 415px) {
+    max-width: unset;
+    
+  }
+  
 `;
 const BlockLogo = styled.div`
   position: relative;
@@ -90,5 +95,9 @@ const Img = styled.img`
   @media screen and (max-width: 415px) {
     width: 100%;
     height:200px;
+  }
+  @media screen and (max-height: 415px) {
+    width: 100%;
+    max-height: 280px;
   }
 `;

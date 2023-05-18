@@ -33,11 +33,18 @@ const AdvantList = styled.div`
   @media screen and (max-width: 415px) {
     flex-direction: column;
   }
+  @media screen and (max-height: 415px){
+    display: block;
+    
+  }
 `;
 const BlockLogo = styled.div`
   position: relative;
   @media screen and (max-width: 415px) {
     width: calc(100% - 0px);
+  }
+  @media screen and (max-height: 415px) {
+    margin-bottom: 16px;
   }
 `;
 const BlockText = styled.span`
@@ -84,5 +91,9 @@ const Img = styled.img`
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
+  }
+  @media screen and (max-height: 415px){
+    width: 100%;
+    max-height: 280px;
   }
 `;

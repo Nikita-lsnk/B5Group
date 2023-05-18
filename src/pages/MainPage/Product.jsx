@@ -1,68 +1,94 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import Container from "../../components/container/Container";
 import ProductItem from "../../components/productItems/ProductItem";
-import ServicesItem from "../../components/servicesItems/ServicesItem";
-import backgroundProduct1 from "../../image/product/backgroundProduct1.jpg";
-import backgroundProduct2 from "../../image/product/backgroundProduct2.jpg";
-import backgroundService1 from "../../image/product/backgroundServices1.jpg";
-import backgroundService2 from "../../image/product/backgroundServices2.jpg";
-import backgroundService3 from "../../image/product/backgroundServices3.jpg";
-import backgroundService4 from "../../image/product/backgroundServices4.jpg";
-import { useContext } from "react";
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
+import axios from "axios";
+import { BaseURL } from "../../utils/BaseURL";
+
+
 
 const Product = () => {
 
+  const [isLoading, setIsLoading] = useState(true)
+  const [prod, setProd] = useState([]);
   const { SiteStore } = usePersistentStore();
+
+  
+  function SortCats(res){
+    let answer = [];
+    res.map((e)=> {
+      
+      if(!answer.find((el) => el.type == e.sub_type)){
+         answer.push({
+          type: e.sub_type,
+          data: [{
+            id: e.id,
+            title: e.title,
+            img:BaseURL + e.img_url,
+            testPosition: e.title_position_on_image
+          }]
+         });
+      }else{
+        answer.find((el) => el.type == e.sub_type).data.push(
+          {
+            id: e.id,
+            title: e.title,
+            img:BaseURL + e.img_url,
+            testPosition: e.title_position_on_image
+          }
+        );
+      }
+    })
+    return answer;
+  };
+  
+
+  const getProduct = () => {
+      axios
+        .get(`${BaseURL}api/v1/get_content/`)
+        .then((res) => {
+          setProd(SortCats(res.data[0].pages[0].child_page));
+          setIsLoading(false)
+        })
+        .catch((err) => {
+          alert("Ошибка загрузки данных")
+        });
+    };
+
+  useEffect(() => {
+    getProduct();
+  }, []);
+
   return (
     <Container>
-      <ServiceInner>
-        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Продукты</Title>
-        <ProductItems>
-          <Link to="/digitalPage">
-            <ProductItem
-              productTitle={"Цифровой двойник"}
-              productItemImg={backgroundProduct1}
-            />
-          </Link>
-          <Link to="/dataPage">
-            <ProductItem
-              productTitle={"Система преобразования и хранения данных"}
-              productItemImg={backgroundProduct2}
-            />
-          </Link>
-        </ProductItems>
-        <Title $isDarkTheme={SiteStore.CheckDarkMode()}>Услуги</Title>
-        <ServicesItems>
-          <Link to="createProductPage">
-            <ServicesItem
-              servicesTitle={"Управление циклом создания продукта"}
-              servicesItemImg={backgroundService1}
-            />
-          </Link>
-          <Link to="softwarePage">
-            <ServicesItem
-              servicesTitle={"Разработка заказного ПО"}
-              servicesItemImg={backgroundService2}
-            />
-          </Link>
-          <Link to="consultationPage">
-            <ServicesItem
-              servicesTitle={"Консультационные услуги в области IT"}
-              servicesItemImg={backgroundService3}
-            />
-          </Link>
-          <Link to="automationPage">
-            <ServicesItem
-              servicesTitle={"Автоматизации бизнес-процессов"}
-              servicesItemImg={backgroundService4}
-            />
-          </Link>
-        </ServicesItems>
+     {
+      !isLoading && (
+        <ServiceInner>
+        {
+          prod?.map((e) => (
+            <>
+            <Title $isDarkTheme={SiteStore.CheckDarkMode()}>{e.type}</Title>
+            <ServicesItems>
+              {e.data.map((el, i) => (
+                <Link to={`/page_tamplate?id=${el.id}`}>
+                  <ProductItem
+                    key={i}
+                    textPosition={el.testPosition}
+                    productTitle={el.title}
+                    productItemImg={el.img}
+                  />
+                </Link>
+              ))}
+            </ServicesItems>
+            </>
+          ))
+        }
       </ServiceInner>
+      )
+     }
     </Container>
   );
 };
@@ -92,6 +118,12 @@ const ServicesItems = styled.div`
     justify-content: start;
 
   }
+  @media screen and (max-height: 415px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+    width: fit-content;
+  }
 
 `;
 
@@ -113,6 +145,7 @@ const ProductItems = styled.div`
     margin-bottom: 8px;
   }
 `;
+
 
 const Title = styled.div`
   font-family: "San Francisco Pro Display Semibold";
