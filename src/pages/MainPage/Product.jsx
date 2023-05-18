@@ -50,7 +50,7 @@ const Product = () => {
       axios
         .get(`${BaseURL}api/v1/get_content/`)
         .then((res) => {
-          setProd(SortCats(res.data[0].pages[0].child_page));
+          setProd(SortCats(res.data.find((e) => e.is_main_page == true).pages.child_page));
           setIsLoading(false)
         })
         .catch((err) => {
@@ -110,19 +110,16 @@ const ServicesItems = styled.div`
     display:grid;
     grid-template-columns: 1fr 1fr;
     grid-gap:2em;
+
   }
-  @media screen and (max-width: 415px) {
-    display: flex;
-    max-width: 415px;
-    flex-direction: column;
-    justify-content: start;
+  @media screen and (max-width: 515px) {
+    grid-template-columns: 1fr;
 
   }
   @media screen and (max-height: 415px) {
     display:grid;
     grid-template-columns: 1fr 1fr;
     grid-gap:2em;
-    width: fit-content;
   }
 
 `;

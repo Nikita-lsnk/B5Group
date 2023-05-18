@@ -18,7 +18,6 @@ import { observer } from 'mobx-react-lite'
 
 const DigitalPage = () => {
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainContent>
@@ -124,6 +123,11 @@ const MainImg = styled.div`
 `;
 const Img = styled.img`
   border-radius: 20px;
+  width: 100%;
+  @media screen and (max-width: 1375px) {
+    max-width: 100%;
+    width: 100%;
+  }
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;

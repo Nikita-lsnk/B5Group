@@ -61,6 +61,9 @@ const ProductTitle = styled.div`
   max-width:400px;
     @media screen and (max-width: 550px) { 
       font-size: 18px;
+      display: flex;
+      bottom:0;
+      font-size: 16px;
     }
     @media screen and (max-width: 415px) { 
       display: flex;

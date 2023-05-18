@@ -23,7 +23,9 @@ const ServicesImg = styled.img`
   @media screen and (max-width: 1375px) {
     min-width:0;
     width:100%;
-    max-height:240px;
+  }
+  @media screen and (max-width: 415px) {
+     max-height:240px;
   }
 
 `;
