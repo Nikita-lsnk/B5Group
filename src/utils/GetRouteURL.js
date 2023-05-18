@@ -1,5 +1,3 @@
-import React from 'react'
-
 const GetRouteURL = (title) => {
   switch (title) {
     case "Цифровой двойник":
