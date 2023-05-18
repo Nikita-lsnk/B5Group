@@ -14,6 +14,7 @@ import { observer } from 'mobx-react-lite'
 import { TemplatePage } from './pages/TemplatePage/TemplatePage'
 
 
+
 const App = () => {
   const { SiteStore } = usePersistentStore();
 
@@ -29,6 +30,7 @@ const App = () => {
             <Route path='/contacts' element={<Contacts />} />
             <Route path='/privacyPolicy' element={<PrivacyPolicy />} />
             <Route path='/requisites' element={<Requisites />} />
+            
             <Route path='/page_tamplate' element={<TemplatePage />} />
           </Routes>
         </Container>

@@ -192,7 +192,7 @@ const NavLink = styled.div`
   flex-direction: column;
   gap: 8px;
   @media screen and (max-height: 515px) {
-    gap: 5px;
+    gap: 1px;
   }
 `;
 
@@ -200,7 +200,7 @@ const StyledLink = styled(Link)`
   text-decoration: none;
   color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 20px;
   transition: 0.2s;
   :hover,
