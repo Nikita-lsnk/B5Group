@@ -94,6 +94,10 @@ const FindCompany = styled.div`
     flex-direction: column;
     gap: 26px;
   }
+  @media screen and (max-height: 415px){
+    flex-direction: column;
+    gap: 10px;
+  }
 `;
 
 const Contact = styled.div`
@@ -150,5 +154,8 @@ const MapPoint = styled.div`
     min-width: fit-content;
     min-height: fit-content;
     padding-bottom: 70px;
+  }
+  @media screen and (max-height: 415px){
+    min-height: 300px;
   }
 `;
