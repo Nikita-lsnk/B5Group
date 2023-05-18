@@ -143,6 +143,12 @@ const WrapperHeaderMobile = styled.div`
   @media screen and (max-width: 415px) {
     display: flex;
   }
+  @media screen and (max-height: 515px) {
+    padding-top: 0;
+    padding-top: 10px;
+    padding-bottom: 0;
+    padding-bottom: 10px;
+  }
   
 `;
 const NavContent = styled.div`
@@ -168,10 +174,10 @@ const MenuContent = styled.div`
     
   }
   @media screen and (max-height: 515px) {
-    gap: 50px;
+    top: 35px;
+    gap: 10px;
     min-height: 600px;
     /* justify-content: space-between; */
-    
   }
 `;
 const MainContent = styled.div`
@@ -185,6 +191,9 @@ const NavLink = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  @media screen and (max-height: 515px) {
+    gap: 5px;
+  }
 `;
 
 const StyledLink = styled(Link)`
@@ -198,6 +207,9 @@ const StyledLink = styled(Link)`
   :focus {
     cursor: pointer;
     color: #b0b0b0;
+  }
+  @media screen and (max-height: 515px) {
+    font-size: 18px;
   }
 `;
 
@@ -221,12 +233,16 @@ const Title = styled.span`
   font-weight: 400;
   line-height: 24.82px;
   color: ${(props) => (props.$isDarkTheme ? "white" : "#22272B")};
+  @media screen and (max-height: 515px) {
+    font-size: 12px;
+  }
 `;
 
 const DarkModeBlock = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
+  
 `;
 
 const DarkModeTitle = styled.div`
@@ -237,6 +253,9 @@ const InfoCompany = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+  @media screen and (max-height: 515px) {
+    gap: 0px;
+  }
 `;
 
 const PolicyBlock = styled.div`

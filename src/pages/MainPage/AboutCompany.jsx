@@ -154,6 +154,12 @@ const Img = styled.img`
     width: 100%;
     height: 200px;
   }
+  @media screen and (max-height: 415px){
+    min-width: 0;
+      max-width: 100%;
+      object-fit: cover;
+      min-height:280px;
+  }
 `;
 const MainText = styled.div`
   display: flex;
@@ -208,5 +214,9 @@ const MainWork = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 32px;
+  @media screen and (max-height: 415px) {
+    flex-wrap: nowrap;
+    flex-direction: column;
+  }
 `;
 

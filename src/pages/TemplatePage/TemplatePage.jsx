@@ -143,14 +143,23 @@ const MainImg = styled.div`
     display: flex;
     align-items: center;
     width: calc(100% - 0px);
-  }`;
+  }
+  
+  `;
 
 const Img = styled.img`
   border-radius: 20px;
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
-  }`;
+  }
+  @media screen and (max-height: 415px){
+    min-width: 0;
+      max-width: 100%;
+      object-fit: cover;
+      min-height:280px;
+  }
+  `;
 
 const MainText = styled.div`
   max-width: 980px;

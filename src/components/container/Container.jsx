@@ -23,6 +23,9 @@ const Container = styled.div`
     width:fit-content;
     gap: 16px;
   }
+  @media screen and (max-height: 415px) { 
+    margin-top: 30px;
+  }
   
 
 `;
