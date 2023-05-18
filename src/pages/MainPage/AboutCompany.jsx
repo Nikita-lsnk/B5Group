@@ -15,12 +15,11 @@ import Container from '../../components/container/Container'
 import { useContext } from 'react'
 import { usePersistentStore } from "../../store/RootStore";
 import { observer } from 'mobx-react-lite';
-// import { DarkModeContext } from '../../App'
+
 
 const AboutCompany = () => {
 
   const { SiteStore } = usePersistentStore();
-  // const { isDarkTheme } = useContext(DarkModeContext);
   return (
     <Container>
       <MainInfo>
@@ -237,6 +236,7 @@ const MainImg = styled.div`
 `;
 const Img = styled.img`
   border-radius: 20px;
+  max-width: 100%;
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;

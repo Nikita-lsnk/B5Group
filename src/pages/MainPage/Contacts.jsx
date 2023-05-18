@@ -90,6 +90,10 @@ const Title = styled.div`
 const FindCompany = styled.div`
   display: flex;
   justify-content: space-between;
+  @media screen and (max-width: 1000px) {
+    flex-direction: column;
+    gap: 26px;
+  }
   @media screen and (max-width: 415px) {
     flex-direction: column;
     gap: 26px;
@@ -150,6 +154,11 @@ const OperatingMode = styled.div``;
 const MapPoint = styled.div`
   min-width: 600px;
   min-height: fit-content;
+    @media screen and (max-width: 1000px) {
+    flex-direction: column;
+    gap: 26px;
+    /* width: fit-content;   */
+  }
   @media screen and (max-width: 415px) {
     min-width: fit-content;
     min-height: fit-content;
