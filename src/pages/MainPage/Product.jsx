@@ -8,11 +8,14 @@ import { observer } from 'mobx-react-lite';
 import axios from "axios";
 import { BaseURL } from "../../utils/BaseURL";
 
+
+
 const Product = () => {
 
   const [isLoading, setIsLoading] = useState(true)
   const [prod, setProd] = useState([]);
   const { SiteStore } = usePersistentStore();
+
   
   function SortCats(res){
     let answer = [];
@@ -103,22 +106,41 @@ const ServicesItems = styled.div`
   gap: 20px;
   flex-wrap: wrap;
   justify-content: space-between;
-  @media screen and (max-width: 415px) {
-    max-width: 415px;
-    flex-direction: column;
-    flex-wrap: wrap;
-    justify-content: start;
-    gap: 20px;
+  @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+
+  }
+  @media screen and (max-width: 515px) {
+    grid-template-columns: 1fr;
+
+  }
+  @media screen and (max-height: 415px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
   }
 
-  /*     @media (max-width: 1400px) { 
-      justify-content:start;
-    } 
-    @media (max-width: 1079px) { 
-      flex-wrap:wrap;
-      justify-content:start;
-      gap:40px;
-    }  */
+`;
+
+const ProductItems = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+    @media screen and (max-width: 1375px) {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2em;
+  }
+
+  @media screen and (max-width: 415px) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
 `;
 
 
@@ -128,8 +150,6 @@ const Title = styled.div`
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
-  
- 
   color: ${(props) => (props.$isDarkTheme ? "#ECF1F4" : "#676767")};
   @media screen and (max-width: 415px) {
     font-size: 20px;

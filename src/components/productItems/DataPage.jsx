@@ -86,6 +86,7 @@ const MainTitle = styled.span`
   }
 `;
 const MainImg = styled.div`
+
   @media screen and (max-width: 415px) {
     display: flex;
     align-items: center;
@@ -97,6 +98,9 @@ const Img = styled.img`
   @media screen and (max-width: 415px) {
     width: 100%;
     height: 200px;
+  }
+    @media screen and (max-width: 1375px) {
+      width:100%;
   }
 `;
 const MainText = styled.div`
