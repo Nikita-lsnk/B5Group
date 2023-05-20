@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import Container from "../../components/container/Container";
-import ProductItem from "../../components/productItems/ProductItem";
-import { usePersistentStore } from "../../store/RootStore";
+import Container from "../components/container/Container";
+import ProductItem from "../components/productItems/ProductItem";
+import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
 import axios from "axios";
-import { BaseURL } from "../../utils/BaseURL";
+import { BaseURL } from "../utils/BaseURL";
 
 
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import Container from '../../components/container/Container';
-import { usePersistentStore } from "../../store/RootStore";
+import Container from '../components/container/Container';
+import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
 // import { DarkModeContext } from '../../App'
 const data = {

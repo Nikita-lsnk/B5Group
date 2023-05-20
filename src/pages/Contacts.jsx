@@ -1,12 +1,12 @@
 import React from "react";
 import styled from "styled-components";
-import Container from "../../components/container/Container";
-import logoTgImg from "../../image/contact/tgLarge.svg";
-import logoWhatsAppImg from "../../image/contact/whatsAppLarge.svg";
+import Container from "../components/container/Container";
+import logoTgImg from "../image/contact/tgLarge.svg";
+import logoWhatsAppImg from "../image/contact/whatsAppLarge.svg";
 import { Link } from "react-router-dom";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useContext } from "react";
-import { usePersistentStore } from "../../store/RootStore";
+import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
 // import { DarkModeContext } from "../../App";
 
