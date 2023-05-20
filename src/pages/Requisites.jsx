@@ -1,9 +1,9 @@
 import React from 'react'
 import styled from 'styled-components'
-import ReqTable from '../../components/requisites/ReqTable'
-import Container from '../../components/container/Container'
+import ReqTable from '../components/requisites/ReqTable'
+import Container from '../components/container/Container'
 import { useContext } from 'react'
-import { usePersistentStore } from "../../store/RootStore";
+import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
 // import { DarkModeContext } from '../../App'
 
