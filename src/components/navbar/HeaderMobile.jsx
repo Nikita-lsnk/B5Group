@@ -188,16 +188,16 @@ const MainContent = styled.div`
   gap: 32px;
   margin-top: 20px;
     @media screen and (max-width: 1375px) {
-    margin-top: 1px;
+    margin-top: 11px;
   }
   
 `;
 const NavLink = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   @media screen and (max-height: 515px) {
-    gap: 1px;
+    gap: 3px;
   }
 `;
 
