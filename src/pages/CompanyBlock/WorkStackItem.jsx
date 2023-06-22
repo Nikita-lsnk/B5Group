@@ -16,7 +16,7 @@ const WorkStackItem = ({ picture, textMini, why, title }) => {
       </BlockLogo>
       <WorkInfo>
         <AboutTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
-          <StyledLink $isDarkTheme={SiteStore.CheckDarkMode()} href='https://stackrus.ru/preview'>СтэкРус.</StyledLink> Разработана трейдинговая площадка, которая помогает заключать сделки по покупке/продаже продукции для любой сферы деятельности, а также осуществлять управление отделом продаж. ПО успешно <StyledLink href='https://documentcloud.wondershare.com/clientShare/review/bpcFVoayn8Msp0rtjRcN4bVtfTvuzkWgJbyl6462GDNHnhqnu4acqDv7C8R_YnQFP5Zg0BmZn3NB5UFuAMe4Ng' $isDarkTheme={SiteStore.CheckDarkMode()}>сертифицировано</StyledLink> в Министерстве циврового развития и <StyledLink href='https://reestr.digital.gov.ru/reestr/1578359/' $isDarkTheme={SiteStore.CheckDarkMode()}>размещено </StyledLink> в едином реестре российских программ.
+          <StyledLink $isDarkTheme={SiteStore.CheckDarkMode()} href='https://stackrus.ru/preview' target="_blank">СтэкРус.</StyledLink> Разработана трейдинговая площадка, которая помогает заключать сделки по покупке/продаже продукции для любой сферы деятельности, а также осуществлять управление отделом продаж. ПО успешно <StyledLink href='https://documentcloud.wondershare.com/clientShare/review/bpcFVoayn8Msp0rtjRcN4bVtfTvuzkWgJbyl6462GDNHnhqnu4acqDv7C8R_YnQFP5Zg0BmZn3NB5UFuAMe4Ng' target="_blank" $isDarkTheme={SiteStore.CheckDarkMode()}>сертифицировано</StyledLink> в Министерстве циврового развития и <StyledLink href='https://reestr.digital.gov.ru/reestr/1578359/' target="_blank" $isDarkTheme={SiteStore.CheckDarkMode()}>размещено </StyledLink> в едином реестре российских программ.
         </AboutTitle>
       </WorkInfo>
     </WorkItem>
