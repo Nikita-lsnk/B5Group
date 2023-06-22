@@ -16,19 +16,22 @@ import exp8 from '../image/aboutCompany/exp8.png'
 import exp9 from '../image/aboutCompany/exp9.png'
 import exp10 from '../image/aboutCompany/exp10.png'
 import exp11 from '../image/aboutCompany/exp11.png'
+import exp from '../image/stackrus/exp.png'
 import AdvantItem from './CompanyBlock/AdvantItem'
 import WorkBlockItem from './CompanyBlock/WorkBlockItem'
 import Container from '../components/container/Container'
 import { useContext } from 'react'
 import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
+import WorkStackItem from './CompanyBlock/WorkStackItem'
 
 const data = {
   title: "Политика конфиденциальности",
-  data:[
+  data: [
+    
     {
       picture: exp1,
-      text:"Реализована система контроля усталости водителя для МосгорТранс"
+      text: "Реализована система контроля усталости водителя для МосгорТранс"
     },
     {
       picture: exp2,
@@ -62,7 +65,7 @@ const data = {
       picture: exp9,
       text: "Проект по налоговому мониторингу крупных налогоплательщиков по заказу ГНИВЦ и ФНС"
     },
-    
+
     {
       picture: exp11,
       text: "Проект по разработке проекта перехода на системы VDI отечественного производства и разработке типового ИТ-ландшафта для внедрения систем VDI"
@@ -167,15 +170,21 @@ const AboutCompany = () => {
           <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>Опыт</SubTitle>
         </MainTitle>
         <MainWork>
-        {
-        data.data.map((e)=>(
-          <WorkBlockItem
-            picture={e.picture}
-            title={e.text}
-          />
-        ))
-      }
           
+          <WorkStackItem
+            picture={exp}
+          />
+
+           
+          {
+            data.data.map((e) => (
+              <WorkBlockItem
+                picture={e.picture}
+                title={e.text}
+              />
+            ))
+          }
+
         </MainWork>
       </WorkBlock>
 
@@ -186,6 +195,11 @@ const AboutCompany = () => {
 }
 
 export default observer(AboutCompany)
+
+const WorkBlockItemStack = styled.div`
+  
+`;
+
 
 const MainInfo = styled.div`
   display: flex;
@@ -316,3 +330,5 @@ const ButtonLink = styled.a`
       background-color: #88ACFF;
     }
 `;
+
+

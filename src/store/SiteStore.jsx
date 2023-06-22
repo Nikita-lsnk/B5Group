@@ -2,7 +2,7 @@ import { types } from "mobx-state-tree";
 
 export const SiteStore = types.model(
   {
-    is_dark_mode: false
+    is_dark_mode: true
   }
 ).actions((self) => ({
   setDarkMode() {

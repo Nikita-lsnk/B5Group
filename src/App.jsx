@@ -12,6 +12,7 @@ import HeaderMobile from './components/navbar/HeaderMobile'
 import { usePersistentStore } from './store/RootStore'
 import { observer } from 'mobx-react-lite'
 import { TemplatePage } from './pages/TemplatePage/TemplatePage'
+import StackRus from './components/productItems/StackRus'
 
 
 
@@ -29,6 +30,7 @@ const App = () => {
             <Route path='/aboutCompany' element={<AboutCompany />} />
             <Route path='/contacts' element={<Contacts />} />
             <Route path='/privacyPolicy' element={<PrivacyPolicy />} />
+            <Route path='/stackRus' element={<StackRus/>} />
             <Route path='/requisites' element={<Requisites />} />
             
             <Route path='/page_tamplate' element={<TemplatePage />} />
