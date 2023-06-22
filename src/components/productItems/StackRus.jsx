@@ -8,6 +8,7 @@ import { usePersistentStore } from "../../store/RootStore";
 import AdvantListItem from './AdvantListItem'
 import { useContext } from 'react'
 import { observer } from 'mobx-react-lite'
+import StackRusItem from './StackRusItem'
 
 
 const StackRus = () => {
@@ -40,23 +41,23 @@ const StackRus = () => {
             решает следующие задачи:</MainTitle>
         </MainInfo>
         <MainText>
-          <AdvantListItem
-            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
+          <StackRusItem
+            picture = {SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Хранилище информации о заключении сделок по покупке/продаже продукции. (далее – Хранилище информации)'}
           />
-          <AdvantListItem
+          <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Сервис автоматизированной оценки стоимости логистического плеча.'}
           />
-          <AdvantListItem
+          <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Сервис интеграции с 1С:ERP.'}
           />
-          <AdvantListItem
+          <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Личный кабинет сотрудника.'}
           />
-          <AdvantListItem
+          <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Личный кабинет руководителя направления.'}
           />
