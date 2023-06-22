@@ -43,7 +43,7 @@ const StackRus = () => {
         <MainText>
           <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
-            subtitle={'Хранилище информации о заключении сделок по покупке/продаже продукции. (далее – Хранилище информации)'}
+            subtitle={'Хранилище информации о заключении сделок по покупке/продаже продукции.'}
           />
           <StackRusItem
             picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
