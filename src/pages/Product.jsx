@@ -7,7 +7,7 @@ import { usePersistentStore } from "../store/RootStore";
 import { observer } from 'mobx-react-lite';
 import axios from "axios";
 import { BaseURL } from "../utils/BaseURL";
-import prodLogo from '../image/stackrus/prodLogo.png'
+// import prodLogo from '../image/stackrus/prodLogo.png'
 
 
 
@@ -73,20 +73,25 @@ const Product = () => {
           <ServiceInner>
 
             {
-              prod?.map((e) => (
+              prod?.map((e, i) => (
                 <>
 
                   <Title $isDarkTheme={SiteStore.CheckDarkMode()}>{e.type}</Title>
 
                   <ServicesItems>
-                    <Link to="/stackRus">
-                      <StackBlock>
+                    {
+                      i === 0 && (
+                        <Link to="/stackRus" >
+                          <StackBlock>
 
-                        <MainImgStack src={prodLogo} />
-                        <MainTitleStack>СтэкРус</MainTitleStack>
+                            <MainImgStack src="https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/prodLogo_ikwxiz.png" />
+                            <MainTitleStack>СтэкРус</MainTitleStack>
 
-                      </StackBlock>
-                    </Link>
+                          </StackBlock>
+                        </Link>
+                      )
+                    }
+
                     {e.data.map((el, i) => (
 
                       <Link to={`/page_tamplate?id=${el.id}`}>

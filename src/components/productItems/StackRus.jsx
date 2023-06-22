@@ -8,8 +8,7 @@ import { usePersistentStore } from "../../store/RootStore";
 import AdvantListItem from './AdvantListItem'
 import { useContext } from 'react'
 import { observer } from 'mobx-react-lite'
-import whiteLogo from '../../image/stackrus/whiteLogo.png'
-import darkLogo from '../../image/stackrus/darkLogo.png'
+
 
 const StackRus = () => {
 
@@ -24,7 +23,7 @@ const StackRus = () => {
           <MainTitle $isDarkTheme={SiteStore.CheckDarkMode()}>СтэкРус</MainTitle>
         </MainInfo>
         <MainImg>
-          <Img src={SiteStore.CheckDarkMode() ? darkLogo : whiteLogo} alt='logo' />
+          <Img src={SiteStore.CheckDarkMode() ? "https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/darkLogo_s8fwj9.png" : "https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/whiteLogo_uocjfl.png"} alt='logo' />
         </MainImg>
         <MainButtonTitle>
           <ButtonLink href='https://stackrus.ru/login'>Попробовать демо-версию</ButtonLink>

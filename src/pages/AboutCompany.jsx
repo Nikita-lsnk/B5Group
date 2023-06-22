@@ -172,7 +172,7 @@ const AboutCompany = () => {
         <MainWork>
           
           <WorkStackItem
-            picture={exp}
+            picture={"https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/exp_ink7rs.png"}
           />
 
            
