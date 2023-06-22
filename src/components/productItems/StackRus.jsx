@@ -27,7 +27,7 @@ const StackRus = () => {
           <Img src={SiteStore.CheckDarkMode() ? "https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/darkLogo_s8fwj9.png" : "https://res.cloudinary.com/dmxoqnqsu/image/upload/v1687421927/whiteLogo_uocjfl.png"} alt='logo' />
         </MainImg>
         <MainButtonTitle>
-          <ButtonLink href='https://stackrus.ru/login'>Попробовать демо-версию</ButtonLink>
+          <ButtonLink href='https://stackrus.ru/login' target="_blank">Попробовать демо-версию</ButtonLink>
         </MainButtonTitle>
         <MainText>
           <SubTitle $isDarkTheme={SiteStore.CheckDarkMode()}>
@@ -42,7 +42,7 @@ const StackRus = () => {
         </MainInfo>
         <MainText>
           <StackRusItem
-            picture = {SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
+            picture={SiteStore.CheckDarkMode() ? checkMarkGray : checkMarkWhite}
             subtitle={'Хранилище информации о заключении сделок по покупке/продаже продукции. (далее – Хранилище информации)'}
           />
           <StackRusItem
@@ -63,6 +63,15 @@ const StackRus = () => {
           />
 
         </MainText>
+        <MainBlockBtn>
+          <MainButtonTitle>
+            <LinkText href='https://reestr.digital.gov.ru/reestr/1578359/' target="_blank">Единый реестр российских программ</LinkText>
+          </MainButtonTitle>
+          <MainButtonTitle>
+            <LinkText href='https://documentcloud.wondershare.com/clientShare/review/bpcFVoayn8Msp0rtjRcN4bVtfTvuzkWgJbyl6462GDNHnhqnu4acqDv7C8R_YnQFP5Zg0BmZn3NB5UFuAMe4Ng' target="_blank">Экспертное заключение</LinkText>
+          </MainButtonTitle>
+        </MainBlockBtn>
+
       </MainContent>
 
     </Container>
@@ -70,6 +79,16 @@ const StackRus = () => {
 }
 
 export default StackRus
+
+const MainBlockBtn = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  @media screen and (max-width: 500px) {
+    flex-direction: column
+  }
+`;
 
 const MainContent = styled.div`
   display: flex;
@@ -130,6 +149,9 @@ const MainButtonTitle = styled.div`
     display:flex;
     justify-content: center;
     margin-right: 20px;
+    @media screen and (max-width: 500px) {
+    margin-right: 0px;
+  }
       
 `;
 const ButtonLink = styled.a`
@@ -143,4 +165,18 @@ const ButtonLink = styled.a`
     :hover,:focus{
       background-color: #88ACFF;
     }
+`;
+const LinkText = styled.a`
+    text-decoration: none;
+    color: #FFFFFF;
+    border-radius: 4px;
+    width: 300px;
+    text-align: center;
+    border: none;
+    padding: 10px 0px;
+    background-color: #3672F8;
+    :hover,:focus{
+      background-color: #88ACFF;
+    }
+    
 `;

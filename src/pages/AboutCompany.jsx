@@ -114,7 +114,7 @@ const AboutCompany = () => {
         <MainTitle>
           <Title $isDarkTheme={SiteStore.CheckDarkMode()}>О компании</Title>
           <MainButtonTitle>
-            <ButtonLink href='https://www.rusprofile.ru/id/10239926'>Публичная информация</ButtonLink>
+            <ButtonLink href='https://www.rusprofile.ru/id/10239926' target="_blank">Публичная информация</ButtonLink>
           </MainButtonTitle>
         </MainTitle>
         <MainImg>
@@ -129,7 +129,7 @@ const AboutCompany = () => {
           </AboutTitle>
         </MainText>
         <MainButton>
-          <ButtonLink href='https://www.rusprofile.ru/id/10239926'>Публичная информация</ButtonLink>
+          <ButtonLink href='https://www.rusprofile.ru/id/10239926' target="_blank">Публичная информация</ButtonLink>
         </MainButton>
       </MainInfo>
       <AdvantBlock>
